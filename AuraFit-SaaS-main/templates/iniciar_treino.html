@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Treino - AuraFit</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #050505;
+            color: #E0E0E0;
+            min-height: 100vh;
+            margin: 0;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(ellipse at 20% 50%, rgba(158, 133, 103, 0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(158, 133, 103, 0.04) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: #151515;
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(158, 133, 103, 0.1);
+            padding: 0 24px;
+        }
+
+        .navbar-inner {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 64px;
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #9E8567;
+            font-weight: 800;
+            font-size: 20px;
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .brand-logo .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, #9E8567, #7A6A4F);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .btn-voltar {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            background: #1a1a1a;
+            color: #A0A0A0;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 13px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .btn-voltar:hover {
+            border-color: rgba(158, 133, 103, 0.3);
+            color: #9E8567;
+        }
+
+        .nav-items {
+            display: flex;
+            gap: 6px;
+        }
+
+        .nav-items a {
+            color: #A0A0A0;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 13px;
+            padding: 8px 14px;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .nav-items a:hover {
+            color: #9E8567;
+            background: rgba(158, 133, 103, 0.08);
+        }
+
+        .unread-badge {
+            display: none;
+            background: #8B3A3A;
+            color: #E0E0E0;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 10px;
+            margin-left: 4px;
+            vertical-align: top;
+        }
+
+        .page {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 32px 24px;
+        }
+
+        .hero {
+            margin-bottom: 28px;
+        }
+
+        .hero h1 {
+            font-size: 24px;
+            font-weight: 800;
+            color: #F5F5F5;
+        }
+
+        .hero h1 span { color: #9E8567; }
+
+        .hero p {
+            color: #A0A0A0;
+            font-size: 14px;
+            margin-top: 4px;
+        }
+
+        .card {
+            background: #151515;
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 16px;
+            padding: 28px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            transition: border-color 0.3s;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+
+        .tab-btn {
+            padding: 10px 20px;
+            background: #151515;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            color: #A0A0A0;
+            font-weight: 700;
+            font-size: 13px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .tab-btn:hover {
+            border-color: rgba(158, 133, 103, 0.2);
+            color: #A0A0A0;
+        }
+
+        .tab-btn.active {
+            background: rgba(158, 133, 103, 0.12);
+            border-color: #9E8567;
+            color: #9E8567;
+            box-shadow: 0 0 20px rgba(158, 133, 103, 0.1);
+        }
+
+        .bloco-treino { display: none; }
+        .bloco-treino.active { display: block; }
+
+        .exercise-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 20px;
+        }
+
+        .exercise-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            background: #1a1a1a;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+
+        .exercise-row:hover {
+            background: #1a1a1a;
+            border-color: rgba(158, 133, 103, 0.1);
+        }
+
+        .exercise-row.ex-cardio {
+            border-color: rgba(158, 133, 103, 0.08);
+            background: rgba(158, 133, 103, 0.03);
+        }
+
+        .exercise-row.ex-cardio .exercise-name {
+            color: #9E8567;
+        }
+
+        .exercise-number {
+            flex-shrink: 0;
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            background: rgba(158, 133, 103, 0.1);
+            color: #9E8567;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .exercise-name {
+            flex: 1;
+            font-size: 14px;
+            color: #E0E0E0;
+            min-width: 0;
+        }
+
+        .load-input-group {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            background: #1a1a1a;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 8px;
+            padding: 6px 10px;
+            flex-shrink: 0;
+            transition: border-color 0.3s;
+        }
+
+        .load-input-group:focus-within {
+            border-color: #9E8567;
+        }
+
+        .load-input-group input {
+            width: 56px;
+            background: transparent;
+            border: none;
+            color: #9E8567;
+            font-weight: 700;
+            font-size: 15px;
+            text-align: right;
+            padding: 0;
+            outline: none;
+        }
+
+        .load-input-group input::placeholder { color: #A0A0A0;
+            font-weight: 400;
+        }
+
+        .load-input-group span {
+            color: #555;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .obs-area {
+            margin-top: 4px;
+        }
+
+        .obs-area label {
+            display: block;
+            font-size: 12px;
+            color: #A0A0A0;
+            font-weight: 600;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .obs-area textarea {
+            width: 100%;
+            padding: 12px 14px;
+            background: #151515;
+            color: #E0E0E0;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 10px;
+            font-size: 14px;
+            font-family: inherit;
+            resize: vertical;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .obs-area textarea:focus {
+            border-color: #9E8567;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #9E8567, #7A6A4F);
+            color: #E0E0E0;
+            font-weight: 700;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 16px;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(158, 133, 103, 0.3);
+        }
+
+        .btn-submit:active {
+            transform: translateY(0);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .empty-state .icon { font-size: 48px; margin-bottom: 16px; opacity: 0.3; }
+        .empty-state h3 { color: #A0A0A0; font-size: 18px; margin-bottom: 8px; }
+        .empty-state p { color: #555; font-size: 14px; }
+
+        @media (max-width: 600px) {
+            .page { padding: 20px 16px; }
+            .card { padding: 20px; }
+            .exercise-row { flex-wrap: wrap; }
+            .load-input-group { width: 100%; }
+            .load-input-group input { width: 100%; }
+            .navbar-inner { height: 56px; padding: 0; }
+        }
+
+        .rest-timer-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 20px;
+            background: #1a1a1a;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 12px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .rest-timer-display {
+            font-size: 28px;
+            font-weight: 800;
+            font-variant-numeric: tabular-nums;
+            color: #9E8567;
+            min-width: 80px;
+            text-align: center;
+        }
+
+        .rest-timer-display.running {
+            color: #9E8567;
+            animation: pulse 1s ease infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .rest-timer-display.done {
+            color: #00cc66;
+        }
+
+        .timer-btns {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .timer-btn {
+            padding: 8px 14px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            background: #151515;
+            color: #A0A0A0;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .timer-btn:hover {
+            border-color: rgba(158, 133, 103, 0.3);
+            color: #9E8567;
+        }
+
+        .timer-btn.active {
+            background: rgba(158, 133, 103, 0.12);
+            border-color: #9E8567;
+            color: #9E8567;
+        }
+
+        .timer-btn.danger {
+            color: #8B3A3A;
+            border-color: rgba(255, 68, 68, 0.2);
+        }
+
+        .timer-btn.danger:hover {
+            background: rgba(255, 68, 68, 0.1);
+            border-color: #8B3A3A;
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0d0d0d; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #444; }
+        .top-logo {
+            text-align: center;
+            padding: 20px 0 12px;
+            background: #151515;
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(158, 133, 103, 0.1);
+            position: relative;
+            z-index: 1;
+        }
+        .top-logo img {
+            max-width: 100%;
+            max-height: 40px;
+            width: auto;
+            display: inline-block;
+        }
+    </style>
+    <link rel="stylesheet" href="/static/global.css">
+</head>
+<body>
+
+    <div class="top-logo">
+        <img src="/static/logo.svg" alt="AuraFit">
+    </div>
+
+    <nav class="navbar">
+        <div class="navbar-inner">
+            <a href="/meus_treinos" class="brand-logo">
+                <div class="logo-icon">💪</div>
+                AuraFit
+            </a>
+            <div class="nav-items">
+                <a href="/meus_treinos">🏋️ Treinos</a>
+                <a href="/chat/{{ personal_email }}" style="position:relative;">💬 Chat<span class="unread-badge" id="badge-aluno">0</span></a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="page">
+        <div class="hero">
+            <h1>💪 Executar <span>Treino</span></h1>
+            <p>Preencha a carga usada em cada exercício e salve para acompanhar sua evolução.</p>
+        </div>
+
+        <div class="card">
+            <div class="tabs" id="tabs-container"></div>
+
+            <div class="rest-timer-area" id="rest-timer-area">
+                <div class="rest-timer-display" id="rest-timer-display">00:00</div>
+                <div class="timer-btns">
+                    <button type="button" class="timer-btn" data-time="30">30s</button>
+                    <button type="button" class="timer-btn" data-time="60">60s</button>
+                    <button type="button" class="timer-btn active" data-time="90">90s</button>
+                    <button type="button" class="timer-btn" data-time="120">120s</button>
+                    <button type="button" class="timer-btn" id="timer-start">▶ Iniciar</button>
+                    <button type="button" class="timer-btn danger" id="timer-stop">■ Parar</button>
+                </div>
+            </div>
+
+            <form method="POST" id="form-treino">
+                <input type="hidden" name="tipo_treino" id="input-tipo-treino" value="">
+                <input type="hidden" name="cargas" id="cargas-final-input">
+
+                <div id="blocos-container"></div>
+
+                <div class="obs-area">
+                    <label>Anotações do treino</label>
+                    <textarea id="obs-geral" rows="3" placeholder="Ex: Senti o treino render muito. Aumentei carga no supino."></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit" onclick="compilarDadosAntesDeEnviar(event)">🏁 Concluir e Salvar Treino</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            const display = document.getElementById('rest-timer-display');
+            if (!display) return;
+            let timerInterval = null;
+            let remaining = 0;
+            let isRunning = false;
+
+            function formatTime(secs) {
+                const m = String(Math.floor(secs / 60)).padStart(2, '0');
+                const s = String(secs % 60).padStart(2, '0');
+                return m + ':' + s;
+            }
+
+            function updateDisplay() {
+                display.textContent = formatTime(remaining);
+                display.classList.remove('running', 'done');
+                if (isRunning) display.classList.add('running');
+                if (remaining <= 0 && isRunning === false && timerInterval === null) display.classList.add('done');
+            }
+
+            function stopTimer(reset = true) {
+                if (timerInterval) {
+                    clearInterval(timerInterval);
+                    timerInterval = null;
+                }
+                isRunning = false;
+                if (reset) {
+                    const active = document.querySelector('.timer-btn.active[data-time]');
+                    remaining = active ? parseInt(active.dataset.time) : 90;
+                }
+                updateDisplay();
+            }
+
+            document.getElementById('timer-start').addEventListener('click', function() {
+                if (isRunning) return;
+                if (remaining <= 0) {
+                    const active = document.querySelector('.timer-btn.active[data-time]');
+                    remaining = active ? parseInt(active.dataset.time) : 90;
+                }
+                isRunning = true;
+                updateDisplay();
+                timerInterval = setInterval(() => {
+                    remaining--;
+                    updateDisplay();
+                    if (remaining <= 0) {
+                        stopTimer(false);
+                        display.textContent = '00:00';
+                        display.classList.remove('running');
+                        display.classList.add('done');
+                    }
+                }, 1000);
+            });
+
+            document.getElementById('timer-stop').addEventListener('click', function() {
+                stopTimer(true);
+            });
+
+            document.querySelectorAll('.timer-btn[data-time]').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.timer-btn[data-time]').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    if (!isRunning) {
+                        remaining = parseInt(this.dataset.time);
+                        updateDisplay();
+                    }
+                });
+            });
+
+            updateDisplay();
+        })();
+    </script>
+    <script>
+        const treinosDados = {
+            {% for letra, conteudo in treinos.items() %}
+                {% if conteudo %}
+                    "{{ letra }}": {{ conteudo|tojson }},
+                {% endif %}
+            {% endfor %}
+        };
+
+        function parseExercises(text) {
+            if (!text) return [];
+            const lines = text.split('\n').map(l => l.trim()).filter(l => l);
+            const items = [];
+            let count = 0;
+            lines.forEach(line => {
+                if (/MARCADOR_TREINO/i.test(line)) return;
+                const clean = line.replace(/^\d+[\.\)\-\s]+/, '').trim();
+                if (!clean) return;
+                count++;
+                const isCardio = /^CARDIO/i.test(clean);
+                items.push({ index: count, text: clean, isCardio });
+            });
+            return items;
+        }
+
+        function render() {
+            const tabsContainer = document.getElementById('tabs-container');
+            const blocosContainer = document.getElementById('blocos-container');
+            const letras = Object.keys(treinosDados).sort();
+            let first = null;
+
+            letras.forEach(letra => {
+                const exercises = parseExercises(treinosDados[letra]);
+                if (exercises.length === 0) return;
+
+                if (!first) first = letra;
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'tab-btn' + (first === letra ? ' active' : '');
+                btn.textContent = 'TREINO ' + letra;
+                btn.dataset.letra = letra;
+                btn.addEventListener('click', () => switchTab(letra));
+                tabsContainer.appendChild(btn);
+
+                const bloco = document.createElement('div');
+                bloco.className = 'bloco-treino' + (first === letra ? ' active' : '');
+                bloco.dataset.letra = letra;
+
+                const list = document.createElement('div');
+                list.className = 'exercise-list';
+
+                exercises.forEach((ex, idx) => {
+                    const row = document.createElement('div');
+                    row.className = 'exercise-row' + (ex.isCardio ? ' ex-cardio' : '');
+
+                    const num = document.createElement('div');
+                    num.className = 'exercise-number';
+                    num.textContent = ex.isCardio ? '♡' : (idx + 1);
+                    row.appendChild(num);
+
+                    const name = document.createElement('div');
+                    name.className = 'exercise-name';
+                    name.textContent = ex.text;
+                    row.appendChild(name);
+
+                    if (!ex.isCardio) {
+                        const group = document.createElement('div');
+                        group.className = 'load-input-group';
+                        group.innerHTML = `
+                            <input type="number" class="input-carga-ex" data-nome="${ex.text.replace(/"/g, '&quot;')}" placeholder="0" min="0" step="0.5">
+                            <span>kg</span>
+                        `;
+                        row.appendChild(group);
+                    }
+
+                    list.appendChild(row);
+                });
+
+                bloco.appendChild(list);
+                blocosContainer.appendChild(bloco);
+            });
+
+            if (first) {
+                document.getElementById('input-tipo-treino').value = 'TREINO ' + first;
+            }
+        }
+
+        function switchTab(letra) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.bloco-treino').forEach(b => b.classList.remove('active'));
+            const btn = document.querySelector(`.tab-btn[data-letra="${letra}"]`);
+            const bloco = document.querySelector(`.bloco-treino[data-letra="${letra}"]`);
+            if (btn) btn.classList.add('active');
+            if (bloco) bloco.classList.add('active');
+            document.getElementById('input-tipo-treino').value = 'TREINO ' + letra;
+        }
+
+        function compilarDadosAntesDeEnviar(event) {
+            event.preventDefault();
+            const letraAtiva = document.querySelector('.tab-btn.active');
+            if (!letraAtiva) return;
+            const letra = letraAtiva.dataset.letra;
+            const bloco = document.querySelector(`.bloco-treino[data-letra="${letra}"]`);
+            const inputs = bloco ? bloco.querySelectorAll('.input-carga-ex') : [];
+            const cargas = [];
+
+            inputs.forEach(input => {
+                const val = input.value.trim();
+                if (val && val !== '0') {
+                    cargas.push(input.getAttribute('data-nome') + ' -> Carga: ' + val + 'kg');
+                }
+            });
+
+            const obs = document.getElementById('obs-geral').value.trim();
+            if (obs) cargas.push('[Nota: ' + obs + ']');
+
+            document.getElementById('cargas-final-input').value =
+                cargas.length > 0 ? cargas.join(' | ') : 'Treino finalizado (Carga padrão mantida).';
+
+            document.getElementById('form-treino').submit();
+        }
+
+        document.addEventListener('DOMContentLoaded', render);
+    </script>
+
+    <script>
+        function atualizarBadgeAluno() {
+            fetch('/api/nao_lidas')
+                .then(r => r.json())
+                .then(d => {
+                    const badge = document.getElementById('badge-aluno');
+                    if (badge && d.count > 0) {
+                        badge.textContent = d.count;
+                        badge.style.display = 'inline';
+                    } else if (badge) {
+                        badge.style.display = 'none';
+                    }
+                })
+                .catch(() => {});
+        }
+        document.addEventListener('DOMContentLoaded', function() {
+            atualizarBadgeAluno();
+            setInterval(atualizarBadgeAluno, 5000);
+        });
+    </script>
+</body>
+</html>

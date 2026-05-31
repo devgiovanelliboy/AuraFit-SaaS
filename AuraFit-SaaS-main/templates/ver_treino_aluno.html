@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Visualizar Ficha de Treino</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #050505; color: #E0E0E0; max-width: 600px; margin: 40px auto; padding: 20px; }
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background:
+                radial-gradient(ellipse at 20% 50%, rgba(158, 133, 103, 0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(158, 133, 103, 0.04) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+        h1 { color: #F5F5F5; text-align: center; }
+        .box { background: #151515; backdrop-filter: blur(20px); padding: 25px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); border: 1px solid rgba(255, 255, 255, 0.06); }
+        pre { white-space: pre-wrap; background: #1a1a1a; padding: 20px; border-radius: 6px; border: 1px solid rgba(255, 255, 255, 0.06); font-size: 15px; line-height: 1.6; color: #E0E0E0; font-family: inherit; }
+        .voltar-btn { display: block; text-align: center; margin-top: 20px; color: #9E8567; text-decoration: none; font-weight: bold; }
+        .top-logo {
+            text-align: center;
+            padding: 20px 0 12px;
+            background: #151515;
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(158, 133, 103, 0.1);
+            position: relative;
+            z-index: 1;
+        }
+        .top-logo img {
+            max-width: 100%;
+            max-height: 40px;
+            width: auto;
+            display: inline-block;
+        }
+    </style>
+    <link rel="stylesheet" href="/static/global.css">
+</head>
+<body>
+
+    <div class="top-logo">
+        <img src="/static/logo.svg" alt="AuraFit">
+    </div>
+
+    <h1>📋 Planejamento de Treino Ativo</h1>
+
+    <div class="box">
+        <p style="margin-top: 0; font-size: 16px;"><strong>Aluno:</strong> {{ aluno.email }}</p>
+        
+        {% if treino %}
+            <p style="color: #A0A0A0; font-size: 13px; margin-top: -10px;">Ficha liberada em: {{ treino.data_criacao }}</p>
+            <pre>{{ treino.treino_texto }}</pre>
+        {% else %}
+            <p style="text-align: center; color: #A0A0A0; font-style: italic; padding: 20px;">Este aluno não possui nenhuma ficha de treino ativa ou liberada no momento.</p>
+        {% endif %}
+        
+        <a href="#" onclick="history.back(); return false;" class="voltar-btn">⬅ Voltar para o Painel</a>
+    </div>
+
+</body>
+</html>

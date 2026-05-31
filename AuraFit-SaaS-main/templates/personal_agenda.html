@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agenda — AuraFit Professor</title>
+    <link href="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/locales/pt-br.js"></script>
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #050505;
+            color: #E0E0E0;
+            min-height: 100vh;
+            margin: 0;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background:
+                radial-gradient(ellipse at 20% 50%, rgba(158, 133, 103, 0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(158, 133, 103, 0.04) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: #151515;
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(158, 133, 103, 0.1);
+            padding: 0 24px;
+        }
+
+        .navbar-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 64px;
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #9E8567;
+            font-weight: 800;
+            font-size: 20px;
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .brand-logo .logo-icon {
+            width: 36px; height: 36px;
+            background: linear-gradient(135deg, #9E8567, #7A6A4F);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .nav-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            background: #1a1a1a;
+            color: #A0A0A0;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 13px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .nav-back:hover {
+            border-color: rgba(158, 133, 103, 0.3);
+            color: #9E8567;
+        }
+
+        .page {
+            position: relative;
+            z-index: 1;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 32px 24px;
+        }
+
+        .hero {
+            margin-bottom: 28px;
+        }
+
+        .hero h1 {
+            font-size: 26px;
+            font-weight: 800;
+            color: #F5F5F5;
+        }
+
+        .hero h1 span { color: #9E8567; }
+
+        .hero p {
+            color: #A0A0A0;
+            font-size: 14px;
+            margin-top: 4px;
+        }
+
+        .layout-agenda {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .col-calendario {
+            flex: 1.2;
+            min-width: 360px;
+            background: #151515;
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+        }
+
+        .col-lista {
+            flex: 1.4;
+            min-width: 380px;
+            background: #151515;
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+        }
+
+        .col-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #A0A0A0;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* --- FullCalendar Theming --- */
+        #calendario {
+            background: #0a0a0a;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .fc .fc-toolbar-title {
+            color: #F5F5F5;
+            font-size: 16px !important;
+            font-weight: 700;
+        }
+
+        .fc .fc-button-primary {
+            background: #1a1a1a !important;
+            border-color: rgba(255, 255, 255, 0.06) !important;
+            color: #A0A0A0 !important;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 12px !important;
+            padding: 6px 12px !important;
+            border-radius: 6px !important;
+        }
+
+        .fc .fc-button-primary:hover {
+            background: rgba(158, 133, 103, 0.12) !important;
+            border-color: #9E8567 !important;
+            color: #9E8567 !important;
+        }
+
+        .fc .fc-button-primary:not(:disabled).fc-button-active {
+            background: rgba(158, 133, 103, 0.15) !important;
+            border-color: #9E8567 !important;
+            color: #9E8567 !important;
+        }
+
+        .fc .fc-daygrid-day-number {
+            color: #A0A0A0;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 6px 8px !important;
+        }
+
+        .fc .fc-daygrid-day.fc-day-today {
+            background: rgba(158, 133, 103, 0.06) !important;
+        }
+
+        .fc .fc-daygrid-day.fc-day-today .fc-daygrid-day-number {
+            color: #9E8567;
+            font-weight: 800;
+        }
+
+        .fc .fc-daygrid-day {
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .fc .fc-daygrid-day:hover {
+            background: rgba(158, 133, 103, 0.08);
+        }
+
+        .fc .fc-col-header-cell-cushion {
+            color: #9E8567;
+            font-weight: 700;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 10px 0;
+        }
+
+        .fc .fc-day-other .fc-daygrid-day-number {
+            color: #333;
+        }
+
+        .fc .fc-scrollgrid {
+            border-color: rgba(255, 255, 255, 0.04) !important;
+        }
+
+        .fc .fc-scrollgrid td, .fc .fc-scrollgrid th {
+            border-color: rgba(255, 255, 255, 0.04) !important;
+        }
+
+        .fc .fc-day-today .fc-daygrid-day-frame {
+            box-shadow: inset 0 0 0 1px rgba(158, 133, 103, 0.2);
+            border-radius: 4px;
+        }
+
+        .fc .fc-daygrid-day-events { min-height: 0 !important; }
+
+        .fc .fc-today-button {
+            text-transform: uppercase !important;
+            font-size: 11px !important;
+            letter-spacing: 0.5px;
+        }
+
+        /* --- Agenda Items --- */
+        .grade-horario {
+            background: #1a1a1a;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 12px;
+            padding: 18px 20px;
+            margin-bottom: 12px;
+            position: relative;
+            transition: all 0.3s;
+            border-left: 3px solid #9E8567;
+        }
+
+        .grade-horario:hover {
+            border-color: rgba(158, 133, 103, 0.15);
+            background: #1e1e1e;
+        }
+
+        .grade-horario .grade-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+
+        .grade-horario .grade-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: #E0E0E0;
+        }
+
+        .grade-horario .grade-occupancy {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            color: #A0A0A0;
+        }
+
+        .grade-horario .grade-occupancy .occ-bar {
+            width: 80px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 2px;
+            overflow: hidden;
+            display: inline-block;
+            vertical-align: middle;
+        }
+
+        .grade-horario .grade-occupancy .occ-bar .occ-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #9E8567, #C4A882);
+            border-radius: 2px;
+            transition: width 0.5s;
+        }
+
+        .btn-del {
+            color: #8B3A3A;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border: 1px solid rgba(139, 58, 58, 0.3);
+            border-radius: 6px;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .btn-del:hover {
+            background: rgba(139, 58, 58, 0.1);
+            border-color: #8B3A3A;
+            transform: scale(1.02);
+        }
+
+        .aluno-row {
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 10px;
+            padding: 12px 16px;
+            margin-top: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+
+        .aluno-row:hover {
+            border-color: rgba(158, 133, 103, 0.1);
+        }
+
+        .aluno-row .aluno-name {
+            font-weight: 700;
+            font-size: 13px;
+            color: #E0E0E0;
+        }
+
+        .aluno-row .aluno-actions {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .btn-presenca {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 6px 14px;
+            background: linear-gradient(135deg, #9E8567, #7A6A4F);
+            color: #000;
+            font-weight: 700;
+            font-size: 12px;
+            text-decoration: none;
+            border-radius: 6px;
+            transition: all 0.3s;
+        }
+
+        .btn-presenca:hover {
+            transform: scale(1.03);
+            box-shadow: 0 0 20px rgba(158, 133, 103, 0.35);
+        }
+
+        .btn-falta {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 6px 14px;
+            background: transparent;
+            color: #8B3A3A;
+            font-weight: 700;
+            font-size: 12px;
+            text-decoration: none;
+            border: 1px solid rgba(139, 58, 58, 0.3);
+            border-radius: 6px;
+            transition: all 0.3s;
+        }
+
+        .btn-falta:hover {
+            background: rgba(139, 58, 58, 0.1);
+            border-color: #8B3A3A;
+            transform: scale(1.02);
+        }
+
+        .btn-reset-chamada {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 6px 12px;
+            background: rgba(255, 255, 255, 0.04);
+            color: #A0A0A0;
+            font-weight: 600;
+            font-size: 11px;
+            text-decoration: none;
+            border-radius: 6px;
+            transition: all 0.3s;
+        }
+
+        .btn-reset-chamada:hover {
+            background: rgba(255, 255, 255, 0.08);
+            color: #E0E0E0;
+        }
+
+        .badge-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .badge-status.presente {
+            background: rgba(158, 133, 103, 0.12);
+            color: #9E8567;
+        }
+
+        .badge-status.falta {
+            background: rgba(139, 58, 58, 0.12);
+            color: #8B3A3A;
+        }
+
+        /* --- Modal --- */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(4px);
+            z-index: 999;
+        }
+
+        .modal-criacao {
+            display: none;
+            position: fixed;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(21, 21, 21, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(158, 133, 103, 0.2);
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: 0 0 60px rgba(158, 133, 103, 0.08);
+            z-index: 1000;
+            width: 90%;
+            max-width: 380px;
+        }
+
+        .modal-criacao .modal-title {
+            font-size: 18px;
+            font-weight: 800;
+            color: #F5F5F5;
+            text-align: center;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .modal-criacao label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            color: #A0A0A0;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+        }
+
+        .modal-criacao input {
+            width: 100%;
+            padding: 12px 14px;
+            background: #1a1a1a;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 8px;
+            color: #E0E0E0;
+            font-size: 15px;
+            outline: none;
+            margin-bottom: 16px;
+            transition: all 0.3s;
+        }
+
+        .modal-criacao input:focus {
+            border-color: #9E8567;
+            box-shadow: 0 0 12px rgba(158, 133, 103, 0.2);
+        }
+
+        .modal-criacao input[readonly] {
+            color: #9E8567;
+            font-weight: 700;
+        }
+
+        .modal-criacao .btn-add {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #9E8567, #7A6A4F);
+            color: #000;
+            border: none;
+            font-weight: 800;
+            font-size: 14px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .modal-criacao .btn-add:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 24px rgba(158, 133, 103, 0.35);
+        }
+
+        .modal-criacao .btn-cancel {
+            width: 100%;
+            padding: 12px;
+            background: transparent;
+            color: #A0A0A0;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        .modal-criacao .btn-cancel:hover {
+            border-color: rgba(255, 255, 255, 0.15);
+            color: #E0E0E0;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .empty-state .empty-icon {
+            font-size: 40px;
+            margin-bottom: 12px;
+            opacity: 0.3;
+        }
+
+        .empty-state h3 {
+            font-size: 16px;
+            color: #A0A0A0;
+            margin-bottom: 6px;
+        }
+
+        .empty-state p {
+            font-size: 13px;
+            color: #555;
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0d0d0d; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+
+        @media (max-width: 860px) {
+            .col-calendario, .col-lista { min-width: 100%; }
+            .navbar { padding: 0 16px; }
+            .navbar-inner { height: 56px; }
+            .page { padding: 20px 16px; }
+            .aluno-row { flex-direction: column; align-items: flex-start; }
+        }
+    </style>
+    <link rel="stylesheet" href="/static/global.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="navbar-inner">
+            <a href="/personal" class="brand-logo">
+                <div class="logo-icon">🚀</div>
+                AuraFit Professor
+            </a>
+            <a href="/personal" class="nav-back">⬅ Painel</a>
+        </div>
+    </nav>
+
+    <div class="page">
+        <div class="hero">
+            <h1>📅 Agenda & <span>Controle de Frequência</span></h1>
+            <p>Gerencie horários, vagas e registre a presença dos seus alunos.</p>
+        </div>
+
+        <div class="layout-agenda">
+            <div class="col-calendario">
+                <div class="col-title">📆 Calendário</div>
+                <div id="calendario"></div>
+            </div>
+
+            <div class="col-lista">
+                <div class="col-title">📋 Próximas Aulas</div>
+
+                {% if agenda %}
+                    {% for item in agenda %}
+                    <div class="grade-horario">
+                        <div class="grade-header">
+                            <div>
+                                <div class="grade-title">🗓️ {{ item.info.data }} — 🕒 {{ item.info.horario }}</div>
+                                <div class="grade-occupancy" style="margin-top: 6px;">
+                                    <span>{{ item.info.vagas_ocupadas }}/{{ item.info.vagas_totais }} vagas</span>
+                                    <span class="occ-bar">
+                                        <span class="occ-fill" style="width: {{ (item.info.vagas_ocupadas / item.info.vagas_totais) * 100 }}%;"></span>
+                                    </span>
+                                </div>
+                            </div>
+                            <a href="/personal/agenda/deletar/{{ item.info.id }}" class="btn-del" onclick="return confirm('Excluir horário e todas as reservas dele?')">✕ Excluir</a>
+                        </div>
+
+                        {% if item.alunos %}
+                            <div style="margin-top: 12px;">
+                                {% for al in item.alunos %}
+                                <div class="aluno-row">
+                                    <span class="aluno-name">👤 {{ al.nome }} {{ al.sobrenome }}</span>
+                                    <div class="aluno-actions">
+                                        {% if al.status == 'Pendente' %}
+                                            <a href="/personal/agenda/chamada/{{ al.checkin_id }}/Presença" class="btn-presenca">✅ Presença</a>
+                                            <a href="/personal/agenda/chamada/{{ al.checkin_id }}/Falta" class="btn-falta">❌ Falta</a>
+                                        {% elif al.status == 'Presença' %}
+                                            <span class="badge-status presente">✅ Presença Confirmada</span>
+                                            <a href="/personal/agenda/chamada/{{ al.checkin_id }}/Pendente" class="btn-reset-chamada">↻ Desfazer</a>
+                                        {% else %}
+                                            <span class="badge-status falta">❌ Falta Registrada</span>
+                                            <a href="/personal/agenda/chamada/{{ al.checkin_id }}/Pendente" class="btn-reset-chamada">↻ Desfazer</a>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="empty-state">
+                        <div class="empty-icon">📅</div>
+                        <h3>Nenhum horário aberto</h3>
+                        <p>Clique em um dia no calendário para criar vagas.</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="overlayModal" onclick="fecharModal()"></div>
+    <div class="modal-criacao" id="formModal">
+        <div class="modal-title">➕ Abrir Horário</div>
+        <form method="POST">
+            <label>Data</label>
+            <input type="text" id="dataExibicao" readonly>
+            <input type="hidden" id="dataReal" name="data">
+
+            <label>Horário</label>
+            <input type="time" name="horario" required value="08:00">
+
+            <label>Capacidade (Vagas)</label>
+            <input type="number" name="vagas" value="1" min="1" required>
+
+            <button type="submit" class="btn-add">Confirmar e Liberar</button>
+            <button type="button" class="btn-cancel" onclick="fecharModal()">Cancelar</button>
+        </form>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            var calendarEl = document.getElementById('calendario');
+            var calendar = new FullCalendar.Calendar(calendarEl, {
+                locale: 'pt-br',
+                initialView: 'dayGridMonth',
+                headerToolbar: {
+                    left: 'prev,next',
+                    center: 'title',
+                    right: 'today'
+                },
+                selectable: true,
+                dateClick: function(info) {
+                    abrirModal(info.dateStr);
+                }
+            });
+            calendar.render();
+        });
+
+        function abrirModal(dataISO) {
+            var partes = dataISO.split("-");
+            document.getElementById("dataExibicao").value = partes[2] + "/" + partes[1] + "/" + partes[0];
+            document.getElementById("dataReal").value = dataISO;
+            document.getElementById("overlayModal").style.display = "block";
+            document.getElementById("formModal").style.display = "block";
+        }
+
+        function fecharModal() {
+            document.getElementById("overlayModal").style.display = "none";
+            document.getElementById("formModal").style.display = "none";
+        }
+    </script>
+
+</body>
+</html>

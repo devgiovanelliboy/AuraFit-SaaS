@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat - AuraFit</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #050505;
+            color: #E0E0E0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background:
+                radial-gradient(ellipse at 20% 50%, rgba(158, 133, 103, 0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(158, 133, 103, 0.04) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: #151515;
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(158, 133, 103, 0.1);
+            padding: 0 24px;
+        }
+
+        .navbar-inner {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 64px;
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #9E8567;
+            font-weight: 800;
+            font-size: 20px;
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .brand-logo .logo-icon {
+            width: 36px; height: 36px;
+            background: linear-gradient(135deg, #9E8567, #7A6A4F);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .btn-voltar {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            background: #1a1a1a;
+            color: #A0A0A0;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 13px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .btn-voltar:hover {
+            border-color: rgba(158, 133, 103, 0.3);
+            color: #9E8567;
+        }
+
+        .page {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 24px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+        }
+
+        .chat-header {
+            margin-bottom: 16px;
+        }
+
+        .chat-header h1 {
+            font-size: 20px;
+            font-weight: 800;
+            color: #F5F5F5;
+        }
+
+        .chat-header h1 span { color: #9E8567; }
+        .chat-header p { color: #A0A0A0; font-size: 13px; margin-top: 2px; }
+
+        .chat-card {
+            background: #151515;
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .messages-area {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            min-height: 300px;
+            max-height: 60vh;
+            background: #0a0a0a;
+        }
+
+        .messages-area:empty::after {
+            content: 'Nenhuma mensagem ainda. Envie uma mensagem para iniciar o chat!';
+            color: #555;
+            font-style: italic;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .msg {
+            max-width: 80%;
+            padding: 8px 14px;
+            border-radius: 12px;
+            font-size: 14px;
+            line-height: 1.5;
+            word-wrap: break-word;
+            animation: fadeIn 0.2s ease;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 4px;
+            position: relative;
+        }
+
+        .msg.mine {
+            align-self: flex-end;
+            background: #9E8567;
+            color: #000000;
+            border-bottom-right-radius: 4px;
+        }
+
+        .msg.theirs {
+            align-self: flex-start;
+            background: #2a2a2a;
+            color: #E0E0E0;
+            border-bottom-left-radius: 4px;
+        }
+
+        .msg .timestamp {
+            font-size: 0.7rem;
+            opacity: 0.7;
+            margin-left: auto;
+            white-space: nowrap;
+            align-self: flex-end;
+            line-height: 1;
+        }
+
+        .msg.mine .timestamp {
+            color: #000000;
+        }
+
+        .msg.theirs .timestamp {
+            color: #A0A0A0;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .input-area {
+            background: #151515;
+            padding: 15px 20px;
+            display: flex;
+            gap: 10px;
+            align-items: flex-end;
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        #msg-input {
+            flex: 1;
+            background: #050505;
+            color: #E0E0E0;
+            border: none;
+            border-radius: 20px;
+            padding: 12px 18px;
+            font-size: 14px;
+            font-family: inherit;
+            resize: none;
+            outline: none;
+            line-height: 1.4;
+            max-height: 120px;
+        }
+
+        #msg-input::placeholder {
+            color: #666;
+        }
+
+        #msg-input:focus {
+            box-shadow: inset 0 0 0 1px rgba(158, 133, 103, 0.3);
+        }
+
+        #btn-send {
+            background: #9E8567;
+            color: #000000;
+            border: none;
+            border-radius: 20px;
+            padding: 12px 24px;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+            font-family: inherit;
+        }
+
+        #btn-send:hover {
+            background: #B09878;
+            transform: translateY(-1px);
+        }
+
+        #btn-send:disabled {
+            background: #555;
+            color: #888;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .typing {
+            padding: 4px 20px 8px;
+            font-size: 12px;
+            color: #666;
+            font-style: italic;
+            min-height: 20px;
+            background: #0a0a0a;
+        }
+
+        @media (max-width: 600px) {
+            .page { padding: 12px; }
+            .navbar-inner { height: 56px; }
+            .msg { max-width: 90%; }
+            .input-area { padding: 12px; }
+            #btn-send { padding: 12px 16px; font-size: 13px; }
+        }
+        .top-logo {
+            text-align: center;
+            padding: 20px 0 12px;
+            background: #151515;
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(158, 133, 103, 0.1);
+            position: relative;
+            z-index: 1;
+        }
+        .top-logo img {
+            max-width: 100%;
+            max-height: 40px;
+            width: auto;
+            display: inline-block;
+        }
+    </style>
+    <link rel="stylesheet" href="/static/global.css">
+</head>
+<body>
+
+    <div class="top-logo">
+        <img src="/static/logo.svg" alt="AuraFit">
+    </div>
+
+    <nav class="navbar">
+        <div class="navbar-inner">
+            <a href="/" class="brand-logo">
+                <div class="logo-icon">💪</div>
+                AuraFit
+            </a>
+            <a href="javascript:history.back()" class="btn-voltar">⬅ Voltar</a>
+        </div>
+    </nav>
+
+    <div class="page">
+        <div class="chat-header">
+            <h1>💬 <span>{{ outro.nome }} {{ outro.sobrenome }}</span></h1>
+            <p>{{ outro.email }}</p>
+        </div>
+
+        <div class="chat-card">
+            <div class="messages-area" id="messages-area"></div>
+            <div class="typing" id="typing-indicator"></div>
+            <div class="input-area">
+                <textarea id="msg-input" rows="1" placeholder="Digite sua mensagem..." maxlength="1000"></textarea>
+                <button class="btn-send" id="btn-send">Enviar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const emailOutro = '{{ outro.email }}';
+        const emailEu = '{{ session["usuario_logado"] }}';
+        const messagesArea = document.getElementById('messages-area');
+        const msgInput = document.getElementById('msg-input');
+        const btnSend = document.getElementById('btn-send');
+        let ultimoId = 0;
+
+        function scrollToBottom() {
+            messagesArea.scrollTop = messagesArea.scrollHeight;
+        }
+
+        function formatTime(dataStr) {
+            try {
+                const partes = dataStr.split(' ');
+                if (partes.length >= 2) return partes[1].slice(0, 5);
+                return dataStr;
+            } catch { return dataStr; }
+        }
+
+        function renderMessages(mensagens) {
+            let novoUltimoId = ultimoId;
+            for (const m of mensagens) {
+                if (m.id > ultimoId) {
+                    if (m.id > novoUltimoId) novoUltimoId = m.id;
+                    const div = document.createElement('div');
+                    div.className = 'msg ' + (m.remetente_email === emailEu ? 'mine' : 'theirs');
+                    div.innerHTML = m.mensagem.replace(/\n/g, '<br>') + '<span class="timestamp">' + formatTime(m.data_envio) + '</span>';
+                    messagesArea.appendChild(div);
+                }
+            }
+            if (novoUltimoId > ultimoId) {
+                ultimoId = novoUltimoId;
+                scrollToBottom();
+            }
+        }
+
+        function buscarMensagens() {
+            fetch('/api/mensagens/' + emailOutro)
+                .then(r => r.json())
+                .then(data => {
+                    if (Array.isArray(data)) renderMessages(data);
+                })
+                .catch(() => {});
+        }
+
+        function enviarMensagem() {
+            const texto = msgInput.value.trim();
+            if (!texto) return;
+
+            btnSend.disabled = true;
+            btnSend.textContent = '...';
+
+            fetch('/api/enviar_mensagem', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ destinatario: emailOutro, mensagem: texto })
+            })
+            .then(r => r.json())
+            .then(data => {
+                if (data.ok) {
+                    msgInput.value = '';
+                    msgInput.style.height = 'auto';
+                    buscarMensagens();
+                }
+            })
+            .finally(() => {
+                btnSend.disabled = false;
+                btnSend.textContent = 'Enviar';
+            });
+        }
+
+        msgInput.addEventListener('input', function() {
+            this.style.height = 'auto';
+            this.style.height = Math.min(this.scrollHeight, 120) + 'px';
+        });
+
+        msgInput.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                enviarMensagem();
+            }
+        });
+
+        btnSend.addEventListener('click', enviarMensagem);
+
+        buscarMensagens();
+        setInterval(buscarMensagens, 3000);
+    </script>
+</body>
+</html>

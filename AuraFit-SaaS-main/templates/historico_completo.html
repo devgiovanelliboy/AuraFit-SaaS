@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Histórico Completo - AuraFit</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', sans-serif; background: #000; color: #E0E0E0; min-height: 100vh; }
+        body::before {
+            content: ''; position: fixed; top: 0; left: 0;
+            width: 100%; height: 100%;
+            background:
+                radial-gradient(ellipse at 20% 50%, rgba(158, 133, 103, 0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(158, 133, 103, 0.04) 0%, transparent 50%);
+            pointer-events: none; z-index: 0;
+        }
+        .navbar {
+            position: sticky; top: 0; z-index: 100;
+            background: #151515; backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(158, 133, 103, 0.1);
+            padding: 0 24px;
+        }
+        .navbar-inner {
+            max-width: 1100px; margin: 0 auto;
+            display: flex; justify-content: space-between; align-items: center;
+            height: 64px;
+        }
+        .brand-logo {
+            display: flex; align-items: center; gap: 10px;
+            color: #9E8567; font-weight: 800; font-size: 20px;
+            text-decoration: none; letter-spacing: 1px;
+        }
+        .nav-items a {
+            color: #A0A0A0; text-decoration: none; font-weight: 600;
+            font-size: 13px; padding: 8px 14px; border-radius: 8px;
+            transition: all 0.3s;
+        }
+        .nav-items a:hover { color: #9E8567; background: rgba(158, 133, 103, 0.08); }
+        .page { position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; padding: 32px 24px; }
+        .hero { margin-bottom: 28px; }
+        .hero h1 { font-size: 24px; font-weight: 800; }
+        .hero h1 span { color: #9E8567; }
+        .hero p { color: #A0A0A0; font-size: 14px; margin-top: 4px; }
+
+        .card {
+            background: #151515; backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 16px; padding: 24px; box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+            margin-bottom: 24px;
+        }
+        .card h2 { color: #F5F5F5; font-size: 16px; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+
+        table { width: 100%; border-collapse: collapse; font-size: 13px; }
+        th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.04); }
+        th { color: #9E8567; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; background: #1a1a1a; }
+        tr:hover { background: #1a1a1a; }
+
+        .badge { padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; }
+        .badge-green { background: rgba(158, 133, 103, 0.12); color: #9E8567; }
+        .badge-yellow { background: rgba(255,144,0,0.12); color: #9E8567; }
+        .badge-red { background: rgba(255,68,68,0.12); color: #8B3A3A; }
+        .badge-gray { background: #1a1a1a; color: #A0A0A0; }
+
+        .alert-box {
+            background: rgba(255,144,0,0.06); border: 1px solid rgba(255,144,0,0.15);
+            border-left: 4px solid #9E8567; border-radius: 8px; padding: 12px 16px; margin-bottom: 10px;
+        }
+        .alert-box .meta { color: #A0A0A0; font-size: 12px; }
+        .alert-box .texto { color: #A0A0A0; font-size: 13px; margin-top: 6px; white-space: pre-wrap; font-family: inherit; }
+
+        pre { white-space: pre-wrap; font-family: inherit; font-size: 13px; color: #A0A0A0; background: rgba(0,0,0,0.2); padding: 12px; border-radius: 6px; margin: 8px 0 0 0; line-height: 1.5; }
+
+        @media (max-width: 768px) {
+            .page { padding: 20px 16px; }
+            .card { padding: 16px; }
+            th, td { padding: 8px; }
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0d0d0d; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+        .top-logo {
+            text-align: center;
+            padding: 20px 0 12px;
+            background: #151515;
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(158, 133, 103, 0.1);
+            position: relative;
+            z-index: 1;
+        }
+        .top-logo img {
+            max-width: 100%;
+            max-height: 40px;
+            width: auto;
+            display: inline-block;
+        }
+    </style>
+    <link rel="stylesheet" href="/static/global.css">
+</head>
+<body>
+
+<div class="top-logo">
+    <img src="/static/logo.svg" alt="AuraFit">
+</div>
+
+<nav class="navbar">
+    <div class="navbar-inner">
+        <a href="/personal" class="brand-logo">⬅ AuraFit</a>
+        <div class="nav-items">
+            <a href="/personal">🏠 Painel</a>
+        </div>
+    </div>
+</nav>
+
+<div class="page">
+    <div class="hero">
+        <h1>📋 Histórico Completo: <span>{{ aluno.nome }} {{ aluno.sobrenome }}</span></h1>
+        <p>{{ aluno.email }} {% if aluno.limitacoes and aluno.limitacoes != 'Nenhuma' %} | ⚠️ Limitação: {{ aluno.limitacoes }}{% endif %}</p>
+    </div>
+
+    <div class="card">
+        <h2>🏋️ Treinos Criados</h2>
+        {% if treinos %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Data</th>
+                    <th>Status</th>
+                    <th>Objetivo</th>
+                    <th>Foco</th>
+                    <th>Validade</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for t in treinos %}
+                <tr>
+                    <td>{{ t.data_criacao }}</td>
+                    <td>
+                        {% if t.status == 'ativo' %}<span class="badge badge-green">✅ Ativo</span>
+                        {% elif t.status == 'pendente' %}<span class="badge badge-yellow">⏳ Pendente</span>
+                        {% elif t.status == 'arquivado' %}<span class="badge badge-gray">📦 Arquivado</span>
+                        {% else %}<span class="badge badge-gray">{{ t.status }}</span>{% endif %}
+                    </td>
+                    <td>{{ t.objetivo }}</td>
+                    <td>{{ t.foco }}</td>
+                    <td>{{ t.data_validade if t.data_validade else '-' }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p style="color: #555; font-style: italic;">Nenhum treino criado ainda.</p>
+        {% endif %}
+    </div>
+
+    <div class="card">
+        <h2>⚠️ Observações e Reclamações dos Treinos</h2>
+        {% if historico_treinos %}
+            {% for h in historico_treinos %}
+            {% set palavras = ['dor', 'dificuldade', 'lesão', 'lesao', 'desconforto', 'não consegui', 'nao consegui', 'estralo', 'queimação', 'queimacao', 'tontura', 'passar mal'] %}
+            {% set tem_alerta = false %}
+            {% for p in palavras %}{% if p in h['cargas_anotadas'].lower() %}{% set tem_alerta = true %}{% endif %}{% endfor %}
+            <div class="alert-box" style="{% if tem_alerta %}border-left-color: #9E8567;{% else %}border-left-color: #9E8567;{% endif %}">
+                <div class="meta">
+                    <strong>{{ h.tipo_treino }}</strong> — {{ h.data_execucao }}
+                    {% if tem_alerta %}<span style="color: #9E8567; font-weight: 700;"> ⚠️ Alerta</span>{% endif %}
+                </div>
+                <div class="texto">{{ h.cargas_anotadas }}</div>
+            </div>
+            {% endfor %}
+        {% else %}
+        <p style="color: #555; font-style: italic;">Nenhum treino executado ainda.</p>
+        {% endif %}
+    </div>
+
+    <div class="card">
+        <h2>📊 Avaliações Físicas (Progresso)</h2>
+        {% if progresso %}
+        <div style="overflow-x: auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Data</th>
+                        <th>Peso</th>
+                        <th>Altura</th>
+                        <th>IMC</th>
+                        <th>% Gordura</th>
+                        <th>M. Magra</th>
+                        <th>Cintura</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for p in progresso %}
+                    <tr>
+                        <td>{{ p.data_registro }}</td>
+                        <td>{{ p.peso }} kg</td>
+                        <td>{{ p.altura }} m</td>
+                        <td>{{ p.imc }}</td>
+                        <td>{{ p.percentual_gordura }}%</td>
+                        <td>{{ p.massa_magra }} kg</td>
+                        <td>{{ p.cintura or '-' }} cm</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p style="color: #555; font-style: italic;">Nenhuma avaliação registrada.</p>
+        {% endif %}
+    </div>
+</div>
+
+</body>
+</html>

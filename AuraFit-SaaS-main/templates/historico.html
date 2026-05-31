@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minha Evolução - Personal IA</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; background-color: #050505; color: #E0E0E0; max-width: 650px; margin: 40px auto; padding: 20px; }
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background:
+                radial-gradient(ellipse at 20% 50%, rgba(158, 133, 103, 0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(158, 133, 103, 0.04) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+        h1, h2 { color: #F5F5F5; text-align: center; }
+        .box { background: #151515; backdrop-filter: blur(20px); padding: 20px; border-radius: 8px; margin-bottom: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); border: 1px solid rgba(255, 255, 255, 0.06); }
+        .item-historico { background: #1a1a1a; padding: 15px; border-radius: 6px; margin-bottom: 15px; border-left: 4px solid #9E8567; }
+        .data-badge { font-size: 13px; color: #A0A0A0; font-weight: bold; }
+        .treino-badge { font-size: 16px; color: #9E8567; font-weight: bold; margin-bottom: 5px; }
+        select { width: 100%; padding: 12px; background: #1a1a1a; border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 4px; color: #E0E0E0; font-size: 16px; font-weight: bold; }
+        select:focus { border-color: #9E8567; outline: none; }
+        pre { white-space: pre-wrap; margin: 5px 0 0 0; color: #E0E0E0; font-size: 14px; background: #1a1a1a; padding: 10px; border-radius: 4px; }
+        .links { text-align: center; margin-top: 30px; }
+        .links a { color: #9E8567; text-decoration: none; font-weight: bold; margin: 0 10px; }
+        .canvas-container { background: #1a1a1a; padding: 15px; border-radius: 6px; margin-top: 15px; }
+        .top-logo {
+            text-align: center;
+            padding: 20px 0 12px;
+            background: #151515;
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(158, 133, 103, 0.1);
+            position: relative;
+            z-index: 1;
+        }
+        .top-logo img {
+            max-width: 100%;
+            max-height: 40px;
+            width: auto;
+            display: inline-block;
+        }
+    </style>
+    <link rel="stylesheet" href="/static/global.css">
+</head>
+<body>
+
+    <div class="top-logo">
+        <img src="/static/logo.svg" alt="AuraFit">
+    </div>
+
+    <h1>📊 Evolução de Carga</h1>
+
+    <div class="box">
+        <h2 style="font-size: 18px; margin-bottom: 10px; text-align: left; color: #A0A0A0;">🔍 Selecionar Gráfico do Treino:</h2>
+        <form method="GET" id="formFiltro">
+            <select name="treino_filtro" onchange="document.getElementById('formFiltro').submit()">
+                <option value="TREINO A" {% if treino_atual == 'TREINO A' %}selected{% endif %}>Treino A (Peito / Superiores)</option>
+                <option value="TREINO B" {% if treino_atual == 'TREINO B' %}selected{% endif %}>Treino B (Costas / Membros Superiores)</option>
+                <option value="TREINO C" {% if treino_atual == 'TREINO C' %}selected{% endif %}>Treino C (Pernas / Inferiores)</option>
+                <option value="TREINO D" {% if treino_atual == 'TREINO D' %}selected{% endif %}>Treino D (Ombros / Isolados)</option>
+                <option value="TREINO E" {% if treino_atual == 'TREINO E' %}selected{% endif %}>Treino E</option>
+            </select>
+        </form>
+    </div>
+
+    <div class="box">
+        <h2>💪 Evolução de Carga: {{ treino_atual }}</h2>
+        <div class="canvas-container">
+            <canvas id="graficoLinhaForca"></canvas>
+        </div>
+    </div>
+
+    <div class="box">
+        <h2>📋 Histórico de Anotações Completas</h2>
+        {% if historico %}
+            {% for registro in historico %}
+                <div class="item-historico">
+                    <div class="treino-badge">🏋️‍♂️ {{ registro.tipo_treino }}</div>
+                    <div class="data-badge">📅 Data: {{ registro.data_execucao }}</div>
+                    <pre>{{ registro.cargas_anotadas }}</pre>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p style="text-align: center; color: #A0A0A0; font-style: italic; padding: 20px;">Nenhum registro encontrado.</p>
+        {% endif %}
+    </div>
+
+    <div class="links">
+        <a href="/meus_treinos">💪 Central</a> | 
+        <a href="/iniciar_treino">🏋️‍♂️ Treinar</a>
+    </div>
+
+    <script>
+        var datasX = {{ datas_linha|safe }};
+        var cargasY = {{ cargas_linha|safe }};
+
+        var ctxLinha = document.getElementById('graficoLinhaForca').getContext('2d');
+        new Chart(ctxLinha, {
+            type: 'line',
+            data: {
+                labels: datasX,
+                datasets: [{
+                    label: 'Peso do Exercício Principal (kg)',
+                    data: cargasY,
+                    backgroundColor: 'rgba(158, 133, 103, 0.1)',
+                    borderColor: '#9E8567',
+                    borderWidth: 3,
+                    pointBackgroundColor: '#fff',
+                    pointBorderColor: '#9E8567',
+                    pointRadius: 6,
+                    tension: 0.2
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: { color: '#A0A0A0', stepSize: 5 },
+                        grid: { color: 'rgba(255, 255, 255, 0.06)' }
+                    },
+                    x: {
+                        ticks: { color: '#A0A0A0' },
+                        grid: { display: false }
+                    }
+                }
+            }
+        });
+    </script>
+
+</body>
+</html>

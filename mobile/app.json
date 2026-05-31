@@ -1,0 +1,33 @@
+{
+  "expo": {
+    "name": "AuraFit",
+    "slug": "aurafit",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.aurafit.app"
+    },
+    "android": {
+      "package": "com.aurafit.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#1a1a2e",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      }
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "extra": {
+      "apiUrl": "http://192.168.3.11:5000/api",
+      "eas": {
+        "projectId": "b4d7f263-c30f-43d5-99df-a3dcc838386a"
+      }
+    },
+    "owner": "devgiovanelliboy"
+  }
+}

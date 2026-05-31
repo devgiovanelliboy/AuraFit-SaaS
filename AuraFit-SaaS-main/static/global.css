@@ -1,0 +1,247 @@
+/* ============================================
+   AURAFIT — Cyberpunk Luxe Engine
+   Paleta fixa: Fundo #050505 | Bronze #9E8567 | Texto #E0E0E0
+   ============================================ */
+
+/* --- 5. ENTRANCE — Fade Slide-Up --- */
+@keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+body {
+    animation: bodyBoot 0.8s ease-out;
+}
+
+@keyframes bodyBoot {
+    0%   { opacity: 0; }
+    100% { opacity: 1; }
+}
+
+.card, .box, .chat-card, .hero-content, .login-container,
+.phil-card, .plan-card, .testimonial-card,
+.item-historico, .item-aula, .grade-horario,
+.personal-block, .exercise-card, .exercise-row,
+.pending-banner, .card-bloco, .secao-bloco,
+.chat-panel, .hero-tag, .student-content,
+.plan-card.featured, .ba-card {
+    animation: fadeSlideUp 0.6s ease-out both;
+}
+
+/* Stagger for grids & lists */
+.grid-3 > *, .plans-grid > *, .testimonial-grid > *,
+.student-features > *, .before-after > *,
+.exercise-list > *, table tbody tr,
+.nav-items > * {
+    animation: fadeSlideUp 0.5s ease-out both;
+}
+.grid-3 > *:nth-child(1), .plans-grid > *:nth-child(1),
+.testimonial-grid > *:nth-child(1), table tbody tr:nth-child(1) { animation-delay: 0.05s; }
+.grid-3 > *:nth-child(2), .plans-grid > *:nth-child(2),
+.testimonial-grid > *:nth-child(2), table tbody tr:nth-child(2) { animation-delay: 0.10s; }
+.grid-3 > *:nth-child(3), .plans-grid > *:nth-child(3),
+.testimonial-grid > *:nth-child(3), table tbody tr:nth-child(3) { animation-delay: 0.15s; }
+table tbody tr:nth-child(4)  { animation-delay: 0.20s; }
+table tbody tr:nth-child(5)  { animation-delay: 0.25s; }
+table tbody tr:nth-child(6)  { animation-delay: 0.30s; }
+table tbody tr:nth-child(7)  { animation-delay: 0.35s; }
+table tbody tr:nth-child(8)  { animation-delay: 0.40s; }
+table tbody tr:nth-child(9)  { animation-delay: 0.45s; }
+table tbody tr:nth-child(10) { animation-delay: 0.50s; }
+
+/* --- 3. MICRO-TRANSITIONS — Smoothness --- */
+.btn, .btn-primary, .btn-success, .btn-secondary, .btn-danger,
+.btn-criar, .btn-ver, .btn-desvincular, .btn-voltar,
+.btn-submit, .btn-reset, .btn-checkin, .btn-cancelar,
+.btn-add, .btn-salvar, .btn-presenca, .btn-falta,
+.btn-reset-chamada, .btn-bloqueado, .btn-gerar-ia,
+.header-btn, .hero-cta, .student-btn, .plan-btn,
+.btn-send, #btn-send,
+a, .card, .box, .phil-card, .plan-card, .testimonial-card,
+.exercise-card, .exercise-row, .msg, .msg.mine, .msg.theirs,
+.chat-card, .navbar, .tab-btn, .tab-link,
+.personal-block, .item-historico, .item-aula, .grade-horario,
+.aluno-row, .card-bloco, .secao-bloco, .pending-banner,
+.load-input-group, .badge,
+.top-logo, .header, .chat-panel, .chat-panel-header,
+.chat-float-btn, .input-area,
+input, select, textarea, button,
+.plan-card.featured, .login-container, .particle,
+.student-feat, .phil-icon, .hero-scroll, .hero-tag,
+.ba-card, .ba-placeholder, .section-divider,
+.rest-timer-display, .timer-btn {
+    transition: all 0.3s ease-in-out !important;
+}
+
+/* Hover — Cards scale + glow */
+.card:hover, .box:hover, .phil-card:hover, .plan-card:hover,
+.testimonial-card:hover, .exercise-card:hover,
+.exercise-row:hover, .personal-block:hover, .grade-horario:hover,
+.item-historico:hover, .item-aula:hover, .card-bloco:hover,
+.secao-bloco:hover, .aluno-row:hover, .login-container:hover,
+.ba-card:hover, .chat-card:hover {
+    transform: scale(1.01) !important;
+    box-shadow: 0 0 24px rgba(158, 133, 103, 0.12) !important;
+}
+
+/* Hover — Buttons scale + glow */
+.btn:hover, .btn-primary:hover, .btn-success:hover,
+.btn-criar:hover, .header-btn:hover, .hero-cta:hover,
+.student-btn:hover, .btn-submit:hover, .btn-salvar:hover,
+.btn-add:hover, .btn-checkin:hover,
+.plan-card.featured .plan-btn:hover,
+.btn-send:hover, #btn-send:hover,
+button[type="submit"]:hover, .btn-presenca:hover,
+.btn-reset:hover, .btn-secondary:hover {
+    transform: scale(1.03) !important;
+    box-shadow: 0 0 20px rgba(158, 133, 103, 0.35) !important;
+}
+
+/* Hover — Links subtle glow */
+a:hover, .nav-items a:hover, .toggle-form a:hover {
+    text-shadow: 0 0 8px rgba(158, 133, 103, 0.3);
+}
+
+/* --- 1. GLOW — Neon Bronze --- */
+/* Input focus glow */
+input:focus, select:focus, textarea:focus,
+#msg-input:focus, .load-input-group:focus-within {
+    box-shadow: 0 0 14px rgba(158, 133, 103, 0.25),
+                0 0 0 1px #9E8567 !important;
+    border-color: #9E8567 !important;
+}
+
+/* Active tab glow */
+.tab-btn.active, .tab-link.active {
+    box-shadow: 0 0 16px rgba(158, 133, 103, 0.30) !important;
+}
+
+/* Logo triangle bronze glow */
+.top-logo img {
+    filter: drop-shadow(0 0 10px rgba(158, 133, 103, 0.30));
+    transition: filter 0.3s ease-in-out;
+}
+
+.top-logo:hover img {
+    filter: drop-shadow(0 0 18px rgba(158, 133, 103, 0.50));
+}
+
+/* Brand logo icon glow */
+.brand-logo .logo-icon {
+    box-shadow: 0 0 12px rgba(158, 133, 103, 0.20);
+    transition: all 0.3s ease-in-out;
+}
+.brand-logo:hover .logo-icon {
+    box-shadow: 0 0 20px rgba(158, 133, 103, 0.40);
+    transform: scale(1.05);
+}
+
+/* Chat float button glow boost */
+.chat-float-btn {
+    box-shadow: 0 0 16px rgba(158, 133, 103, 0.35) !important;
+}
+
+.chat-float-btn:hover {
+    box-shadow: 0 0 28px rgba(158, 133, 103, 0.50) !important;
+}
+
+/* Scrollbar bronze glow */
+::-webkit-scrollbar-thumb {
+    background: #9E8567 !important;
+    box-shadow: inset 0 0 8px rgba(158, 133, 103, 0.25);
+    border-radius: 3px;
+}
+::-webkit-scrollbar-track {
+    background: #0d0d0d !important;
+}
+
+/* Hero scroll line glow */
+.hero-scroll .line {
+    box-shadow: 0 0 6px rgba(158, 133, 103, 0.3);
+}
+
+/* Section divider glow */
+.section-divider {
+    box-shadow: 0 0 8px rgba(158, 133, 103, 0.2);
+}
+
+/* Rest timer display glow */
+.rest-timer-display.running {
+    text-shadow: 0 0 12px rgba(158, 133, 103, 0.40);
+}
+
+/* Badge glow */
+.badge-success, .badge-green {
+    box-shadow: 0 0 8px rgba(158, 133, 103, 0.20);
+}
+
+/* --- 2. DARK GLASSMORPHISM — Frosted Glass --- */
+.navbar, .header, .top-logo,
+.input-area, .chat-panel,
+.modal-criacao, .chat-panel-header,
+.chat-float-btn {
+    background: rgba(21, 21, 21, 0.85) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+}
+
+/* --- 4. GEOMETRIC TECH BORDERS — Faceted Corners --- */
+/* Cards — asymmetrical faceted radius */
+.card, .box, .chat-card, .phil-card, .plan-card,
+.testimonial-card, .login-container, .card-bloco,
+.secao-bloco, .personal-block,
+.plan-card.featured, .grade-horario,
+.ba-card, .ba-placeholder {
+    border-radius: 4px 18px 4px 18px / 18px 4px 18px 4px !important;
+}
+
+/* Chat bubbles — cut-corner tech style */
+.msg.mine {
+    border-radius: 14px 14px 4px 14px !important;
+}
+.msg.theirs {
+    border-radius: 14px 14px 14px 4px !important;
+}
+
+/* Buttons — faceted tech corners */
+.btn, .btn-primary, .btn-success, .btn-secondary, .btn-danger,
+.btn-criar, .btn-voltar, .btn-submit, .btn-salvar,
+.btn-add, .btn-checkin, .btn-presenca, .btn-falta,
+.btn-reset, .btn-reset-chamada, .btn-desvincular, .btn-ver,
+.btn-bloqueado, .btn-gerar-ia,
+.header-btn, .hero-cta, .student-btn, .plan-btn,
+.tab-btn, .tab-link, #btn-send, .btn-send,
+button[type="submit"], button[type="button"] {
+    border-radius: 4px 12px 4px 12px / 12px 4px 12px 4px !important;
+}
+
+/* Form inputs — faceted */
+input, select, textarea,
+#msg-input, .load-input-group {
+    border-radius: 4px 10px 4px 10px / 10px 4px 10px 4px !important;
+}
+
+/* Chat float button — unique faceted shape */
+.chat-float-btn {
+    border-radius: 14px 4px 14px 4px / 4px 14px 4px 14px !important;
+}
+
+/* Pending banner */
+.pending-banner {
+    border-radius: 4px 14px 4px 14px / 14px 4px 14px 4px !important;
+}
+
+/* Timer area */
+.rest-timer-area {
+    border-radius: 4px 14px 4px 14px / 14px 4px 14px 4px !important;
+}
+
+/* Timer buttons */
+.timer-btn {
+    border-radius: 4px 8px 4px 8px / 8px 4px 8px 4px !important;
+}
+
+/* Exercise cards */
+.exercise-card, .exercise-row, .aluno-row {
+    border-radius: 4px 12px 4px 12px / 12px 4px 12px 4px !important;
+}

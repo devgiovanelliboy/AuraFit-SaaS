@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>AuraFit - Painel do Personal</title>
+    <style>
+        body {
+            background: #050505;
+            color: #e0e0e0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background:
+                radial-gradient(ellipse at 20% 50%, rgba(158, 133, 103, 0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(158, 133, 103, 0.04) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #151515;
+            backdrop-filter: blur(20px);
+            padding: 15px 25px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-left: 5px solid #9E8567;
+        }
+        h1, h2 {
+            margin: 0;
+            color: #F5F5F5;
+        }
+        h1 { font-size: 24px; display: flex; align-items: center; gap: 10px; }
+        h2 { font-size: 18px; margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            text-decoration: none;
+            font-size: 14px;
+            transition: background 0.2s;
+            white-space: nowrap;
+        }
+        .btn-primary { background-color: #9E8567; color: #000000; font-weight: bold; }
+        .btn-primary:hover { background-color: #7A6A4F; }
+        .btn-danger { background-color: #8B3A3A; color: #E0E0E0; text-align: center; }
+        .btn-danger:hover { background-color: #6B2A2A; }
+        .btn-success { background: linear-gradient(135deg, #9E8567, #7A6A4F); color: #000000; }
+        .btn-success:hover { background: linear-gradient(135deg, #7A6A4F, #5A4D3A); transform: translateY(-2px); box-shadow: 0 8px 25px rgba(158, 133, 103, 0.3); }
+        .btn-secondary { background-color: #222222; color: #E0E0E0; border: 1px solid #9E8567; }
+        .btn-secondary:hover { background-color: #444; }
+        .card {
+            background: #151515;
+            backdrop-filter: blur(20px);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            overflow-x: auto;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        th, td {
+            padding: 12px 10px;
+            text-align: left;
+            border-bottom: 1px solid #2d2d2d;
+            white-space: nowrap;
+        }
+        th {
+            background: #151515;
+            color: #9E8567;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 11px;
+            letter-spacing: 0.5px;
+        }
+        tr:hover { background-color: #252525; }
+        .badge {
+            padding: 6px 10px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+        .badge-danger { background-color: #8B3A3A; color: #E0E0E0; }
+        .badge-success { background: linear-gradient(135deg, #9E8567, #7A6A4F); color: #000000; }
+        
+        .input-reset {
+            padding: 5px;
+            width: 90px;
+            border-radius: 4px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            background: #1a1a1a;
+            color: #E0E0E0;
+            font-size: 12px;
+        }
+        .btn-reset {
+            padding: 5px 10px;
+            background-color: #9E8567;
+            color: #000000;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .btn-reset:hover { background-color: #7A6A4F; }
+        select {
+            padding: 6px;
+            background: #1a1a1a;
+            color: #E0E0E0;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 4px;
+            font-size: 12px;
+        }
+        .chat-float-btn {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #9E8567, #7A6A4F);
+            color: #E0E0E0;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 4px 16px rgba(158, 133, 103, 0.4);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+        .chat-float-btn:hover {
+            transform: scale(1.08);
+            box-shadow: 0 6px 24px rgba(158, 133, 103, 0.5);
+        }
+        .chat-float-btn .badge-float {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            background: #8B3A3A;
+            color: #E0E0E0;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 10px;
+            display: none;
+            min-width: 20px;
+            text-align: center;
+        }
+        .chat-panel {
+            display: none;
+            position: fixed;
+            bottom: 92px;
+            right: 24px;
+            width: 320px;
+            max-height: 420px;
+            background-color: #1e1e1e;
+            border: 1px solid #333;
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.6);
+            z-index: 9998;
+            overflow: hidden;
+            flex-direction: column;
+        }
+        .chat-panel.show { display: flex; }
+        .chat-panel-header {
+            padding: 14px 16px;
+            background: #9E8567;
+            color: #E0E0E0;
+            font-weight: 700;
+            font-size: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .chat-panel-header .close-btn {
+            background: none;
+            border: none;
+            color: #E0E0E0;
+            font-size: 18px;
+            cursor: pointer;
+            opacity: 0.8;
+        }
+        .chat-panel-header .close-btn:hover { opacity: 1; }
+        .chat-panel-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 8px;
+        }
+        .chat-panel-body a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 14px;
+            color: #E0E0E0;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 8px;
+        }
+        .chat-panel-body a:hover {
+            background-color: rgba(158, 133, 103, 0.12);
+            color: #9E8567;
+        }
+        .chat-panel-body .panel-title {
+            padding: 8px 14px 10px;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #A0A0A0;
+            font-weight: 600;
+            border-bottom: 1px solid #333;
+            margin-bottom: 4px;
+        }
+        .unread-badge {
+            display: none;
+            background: #8B3A3A;
+            color: #E0E0E0;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 10px;
+            margin-left: 4px;
+            vertical-align: top;
+        }
+        .top-logo {
+            text-align: center;
+            padding: 20px 0 12px;
+            background: #151515;
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(158, 133, 103, 0.1);
+            position: relative;
+            z-index: 1;
+        }
+        .top-logo img {
+            max-width: 100%;
+            max-height: 40px;
+            width: auto;
+            display: inline-block;
+        }
+    </style>
+    <link rel="stylesheet" href="/static/global.css">
+</head>
+<body>
+
+<div class="top-logo">
+    <img src="/static/logo.svg" alt="AuraFit">
+</div>
+
+<div class="container">
+
+    <div class="header">
+        <h1>🚀 AURAFIT PROFESSOR</h1>
+        <div>
+            <a href="{{ url_for('personal_agenda') }}" class="btn btn-primary">🗓️ Gerenciar Minha Agenda</a>
+            <a href="{{ url_for('logout') }}" class="btn btn-danger" style="margin-left: 10px;">Sair</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>🔔 Novas Fichas Aguardando Análise Técnica</h2>
+        {% if pendentes %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Aluno</th>
+                    <th>Objetivo</th>
+                    <th>Foco Prioritário</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for t in pendentes %}
+                <tr>
+                    <td>
+                        <strong>{{ t.nome }} {{ t.sobrenome }}</strong><br>
+                        <span style="font-size: 12px; color: #A0A0A0;">{{ t.usuario_email }}</span>
+                    </td>
+                    <td>{{ t.objetivo }}</td>
+                    <td><span style="color: #9E8567;">{{ t.foco }}</span></td>
+                    <td>
+                        <a href="{{ url_for('personal_revisar_treino', id_treino=t.id) }}" class="btn btn-success" style="font-size: 12px; padding: 6px 12px;">🔍 Ajustar & Ativar Ficha</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else: %}
+        <p style="color: #A0A0A0; margin: 10px 0 0 0;">Nenhuma ficha pendente de revisão no momento.</p>
+        {% endif %}
+    </div>
+
+    {% if alertas %}
+    <div class="card" style="border-left: 4px solid #9E8567;">
+        <h2 style="color: #F5F5F5;">⚠️ Alertas de Observações dos Alunos</h2>
+        <p style="color: #A0A0A0; font-size: 13px; margin-top: -10px; margin-bottom: 15px;">Alunos relataram dores, desconforto ou dificuldade nos treinos abaixo.</p>
+        {% for a in alertas %}
+        <div style="background: rgba(255, 144, 0, 0.06); border: 1px solid rgba(255, 144, 0, 0.15); border-radius: 8px; padding: 14px 16px; margin-bottom: 10px;" id="alerta-{{ a.id }}">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;">
+                <div>
+                    <strong style="color: #9E8567;">👤 {{ a.nome }} {{ a.sobrenome }}</strong>
+                    <span style="color: #A0A0A0; font-size: 12px; margin-left: 8px;">{{ a.data_execucao }}</span>
+                    <span style="color: #A0A0A0; font-size: 12px; margin-left: 8px;">{{ a.tipo_treino }}</span>
+                </div>
+                <div style="display: flex; gap: 6px; flex-shrink: 0;">
+                    <button onclick="marcarVisualizado({{ a.id }})" style="background: rgba(255,255,255,0.08); color: #E0E0E0; border: 1px solid #555; border-radius: 6px; padding: 4px 12px; font-size: 12px; font-weight: 600; cursor: pointer;">✓ Visualizado</button>
+                    <a href="{{ url_for('ver_treino_compartilhado', email_aluno=a.usuario_email) }}" class="btn btn-primary" style="font-size: 11px; padding: 4px 10px; text-decoration: none;">📋 Ver Evolução</a>
+                </div>
+            </div>
+            <pre style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 6px; margin: 8px 0 0 0; font-size: 13px; color: #ddd; white-space: pre-wrap; font-family: inherit;">{{ a.cargas_anotadas }}</pre>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="card">
+        <h2>👥 Meus Alunos Ativos</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Ficha Técnica / Aluno</th>
+                    <th>Restrições & Saúde (Salvo)</th>
+                    <th>Ficha Atual</th>
+                    <th>Controle Corporal</th>
+                    <th>Evolução Prática</th>
+                    <th>Renovar / Alterar Nível</th>
+                    <th>Ação</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for aluno in alunos %}
+                <tr>
+                    <td>
+                        <strong>{{ aluno.nome }} {{ aluno.sobrenome }}</strong><br>
+                        <span style="font-size: 11px; color: #A0A0A0;">Vence em: {{ aluno.data_validade if aluno.data_validade else 'Sem ficha ativa' }}</span>
+                    </td>
+                    <td>
+                        {% if aluno.limitacoes and aluno.limitacoes != 'Nenhuma' %}
+                        <span class="badge badge-danger">⚠️ Restrição: {{ aluno.limitacoes }}</span>
+                        {% else %}
+                        <span class="badge badge-success">✅ Sem restrições médicas</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if aluno.data_validade %}
+                        <a href="{{ url_for('ver_treino_compartilhado', email_aluno=aluno.email) }}" class="btn btn-secondary" style="font-size: 12px; padding: 5px 10px;">📄 Ver Ficha Atual</a>
+                        {% else %}
+                        <span style="color: #A0A0A0; font-size: 12px;">Nenhuma</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <a href="{{ url_for('progresso_aluno', email_aluno=aluno.email) }}" class="btn btn-secondary" style="font-size: 12px; padding: 5px 10px;">⚖️ Avaliação Física</a>
+                    </td>
+                    <td>
+                        {% if aluno.data_validade %}
+                        <a href="{{ url_for('ver_treino_compartilhado', email_aluno=aluno.email) }}?treino_filtro=TREINO+A" class="btn btn-success" style="font-size: 12px; padding: 5px 10px; font-weight: bold;">📊 Evolução de Carga</a>
+                        {% else %}
+                        <span style="color: #A0A0A0; font-size: 12px;">Indisponível</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <form action="{{ url_for('criar_treino_manual', email_aluno=aluno.email) }}" method="POST" style="margin: 0; display: flex; flex-direction: column; gap: 4px;">
+                            <input type="hidden" name="objetivo" value="{{ aluno.objetivo if aluno.objetivo else 'Hipertrofia / Ganho de Massa' }}">
+                            <input type="hidden" name="foco" value="{{ aluno.foco if aluno.foco else 'Membros Superiores (Peito, Costas, Braços)' }}">
+                            <select name="nivel">
+                                <option value="Iniciante" {% if aluno.nivel == 'Iniciante' %}selected{% endif %}>Iniciante</option>
+                                <option value="Intermediário" {% if aluno.nivel == 'Intermediário' or not aluno.nivel %}selected{% endif %}>Intermediário</option>
+                                <option value="Avançado" {% if aluno.nivel == 'Avançado' %}selected{% endif %}>Avançado</option>
+                            </select>
+                            <select name="dias">
+                                <option value="5" {% if aluno.dias == '5' %}selected{% endif %}>5 Dias</option>
+                                <option value="4" {% if aluno.dias == '4' %}selected{% endif %}>4 Dias</option>
+                                <option value="3" {% if aluno.dias == '3' %}selected{% endif %}>3 Dias</option>
+                                <option value="2" {% if aluno.dias == '2' %}selected{% endif %}>2 Dias</option>
+                                <option value="1" {% if aluno.dias == '1' %}selected{% endif %}>1 Dia</option>
+                            </select>
+                            <button type="submit" class="btn btn-primary" style="font-size: 11px; padding: 4px 8px; font-weight: normal;">⚡ Atualizar Treino</button>
+                        </form>
+                    </td>
+                    <td>
+                        <a href="{{ url_for('historico_completo_aluno', email_aluno=aluno.email) }}" class="btn btn-primary" style="font-size: 12px; padding: 4px 10px; display: inline-block; margin-bottom: 6px; text-decoration: none;">📋 Histórico</a>
+                        <a href="{{ url_for('chat', email_outro=aluno.email) }}" class="btn btn-primary" style="font-size: 12px; padding: 4px 10px; display: inline-block; margin-bottom: 6px; text-decoration: none;">💬 Chat</a>
+                        <a href="{{ url_for('desvincular_aluno', email_aluno=aluno.email) }}" style="color: #8B3A3A; font-size: 13px; font-weight: bold; text-decoration: none; display: block; margin-bottom: 6px;">Desvincular</a>
+                        
+                        <form action="{{ url_for('personal_alterar_senha_aluno') }}" method="POST" style="margin: 0; display: flex; gap: 4px; align-items: center;">
+                            <input type="hidden" name="email_aluno" value="{{ aluno.email }}">
+                            <input type="text" name="nova_senha" placeholder="Nova Senha" required class="input-reset">
+                            <button type="submit" class="btn-reset">Resetar</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+<button class="chat-float-btn" id="btn-chat-float" onclick="toggleChatPanel()">
+    💬
+    <span class="badge-float" id="badge-float">0</span>
+</button>
+
+<div class="chat-panel" id="chat-panel">
+    <div class="chat-panel-header">
+        💬 Conversas
+        <button class="close-btn" onclick="toggleChatPanel()">✕</button>
+    </div>
+    <div class="chat-panel-body">
+        <div class="panel-title">Selecione um aluno</div>
+        {% for aluno in alunos %}
+        <a href="{{ url_for('chat', email_outro=aluno.email) }}">💬 {{ aluno.nome }} {{ aluno.sobrenome }}</a>
+        {% endfor %}
+    </div>
+</div>
+
+<script>
+    function toggleChatPanel() {
+        document.getElementById('chat-panel').classList.toggle('show');
+    }
+    function marcarVisualizado(id) {
+        fetch('/api/marcar_alerta_visto/' + id, { method: 'POST' })
+            .then(r => r.json())
+            .then(d => {
+                if (d.ok) {
+                    const el = document.getElementById('alerta-' + id);
+                    if (el) el.remove();
+                }
+            })
+            .catch(() => {});
+    }
+    document.addEventListener('click', function(e) {
+        const panel = document.getElementById('chat-panel');
+        const btn = document.getElementById('btn-chat-float');
+        if (panel && btn && !btn.contains(e.target) && !panel.contains(e.target)) {
+            panel.classList.remove('show');
+        }
+    });
+    function atualizarBadge() {
+        fetch('/api/nao_lidas')
+            .then(r => r.json())
+            .then(d => {
+                const badge = document.getElementById('badge-float');
+                if (d.count > 0) {
+                    badge.textContent = d.count;
+                    badge.style.display = 'inline';
+                } else {
+                    badge.style.display = 'none';
+                }
+            })
+            .catch(() => {});
+    }
+    document.addEventListener('DOMContentLoaded', function() {
+        atualizarBadge();
+        setInterval(atualizarBadge, 5000);
+    });
+</script>
+</body>
+</html>

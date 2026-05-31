@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Athademos — Transformação Física Premium</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #050505;
+            color: #E0E0E0;
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0d0d0d; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+
+        a { text-decoration: none; }
+        img { max-width: 100%; height: auto; }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(5, 5, 5, 0.92);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(158, 133, 103, 0.1);
+            padding: 0 24px;
+        }
+
+        .header-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+        }
+
+        .header-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header-logo img {
+            height: 36px;
+            width: auto;
+            display: block;
+        }
+
+        .header-logo span {
+            font-size: 18px;
+            font-weight: 800;
+            color: #F5F5F5;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .header-btn {
+            padding: 10px 24px;
+            background: linear-gradient(135deg, #9E8567, #7A6A4F);
+            color: #000;
+            font-weight: 700;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 8px;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .header-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 20px rgba(158, 133, 103, 0.3);
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding-top: 64px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(135deg, rgba(5,5,5,0.92) 0%, rgba(5,5,5,0.7) 50%, rgba(5,5,5,0.92) 100%),
+                url("{{ url_for('static', filename='bg-hero.png') }}") center/cover no-repeat;
+            z-index: 0;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse at 30% 50%, rgba(158, 133, 103, 0.08) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 30%, rgba(158, 133, 103, 0.05) 0%, transparent 50%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 700px;
+            padding: 80px 0;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            padding: 6px 16px;
+            border: 1px solid rgba(158, 133, 103, 0.3);
+            border-radius: 20px;
+            font-size: 11px;
+            color: #9E8567;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            font-weight: 900;
+            color: #F5F5F5;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, #9E8567, #C4A882);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #A0A0A0;
+            line-height: 1.7;
+            margin-bottom: 36px;
+            max-width: 560px;
+        }
+
+        .hero-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 40px;
+            background: linear-gradient(135deg, #9E8567, #7A6A4F);
+            color: #000;
+            font-weight: 800;
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            border-radius: 12px;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .hero-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(158, 133, 103, 0.35);
+        }
+
+        .hero-cta .arrow {
+            transition: transform 0.3s;
+        }
+
+        .hero-cta:hover .arrow {
+            transform: translateX(4px);
+        }
+
+        .hero-scroll {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            color: #555;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            animation: bounceDown 2s ease-in-out infinite;
+        }
+
+        .hero-scroll .line {
+            width: 1px;
+            height: 30px;
+            background: linear-gradient(to bottom, #9E8567, transparent);
+        }
+
+        @keyframes bounceDown {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(6px); }
+        }
+
+        /* ===== SECTION TITLES ===== */
+        .section {
+            padding: 100px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 38px;
+            font-weight: 800;
+            color: #F5F5F5;
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+        }
+
+        .section-header h2 span {
+            color: #9E8567;
+        }
+
+        .section-header p {
+            color: #A0A0A0;
+            font-size: 16px;
+            max-width: 500px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .section-divider {
+            width: 60px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #9E8567, transparent);
+            margin: 16px auto 0;
+        }
+
+        /* ===== PHILOSOPHY ===== */
+        .philosophy {
+            background: #0a0a0a;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .phil-card {
+            background: #151515;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 16px;
+            padding: 40px 32px;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .phil-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #9E8567, transparent);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .phil-card:hover::before {
+            opacity: 1;
+        }
+
+        .phil-card:hover {
+            border-color: rgba(158, 133, 103, 0.15);
+            transform: translateY(-4px);
+        }
+
+        .phil-icon {
+            width: 56px;
+            height: 56px;
+            background: rgba(158, 133, 103, 0.1);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .phil-card h3 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #F5F5F5;
+            margin-bottom: 10px;
+        }
+
+        .phil-card p {
+            font-size: 14px;
+            color: #A0A0A0;
+            line-height: 1.7;
+        }
+
+        /* ===== PLANS ===== */
+        .plans-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .plan-card {
+            background: #151515;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 16px;
+            padding: 40px 32px;
+            transition: all 0.4s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .plan-card.featured {
+            border-color: rgba(158, 133, 103, 0.3);
+            position: relative;
+        }
+
+        .plan-card.featured::before {
+            content: 'MAIS POPULAR';
+            position: absolute;
+            top: -1px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #9E8567, #7A6A4F);
+            color: #000;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            padding: 6px 20px;
+            border-radius: 0 0 10px 10px;
+        }
+
+        .plan-card:hover {
+            border-color: rgba(158, 133, 103, 0.2);
+            transform: translateY(-4px);
+        }
+
+        .plan-name {
+            font-size: 12px;
+            font-weight: 700;
+            color: #9E8567;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+
+        .plan-title {
+            font-size: 24px;
+            font-weight: 800;
+            color: #F5F5F5;
+            margin-bottom: 16px;
+        }
+
+        .plan-desc {
+            font-size: 14px;
+            color: #A0A0A0;
+            line-height: 1.6;
+            margin-bottom: 24px;
+            flex: 1;
+        }
+
+        .plan-features {
+            list-style: none;
+            margin-bottom: 28px;
+        }
+
+        .plan-features li {
+            font-size: 13px;
+            color: #E0E0E0;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .plan-features li::before {
+            content: '✓';
+            color: #9E8567;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .plan-btn {
+            padding: 14px 24px;
+            background: transparent;
+            border: 1px solid rgba(158, 133, 103, 0.3);
+            color: #9E8567;
+            font-weight: 700;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 10px;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .plan-btn:hover {
+            background: rgba(158, 133, 103, 0.1);
+            border-color: #9E8567;
+        }
+
+        .plan-card.featured .plan-btn {
+            background: linear-gradient(135deg, #9E8567, #7A6A4F);
+            color: #000;
+            border: none;
+        }
+
+        .plan-card.featured .plan-btn:hover {
+            box-shadow: 0 4px 20px rgba(158, 133, 103, 0.3);
+        }
+
+        /* ===== STUDENT AREA ===== */
+        .student-area {
+            background: linear-gradient(180deg, #050505 0%, #0a0806 50%, #050505 100%);
+            border-top: 1px solid rgba(158, 133, 103, 0.08);
+            border-bottom: 1px solid rgba(158, 133, 103, 0.08);
+        }
+
+        .student-content {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .student-content h2 {
+            font-size: 38px;
+            font-weight: 800;
+            color: #F5F5F5;
+            margin-bottom: 16px;
+        }
+
+        .student-content h2 span {
+            color: #9E8567;
+        }
+
+        .student-content p {
+            font-size: 16px;
+            color: #A0A0A0;
+            line-height: 1.7;
+            margin-bottom: 40px;
+        }
+
+        .student-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 20px;
+            background: rgba(158, 133, 103, 0.08);
+            border: 1px solid rgba(158, 133, 103, 0.15);
+            border-radius: 20px;
+            font-size: 12px;
+            color: #9E8567;
+            margin-bottom: 32px;
+        }
+
+        .student-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+            padding: 20px 48px;
+            background: linear-gradient(135deg, #9E8567, #7A6A4F);
+            color: #000;
+            font-weight: 800;
+            font-size: 15px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-radius: 14px;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .student-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 40px rgba(158, 133, 103, 0.3);
+        }
+
+        .student-btn .lock {
+            font-size: 18px;
+        }
+
+        .student-features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 60px;
+            text-align: left;
+        }
+
+        .student-feat {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+        }
+
+        .student-feat-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(158, 133, 103, 0.08);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .student-feat-text h4 {
+            font-size: 14px;
+            font-weight: 700;
+            color: #F5F5F5;
+            margin-bottom: 4px;
+        }
+
+        .student-feat-text p {
+            font-size: 12px;
+            color: #777;
+            margin-bottom: 0;
+        }
+
+        /* ===== TESTIMONIALS ===== */
+        .testimonials {
+            background: #0a0a0a;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        .testimonial-card {
+            background: #151515;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 16px;
+            padding: 32px;
+            transition: all 0.3s;
+        }
+
+        .testimonial-card:hover {
+            border-color: rgba(158, 133, 103, 0.12);
+        }
+
+        .testimonial-quote {
+            font-size: 32px;
+            color: #9E8567;
+            opacity: 0.3;
+            line-height: 1;
+            margin-bottom: 12px;
+        }
+
+        .testimonial-card p {
+            font-size: 14px;
+            color: #C0C0C0;
+            line-height: 1.7;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .testimonial-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #9E8567, #7A6A4F);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            font-weight: 700;
+            color: #000;
+        }
+
+        .testimonial-info h4 {
+            font-size: 14px;
+            font-weight: 700;
+            color: #F5F5F5;
+        }
+
+        .testimonial-info span {
+            font-size: 12px;
+            color: #777;
+        }
+
+        .before-after {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            margin-top: 40px;
+        }
+
+        .ba-card {
+            background: #151515;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 16px;
+            padding: 24px;
+            text-align: center;
+        }
+
+        .ba-placeholder {
+            width: 100%;
+            aspect-ratio: 4/3;
+            background: linear-gradient(135deg, rgba(158, 133, 103, 0.05), rgba(158, 133, 103, 0.1));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: #555;
+            border: 1px dashed rgba(158, 133, 103, 0.15);
+            margin-bottom: 12px;
+        }
+
+        .ba-card h4 {
+            font-size: 14px;
+            color: #F5F5F5;
+            margin-bottom: 4px;
+        }
+
+        .ba-card span {
+            font-size: 12px;
+            color: #9E8567;
+            font-weight: 600;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            padding: 60px 0 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .footer-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-logo img {
+            height: 28px;
+            width: auto;
+        }
+
+        .footer-logo span {
+            font-size: 14px;
+            font-weight: 700;
+            color: #555;
+            letter-spacing: 1px;
+        }
+
+        .footer p {
+            font-size: 12px;
+            color: #444;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 900px) {
+            .grid-3, .plans-grid, .student-features {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .testimonial-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .before-after {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .section {
+                padding: 60px 0;
+            }
+
+            .section-header h2 {
+                font-size: 28px;
+            }
+
+            .student-content h2 {
+                font-size: 28px;
+            }
+
+            .student-btn {
+                padding: 16px 28px;
+                font-size: 13px;
+            }
+
+            .footer-inner {
+                flex-direction: column;
+                gap: 16px;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 28px;
+            }
+
+            .hero-cta {
+                padding: 14px 28px;
+                font-size: 14px;
+                width: 100%;
+                justify-content: center;
+            }
+
+            .header-inner {
+                height: 56px;
+            }
+
+            .header-logo img {
+                height: 28px;
+            }
+
+            .header-logo span {
+                font-size: 14px;
+            }
+
+            .header-btn {
+                padding: 8px 16px;
+                font-size: 11px;
+            }
+
+            .section-header h2 {
+                font-size: 24px;
+            }
+
+            .phil-card {
+                padding: 28px 24px;
+            }
+
+            .plan-card {
+                padding: 28px 24px;
+            }
+
+            .student-features {
+                margin-top: 40px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="/static/global.css">
+</head>
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header class="header">
+        <div class="header-inner">
+            <a href="/" class="header-logo">
+                <img src="{{ url_for('static', filename='logo.svg') }}" alt="Athademos">
+                <span>Athademos</span>
+            </a>
+            <a href="/login" class="header-btn">Área do Aluno</a>
+        </div>
+    </header>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="home">
+        <div class="container hero-content">
+            <div class="hero-tag">Consultoria Premium</div>
+            <h1>Onde a<br><span>Mentalidade Espartana</span><br>Encontra a Ciência</h1>
+            <p>Resultados reais nascem da união entre disciplina absoluta e metodologia baseada em evidências. Seu corpo é o campo de batalha — nós preparamos você para vencer.</p>
+            <a href="/login" class="hero-cta">
+                Comece Agora
+                <span class="arrow">→</span>
+            </a>
+        </div>
+        <div class="hero-scroll">
+            <span>Role</span>
+            <div class="line"></div>
+        </div>
+    </section>
+
+    <!-- ===== PHILOSOPHY ===== -->
+    <section class="section philosophy" id="filosofia">
+        <div class="container">
+            <div class="section-header">
+                <h2>Nossa <span>Filosofia</span></h2>
+                <p>Três pilares que sustentam cada treino, cada refeição e cada resultado.</p>
+                <div class="section-divider"></div>
+            </div>
+            <div class="grid-3">
+                <div class="phil-card">
+                    <div class="phil-icon">🛡️</div>
+                    <h3>Mentalidade Espartana</h3>
+                    <p>O primeiro músculo a ser trabalhado é a mente. Sem disciplina, não há progresso. Cultivamos a resiliência que transforma obstáculos em degraus.</p>
+                </div>
+                <div class="phil-card">
+                    <div class="phil-icon">🔥</div>
+                    <h3>Constância Inabalável</h3>
+                    <p>Resultados extraordinários exigem consistência mediana. Não são os dias perfeitos que importam, mas a constância nos dias imperfeitos.</p>
+                </div>
+                <div class="phil-card">
+                    <div class="phil-icon">⚙️</div>
+                    <h3>Técnica Avançada</h3>
+                    <p>Cada movimento é calibrado com precisão. Biomecânica, periodização e periodização inteligente — o conhecimento a serviço do seu shape.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PLANS ===== -->
+    <section class="section" id="planos">
+        <div class="container">
+            <div class="section-header">
+                <h2>Planos &amp; <span>Consultoria</span></h2>
+                <p>Escolha o nível de acompanhamento que faz sentido para sua jornada.</p>
+                <div class="section-divider"></div>
+            </div>
+            <div class="plans-grid">
+                <div class="plan-card">
+                    <div class="plan-name">Presencial</div>
+                    <div class="plan-title">Acompanhamento Presencial</div>
+                    <div class="plan-desc">Treine lado a lado com seu personal. Correção imediata, motivação direta e resultados acelerados.</div>
+                    <ul class="plan-features">
+                        <li>Treinos presenciais 3x/semana</li>
+                        <li>Avaliação física mensal</li>
+                        <li>Correção biomecânica em tempo real</li>
+                        <li>Suporte via chat direto</li>
+                    </ul>
+                    <a href="/login" class="plan-btn">Quero Presencial</a>
+                </div>
+                <div class="plan-card featured">
+                    <div class="plan-name">Online</div>
+                    <div class="plan-title">Consultoria Online</div>
+                    <div class="plan-desc">Para quem quer liberdade de horário sem abrir mão de um treino montado por especialista.</div>
+                    <ul class="plan-features">
+                        <li>Ficha personalizada por IA sênior</li>
+                        <li>Ajustes semanais conforme evolução</li>
+                        <li>Acesso ao App AuraFit</li>
+                        <li>Chat direto com personal</li>
+                        <li>Histórico completo de cargas</li>
+                    </ul>
+                    <a href="/login" class="plan-btn">Quero Online</a>
+                </div>
+                <div class="plan-card">
+                    <div class="plan-name">Mentoria</div>
+                    <div class="plan-title">Mentoria Individual</div>
+                    <div class="plan-desc">Acompanhamento premium com encontros semanais individuais e plano totalmente customizado.</div>
+                    <ul class="plan-features">
+                        <li>Tudo da Consultoria Online</li>
+                        <li>Encontros 1:1 semanais</li>
+                        <li>Revisão de execução por vídeo</li>
+                        <li>Estratégia nutricional integrada</li>
+                        <li>Acesso prioritário ao personal</li>
+                    </ul>
+                    <a href="/login" class="plan-btn">Quero Mentoria</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== STUDENT AREA ===== -->
+    <section class="section student-area" id="aluno">
+        <div class="container">
+            <div class="student-content">
+                <div class="student-badge">
+                    <span>🔒</span>
+                    Ambiente Exclusivo
+                </div>
+                <h2>App <span>AuraFit</span> — Seu Portal de Resultados</h2>
+                <p>O grande diferencial Athademos é o aplicativo exclusivo AuraFit. Treinos inteligentes gerados por IA especialista, chat direto com seu personal, histórico de cargas com gráficos evolutivos, bioimpedância completa e agenda de check-ins — tudo na palma da sua mão.</p>
+                <a href="/login" class="student-btn">
+                    <span class="lock">🔓</span>
+                    ACESSAR APP AURAFIT (PORTAL DO ALUNO)
+                </a>
+                <div class="student-features">
+                    <div class="student-feat">
+                        <div class="student-feat-icon">🤖</div>
+                        <div class="student-feat-text">
+                            <h4>Treino com IA Sênior</h4>
+                            <p>Fichas geradas por especialista com 20 anos de experiência</p>
+                        </div>
+                    </div>
+                    <div class="student-feat">
+                        <div class="student-feat-icon">📊</div>
+                        <div class="student-feat-text">
+                            <h4>Evolução em Gráficos</h4>
+                            <p>Acompanhe seu progresso com dados reais e visuais</p>
+                        </div>
+                    </div>
+                    <div class="student-feat">
+                        <div class="student-feat-icon">💬</div>
+                        <div class="student-feat-text">
+                            <h4>Chat com Personal</h4>
+                            <p>Comunicação direta sem intermediários</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TESTIMONIALS ===== -->
+    <section class="section testimonials" id="depoimentos">
+        <div class="container">
+            <div class="section-header">
+                <h2>Resultados <span>Reais</span></h2>
+                <p>Quem vive o método Athademos não volta atrás.</p>
+                <div class="section-divider"></div>
+            </div>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-quote">"</div>
+                    <p>Entrei com 25% de gordura e em 6 meses cheguei a 12%. O método não é mágica — é constância guiada por quem entende do assunto.</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">RM</div>
+                        <div class="testimonial-info">
+                            <h4>Rafael M.</h4>
+                            <span>Aluno Presencial — 6 meses</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-quote">"</div>
+                    <p>A consultoria online mudou minha relação com o treino. Poder mandar vídeo da execução e receber feedback no mesmo dia é outro nível.</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">AL</div>
+                        <div class="testimonial-info">
+                            <h4>Ana L.</h4>
+                            <span>Consultoria Online — 4 meses</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-quote">"</div>
+                    <p>Tinha dores no joelho e achava que nunca mais treinaria pesado. A periodização inteligente me trouxe de volta mais forte do que antes.</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">CT</div>
+                        <div class="testimonial-info">
+                            <h4>Carlos T.</h4>
+                            <span>Mentoria Individual — 8 meses</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-quote">"</div>
+                    <p>O app AuraFit é surreal. Poder ver meu histórico de carga de 6 meses atrás e comparar com hoje me motiva mais que qualquer discurso.</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">JS</div>
+                        <div class="testimonial-info">
+                            <h4>Juliana S.</h4>
+                            <span>Consultoria Online — 5 meses</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="before-after">
+                <div class="ba-card">
+                    <div class="ba-placeholder">📸 Antes — 3 Meses</div>
+                    <h4>Antes</h4>
+                    <span>Peso: 92kg | BF: 24%</span>
+                </div>
+                <div class="ba-card">
+                    <div class="ba-placeholder">📸 Depois — 3 Meses</div>
+                    <h4>Depois</h4>
+                    <span>Peso: 78kg | BF: 14%</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-inner">
+                <div class="footer-logo">
+                    <img src="{{ url_for('static', filename='logo.svg') }}" alt="Athademos">
+                    <span>Athademos</span>
+                </div>
+                <p>© 2026 Athademos. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

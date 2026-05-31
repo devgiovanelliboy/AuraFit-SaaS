@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Revisão de Protocolo</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #050505; color: #E0E0E0; max-width: 800px; margin: 40px auto; padding: 20px; }
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background:
+                radial-gradient(ellipse at 20% 50%, rgba(158, 133, 103, 0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(158, 133, 103, 0.04) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+        h1 { color: #F5F5F5; text-align: center; margin-bottom: 5px; }
+        .sub { text-align: center; color: #A0A0A0; margin-bottom: 30px; }
+        
+        .card-bloco { background: #151515; backdrop-filter: blur(20px); border-radius: 8px; padding: 20px; margin-bottom: 25px; border: 1px solid rgba(255, 255, 255, 0.06); border-left: 5px solid rgba(255, 255, 255, 0.06); transition: border-color 0.3s; }
+        .card-bloco:focus-within { border-left-color: #9E8567; }
+        
+        .header-bloco { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+        .titulo-letra { background: linear-gradient(135deg, #9E8567, #7A6A4F); color: #000000; padding: 5px 15px; border-radius: 4px; font-weight: bold; font-size: 14px; }
+        
+        textarea { width: 100%; height: 180px; background: #1a1a1a; color: #E0E0E0; border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 6px; padding: 15px; font-family: 'Courier New', monospace; font-size: 14px; line-height: 1.6; resize: vertical; box-sizing: border-box; }
+        textarea:focus { border-color: #9E8567; outline: none; }
+
+        .btn-salvar { width: 100%; padding: 20px; background: linear-gradient(135deg, #9E8567, #7A6A4F); color: #000000; border: none; border-radius: 6px; font-weight: bold; font-size: 18px; cursor: pointer; margin-top: 20px; box-shadow: 0 8px 25px rgba(158, 133, 103, 0.3); }
+        .btn-salvar:hover { transform: translateY(-2px); box-shadow: 0 12px 35px rgba(158, 133, 103, 0.4); }
+        
+        .instrucao { font-size: 13px; color: #A0A0A0; margin-top: 10px; }
+        .top-logo {
+            text-align: center;
+            padding: 20px 0 12px;
+            background: #151515;
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(158, 133, 103, 0.1);
+            position: relative;
+            z-index: 1;
+        }
+        .top-logo img {
+            max-width: 100%;
+            max-height: 40px;
+            width: auto;
+            display: inline-block;
+        }
+    </style>
+    <link rel="stylesheet" href="/static/global.css">
+</head>
+<body>
+
+    <div class="top-logo">
+        <img src="/static/logo.svg" alt="AuraFit">
+    </div>
+
+    <h1>✍️ Revisar Treino Inteligente</h1>
+    <p class="sub">Aluno: <strong>{{ treino.nome }} {{ treino.sobrenome }}</strong></p>
+
+    <form method="POST">
+        {% for letra in ['A', 'B', 'C', 'D', 'E', 'F'] %}
+            {% if blocos[letra] %}
+            <div class="card-bloco">
+                <div class="header-bloco">
+                    <span class="titulo-letra">TREINO {{ letra }}</span>
+                    <span style="color: #48484a; font-size: 12px;">EDITOR DE BLOCO</span>
+                </div>
+                <textarea name="treino_{{ letra }}">{{ blocos[letra] }}</textarea>
+                <p class="instrucao">Ajuste séries, repetições ou substitua exercícios deste bloco.</p>
+            </div>
+            {% endif %}
+        {% endfor %}
+
+        <div style="background: #202024; padding: 20px; border-radius: 8px; border: 1px dashed #48484a; text-align: center; margin-bottom: 30px;">
+            <p style="color: #A0A0A0; margin: 0;">Dica: Ao clicar em salvar, o aluno receberá a ficha atualizada instantaneamente.</p>
+        </div>
+
+        <button type="submit" class="btn-salvar">🚀 Finalizar e Liberar Treino</button>
+    </form>
+
+    <div style="text-align: center; margin-top: 30px;">
+        <a href="/personal" style="color: #A0A0A0; text-decoration: none;">⬅ Cancelar e Voltar</a>
+    </div>
+
+</body>
+</html>

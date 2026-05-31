@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Painel de Controle - Admin</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #050505; color: #E0E0E0; max-width: 1100px; margin: 40px auto; padding: 20px; }
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background:
+                radial-gradient(ellipse at 20% 50%, rgba(158, 133, 103, 0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(158, 133, 103, 0.04) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+        .card { background: #151515; backdrop-filter: blur(20px); padding: 30px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.06); box-shadow: 0 4px 10px rgba(0,0,0,0.3); margin-bottom: 25px; }
+        h2, h3 { color: #F5F5F5; margin-top: 0; }
+        .personal-block { border-left: 4px solid #9E8567; padding-left: 15px; margin-bottom: 30px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; margin-bottom: 15px; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+        th { background: #1a1a1a; color: #9E8567; font-size: 14px; }
+        .btn { display: inline-block; padding: 6px 12px; text-decoration: none; border-radius: 4px; font-weight: bold; font-size: 13px; margin-right: 5px; border: none; transition: all 0.3s ease; }
+        .btn-ver { background: #1a1a1a; color: #E0E0E0; border: 1px solid #9E8567; }
+        .btn-criar { background: linear-gradient(135deg, #9E8567, #7A6A4F); color: #000000; font-weight: bold; }
+        .btn-criar:hover { transform: translateY(-2px); box-shadow: 0 4px 15px rgba(158, 133, 103, 0.4); }
+        .btn-desvincular { background: #8B3A3A; color: #E0E0E0; font-weight: bold; }
+        .header-painel { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+        .top-logo {
+            text-align: center;
+            padding: 20px 0 12px;
+            background: #151515;
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(158, 133, 103, 0.1);
+            position: relative;
+            z-index: 1;
+        }
+        .top-logo img {
+            max-width: 100%;
+            max-height: 40px;
+            width: auto;
+            display: inline-block;
+        }
+    </style>
+    <link rel="stylesheet" href="/static/global.css">
+</head>
+<body>
+
+    <div class="top-logo">
+        <img src="/static/logo.svg" alt="AuraFit">
+    </div>
+
+    <div class="header-painel">
+        <h2>⚙️ Painel de Gestão Master (SaaS)</h2>
+        <a href="/logout" class="btn" style="background: #1a1a1a; color: #A0A0A0; padding: 10px 20px;">Sair do Sistema</a>
+    </div>
+
+    <div class="card">
+        <h3>📋 Professores Ativos e Alunos Vinculados</h3>
+        
+        {% for personal, alunos in estrutura.items() %}
+        <div class="personal-block">
+            <h4 style="color: #F5F5F5; margin-bottom: 5px;">💪 Professor: {{ personal.nome }} {{ personal.sobrenome }}</h4>
+            <p style="color: #A0A0A0; margin-top: 0; font-size: 13px;">Contato: {{ personal.email }} | Tel: {{ personal.telefone }}</p>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nome do Aluno</th>
+                        <th>E-mail</th>
+                        <th>CPF</th>
+                        <th>Ações Específicas</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for aluno in alunos %}
+                    <tr>
+                        <td>{{ aluno.nome }} {{ aluno.sobrenome }}</td>
+                        <td>{{ aluno.email }}</td>
+                        <td>{{ aluno.cpf }}</td>
+                        <td>
+                            <a href="/progresso/{{ aluno.email }}" class="btn btn-criar">📊 Avaliação Corporal</a>
+                            <a href="/compartilhado/ver_treino/{{ aluno.email }}" class="btn btn-ver">👁️ Ver Evolução</a>
+                            <a href="/compartilhado/desvincular/{{ aluno.email }}" class="btn btn-desvincular" onclick="return confirm('Deseja desvincular o aluno deste professor?')">Remover Vínculo</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                    {% if not alunos %}
+                    <tr>
+                        <td colspan="4" style="color: #A0A0A0; font-style: italic;">Este professor ainda não possui nenhum aluno vinculado.</td>
+                    </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="card" style="border-color: #8B3A3A;">
+        <h3 style="color: #8B3A3A;">⚠️ Alunos sem Professor Cadastrado</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Nome do Aluno</th>
+                    <th>E-mail</th>
+                    <th>Telefone</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for aluno in orfaos %}
+                <tr>
+                    <td>{{ aluno.nome }} {{ aluno.sobrenome }}</td>
+                    <td>{{ aluno.email }}</td>
+                    <td>{{ aluno.telefone }}</td>
+                    <td style="color: #8B3A3A; font-weight: bold;">Aguardando Vínculo</td>
+                </tr>
+                {% endfor %}
+                {% if not orfaos %}
+                <tr>
+                    <td colspan="4" style="color: #9E8567; text-align: center; font-weight: bold;">Todos os alunos da plataforma estão vinculados a um professor!</td>
+                </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+
+</body>
+</html>

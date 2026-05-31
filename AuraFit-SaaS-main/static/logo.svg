@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="10 -5 580 380">
+  <defs>
+    <!-- Bronze brushed metal gradient -->
+    <linearGradient id="bronze1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#B8A080"/>
+      <stop offset="15%" stop-color="#9E8567"/>
+      <stop offset="30%" stop-color="#C4A882"/>
+      <stop offset="45%" stop-color="#8B7050"/>
+      <stop offset="55%" stop-color="#A68B6A"/>
+      <stop offset="70%" stop-color="#7A6040"/>
+      <stop offset="85%" stop-color="#B09472"/>
+      <stop offset="100%" stop-color="#8B7050"/>
+    </linearGradient>
+    <linearGradient id="bronze2" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7A6040"/>
+      <stop offset="25%" stop-color="#B8A080"/>
+      <stop offset="50%" stop-color="#8B7050"/>
+      <stop offset="75%" stop-color="#C4A882"/>
+      <stop offset="100%" stop-color="#9E8567"/>
+    </linearGradient>
+    <linearGradient id="bronze3" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#D4BC98"/>
+      <stop offset="20%" stop-color="#9E8567"/>
+      <stop offset="50%" stop-color="#6B5235"/>
+      <stop offset="80%" stop-color="#A68B6A"/>
+      <stop offset="100%" stop-color="#8B7050"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="rgba(255,255,255,0.3)"/>
+      <stop offset="40%" stop-color="rgba(255,255,255,0)"/>
+      <stop offset="60%" stop-color="rgba(255,255,255,0)"/>
+      <stop offset="100%" stop-color="rgba(255,255,255,0.15)"/>
+    </linearGradient>
+    <filter id="metallic">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="4" result="noise"/>
+      <feColorMatrix type="saturate" values="0" in="noise" result="gray"/>
+      <feBlend in="SourceGraphic" in2="gray" mode="overlay" result="textured"/>
+      <feComposite in="textured" in2="SourceGraphic" operator="in"/>
+    </filter>
+    <filter id="glow">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000" flood-opacity="0.4"/>
+    </filter>
+    <linearGradient id="triangle-bronze" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#C4A882"/>
+      <stop offset="30%" stop-color="#7A6040"/>
+      <stop offset="60%" stop-color="#B09472"/>
+      <stop offset="100%" stop-color="#6B5235"/>
+    </linearGradient>
+    <linearGradient id="triangle-shine" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="rgba(255,255,255,0.2)"/>
+      <stop offset="50%" stop-color="rgba(255,255,255,0)"/>
+      <stop offset="100%" stop-color="rgba(255,255,255,0.1)"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Triangle symbol (acima do texto) -->
+  <g transform="translate(300, 60)" filter="url(#glow)">
+    <polygon points="0,-65 75,55 -75,55" fill="url(#triangle-bronze)" stroke="url(#bronze2)" stroke-width="2"/>
+    <polygon points="0,-65 75,55 -75,55" fill="url(#triangle-shine)"/>
+    <!-- Inner triangle detail -->
+    <polygon points="0,-40 48,35 -48,35" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+    <line x1="0" y1="0" x2="0" y2="-35" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+    <line x1="0" y1="0" x2="30" y2="25" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+    <line x1="0" y1="0" x2="-30" y2="25" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+  </g>
+
+  <!-- Linha horizontal acima do texto -->
+  <line x1="80" y1="155" x2="520" y2="155" stroke="url(#bronze1)" stroke-width="2" opacity="0.7"/>
+
+  <!-- TEAM -->
+  <text x="300" y="220" text-anchor="middle" font-family="'Arial Black', 'Impact', sans-serif" font-weight="900" font-size="72" letter-spacing="12" fill="url(#bronze3)" filter="url(#glow)">TEAM</text>
+
+  <!-- ATHADEMOS -->
+  <text x="300" y="310" text-anchor="middle" font-family="'Arial Black', 'Impact', sans-serif" font-weight="900" font-size="82" letter-spacing="10" fill="url(#bronze1)" filter="url(#glow)">ATHADEMOS</text>
+
+  <!-- Linha horizontal abaixo do texto -->
+  <line x1="80" y1="350" x2="520" y2="350" stroke="url(#bronze2)" stroke-width="2" opacity="0.7"/>
+
+  <!-- Sub-linha decorativa fina -->
+  <line x1="180" y1="358" x2="420" y2="358" stroke="url(#bronze1)" stroke-width="1" opacity="0.4"/>
+
+  <!-- Small diamond dots -->
+  <circle cx="170" cy="165" r="3" fill="url(#bronze1)" opacity="0.6"/>
+  <circle cx="430" cy="165" r="3" fill="url(#bronze1)" opacity="0.6"/>
+  <circle cx="170" cy="340" r="3" fill="url(#bronze1)" opacity="0.6"/>
+  <circle cx="430" cy="340" r="3" fill="url(#bronze1)" opacity="0.6"/>
+</svg>

@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Montar Treino - Danilo Gym</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', sans-serif; 
+            background: #050505; 
+            color: #E0E0E0; 
+            max-width: 550px; 
+            margin: 40px auto; 
+            padding: 20px; 
+            box-sizing: border-box;
+        }
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background:
+                radial-gradient(ellipse at 20% 50%, rgba(158, 133, 103, 0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(158, 133, 103, 0.04) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+        .navbar-links { 
+            display: flex; 
+            gap: 15px; 
+            margin-bottom: 25px; 
+            justify-content: space-between;
+            background: #151515;
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(158, 133, 103, 0.1);
+            padding: 15px 20px;
+            border-radius: 12px;
+            position: relative;
+            z-index: 1;
+        }
+        .navbar-links div a { 
+            color: #9E8567; 
+            text-decoration: none; 
+            font-weight: bold; 
+            margin-right: 15px;
+            font-size: 14px;
+        }
+        .navbar-links div a:hover { text-decoration: underline; }
+        
+        .card { 
+            background: #151515; 
+            padding: 35px; 
+            border-radius: 12px; 
+            border: 1px solid rgba(255, 255, 255, 0.06); 
+            box-shadow: 0 6px 15px rgba(0,0,0,0.4);
+            backdrop-filter: blur(20px);
+            position: relative;
+            z-index: 1;
+        }
+        h2 { color: #F5F5F5; margin-top: 0; margin-bottom: 10px; font-size: 24px; text-align: center; }
+        p.subtitle { color: #A0A0A0; text-align: center; font-size: 14px; margin-top: 0; margin-bottom: 30px; }
+        
+        label { display: block; margin: 20px 0 8px; color: #A0A0A0; font-weight: bold; font-size: 14px; }
+        select, input, textarea { 
+            width: 100%; 
+            padding: 12px; 
+            background: #1a1a1a; 
+            color: #E0E0E0; 
+            border: 1px solid rgba(255, 255, 255, 0.06); 
+            border-radius: 6px; 
+            box-sizing: border-box; 
+            font-size: 15px; 
+            font-family: inherit;
+        }
+        select:focus, input:focus, textarea:focus { border-color: #9E8567; outline: none; }
+        
+        .alert-erro {
+            background-color: #8B3A3A;
+            color: #E0E0E0;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .btn-submit { 
+            width: 100%; 
+            padding: 16px; 
+            background: linear-gradient(135deg, #9E8567, #7A6A4F); 
+            color: #E0E0E0; 
+            font-weight: bold; 
+            border: none; 
+            border-radius: 6px; 
+            font-size: 16px; 
+            cursor: pointer; 
+            margin-top: 25px; 
+            box-shadow: 0 8px 25px rgba(158, 133, 103, 0.3);
+            transition: all 0.2s;
+        }
+        .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 12px 35px rgba(158, 133, 103, 0.4); }
+
+        .sucesso-container {
+            text-align: center;
+            padding: 20px 0;
+        }
+        .sucesso-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+        .sucesso-box {
+            background: #1a1a1a;
+            border: 1px dashed #9E8567;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 25px 0;
+            color: #E0E0E0;
+            line-height: 1.6;
+            font-size: 15px;
+        }
+        .hidden { display: none; }
+        .top-logo {
+            text-align: center;
+            padding: 20px 0 12px;
+            background: #151515;
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(158, 133, 103, 0.1);
+            position: relative;
+            z-index: 1;
+        }
+        .top-logo img {
+            max-width: 100%;
+            max-height: 40px;
+            width: auto;
+            display: inline-block;
+        }
+    </style>
+    <link rel="stylesheet" href="/static/global.css">
+</head>
+<body>
+    <div class="top-logo">
+        <img src="/static/logo.svg" alt="AuraFit">
+    </div>
+    
+    <div class="navbar-links" id="nav-top-block">
+        <div>
+            <a href="/meus_treinos">🏋️ Meus Treinos</a>
+            <a href="/progresso">📊 Evolução IMC</a>
+        </div>
+        <a href="/logout" style="color: #8B3A3A; text-decoration: none; font-weight: bold; font-size: 14px;">Sair</a>
+    </div>
+
+    <div class="card" id="card-formulario">
+        <h2>🏋️ Planejamento de Nova Ficha</h2>
+        <p class="subtitle">Preencha o formulário para atualizar as suas diretrizes de treinamento.</p>
+
+        {% if erro_vinculo %}
+            <div class="alert-erro">{{ erro_vinculo }}</div>
+        {% endif %}
+
+        <form method="POST" id="form-ia" onsubmit="processarEnvioEID(event)">
+            
+            {% if aluno_sem_professor %}
+                <label>E-mail do seu Personal Trainer / Professor:</label>
+                <input type="email" name="novo_personal_email" placeholder="professor@academia.com" required>
+                <p style="color: #9E8567; font-size: 12px; margin-top: 5px; font-weight: bold;">⚠️ É obrigatório vincular um professor para que ele valide suas fichas.</p>
+            {% endif %}
+
+            <label>Qual o seu Objetivo Principal?</label>
+            <select name="objetivo" required>
+                <option value="Emagrecimento / Definição">Emagrecimento / Definição</option>
+                <option value="Hipertrofia / Ganho de Massa">Hipertrofia / Ganho de Massa</option>
+                <option value="Condicionamento Físico / Resistência">Condicionamento Físico / Resistência</option>
+                <option value="Força Bruta / Powerlifting">Força Bruta / Powerlifting</option>
+            </select>
+
+            <label>Qual o Foco Muscular Prioritário?</label>
+            <select name="foco" required>
+                <option value="Equilibrado (Sem foco específico)">Equilibrado (Sem foco específico)</option>
+                <option value="Membros Superiores (Peito, Costas, Braços)">Membros Superiores (Peito, Costas, Braços)</option>
+                <option value="Membros Inferiores (Pernas Completas, Glúteos)">Membros Inferiores (Pernas Completas, Glúteos)</option>
+                <option value="Core, Abdômen e Lombar">Core, Abdômen e Lombar</option>
+            </select>
+
+            <label>Frequência Semanal (Quantos dias vai treinar?)</label>
+            <select name="idade" required>
+                <option value="5">5 Dias (Fichas de Treino de A até E)</option>
+                <option value="4">4 Dias (Fichas de Treino de A até D)</option>
+                <option value="3">3 Dias (Fichas de Treino de A até C)</option>
+                <option value="2">2 Dias (Fichas de Treino de A e B)</option>
+                <option value="1">1 Dia (Ficha Única - Full Body)</option>
+            </select>
+
+            <label>Possui alguma limitação, dor ou problema de saúde?</label>
+            <textarea name="limitacoes" rows="3" placeholder="Ex: Dor no joelho esquerdo ao agachar, Hérnia de disco L4-L5... (Caso não tenha, deixe em branco)"></textarea>
+
+            <button type="submit" class="btn-submit" id="btn-gerar-ia">🏆 Solicitar Nova Ficha de Treino</button>
+        </form>
+    </div>
+
+    <div class="card hidden" id="card-sucesso">
+        <div class="sucesso-container">
+            <span class="sucesso-icon">🔔</span>
+            <h2>Treino Solicitado com Sucesso!</h2>
+            
+            <div class="sucesso-box">
+                O seu perfil e as informações de treino foram atualizados e enviados para o banco de dados. <strong>O seu Personal Trainer foi notificado no sistema e irá revisar, estruturar as séries e liberar a sua nova ficha de treinos em breve!</strong>
+            </div>
+
+            <a href="/meus_treinos" class="btn-submit" style="text-decoration: none; display: block; text-align: center;">🏋️ Ir para a Minha Área de Treino</a>
+        </div>
+    </div>
+
+    <script>
+        function processarEnvioEID(event) {
+            event.preventDefault();
+
+            const btn = document.getElementById('btn-gerar-ia');
+            
+            btn.disabled = true;
+            btn.style.background = '#222222';
+            btn.style.color = '#A0A0A0';
+            btn.style.cursor = 'not-allowed';
+            btn.style.boxShadow = 'none';
+            btn.innerHTML = '⏳ Processando Dados e Enviando Anamnese...';
+
+            const formulario = document.getElementById('form-ia');
+            const dadosFormDados = new FormData(formulario);
+
+            fetch('/vincular', {
+                method: 'POST',
+                body: dadosFormDados
+            })
+            .then(resposta => {
+                return resposta.text().then(texto => ({ ok: resposta.ok, status: resposta.status, texto }))
+            })
+            .then(({ ok, status, texto }) => {
+                if (ok && !texto.startsWith('Erro:')) {
+                    document.getElementById('card-formulario').classList.add('hidden');
+                    document.getElementById('nav-top-block').classList.add('hidden');
+                    document.getElementById('card-sucesso').classList.remove('hidden');
+                } else {
+                    const mensagem = texto.startsWith('Erro:') ? texto : 'Erro ao processar o seu planejamento de treino. Tente novamente.';
+                    alert(mensagem);
+                    btn.disabled = false;
+                    btn.style.background = '#9E8567';
+                    btn.style.color = '#ffffff';
+                    btn.style.cursor = 'pointer';
+                    btn.innerHTML = '🏆 Solicitar Nova Ficha de Treino';
+                }
+            })
+            .catch(erro => {
+                console.error("Erro:", erro);
+                alert("Erro de conexão com o servidor da plataforma.");
+            });
+        }
+    </script>
+</body>
+</html>
