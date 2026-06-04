@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-mail Enviado - IRONIQ</title>
+    <link rel="stylesheet" href="/static/css/auth.css">
+    <style>
+        .mail-icon { text-align: center; font-size: 52px; margin-bottom: 12px; }
+        .mail-desc { color: #6B7280; font-size: 13px; text-align: center; line-height: 1.5; margin-bottom: 24px; }
+        .mail-desc strong { color: #9CA3AF; }
+    </style>
+</head>
+<body>
+<div class="auth-card">
+    <div class="auth-logo"><img src="/static/logo.svg" alt="IRONIQ"></div>
+    <div class="mail-icon">✉️</div>
+    <div class="auth-title">Verifique seu E-mail</div>
+    <div class="mail-desc">
+        Enviamos um código de recuperação para<br>
+        <strong>{{ email or 'seu e-mail' }}</strong>
+    </div>
+
+    <a href="{{ mailto or 'https://mail.google.com' }}" target="_blank" class="btn-auth" style="display:block;text-align:center;text-decoration:none;">Abrir E-mail</a>
+
+    <div class="auth-footer" style="margin-top:16px;">
+        <a href="/verificar_codigo">Já verifiquei meu e-mail →</a>
+    </div>
+    <div class="auth-footer">
+        <a href="/login">⬅ Voltar ao Login</a>
+    </div>
+</div>
+</body>
+</html>

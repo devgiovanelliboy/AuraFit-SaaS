@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Meus Treinos - AuraFit</title>
+    <title>Meus Treinos - IRONIQ</title>
     <style>
         * {
             margin: 0;
@@ -13,8 +13,8 @@
 
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: #050505;
-            color: #E0E0E0;
+            background: #0E1111;
+            color: #E4E7EB;
             min-height: 100vh;
             margin: 0;
             position: relative;
@@ -28,9 +28,9 @@
             width: 100%;
             height: 100%;
             background:
-                radial-gradient(ellipse at 20% 50%, rgba(158, 133, 103, 0.06) 0%, transparent 50%),
-                radial-gradient(ellipse at 80% 20%, rgba(158, 133, 103, 0.04) 0%, transparent 50%),
-                radial-gradient(ellipse at 50% 80%, rgba(158, 133, 103, 0.05) 0%, transparent 50%);
+                radial-gradient(ellipse at 20% 50%, rgba(204, 255, 0, 0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(204, 255, 0, 0.04) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 80%, rgba(204, 255, 0, 0.05) 0%, transparent 50%);
             pointer-events: none;
             z-index: 0;
         }
@@ -39,9 +39,9 @@
             position: sticky;
             top: 0;
             z-index: 100;
-            background: #151515;
-            backdrop-filter: blur(20px);
-            border-bottom: 1px solid rgba(158, 133, 103, 0.1);
+            background: rgba(17, 18, 24, 0.85);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(204, 255, 0, 0.1);
             padding: 0 24px;
         }
 
@@ -58,7 +58,7 @@
             display: flex;
             align-items: center;
             gap: 10px;
-            color: #9E8567;
+            color: #CCFF00;
             font-weight: 800;
             font-size: 20px;
             text-decoration: none;
@@ -68,8 +68,8 @@
         .brand-logo .logo-icon {
             width: 36px;
             height: 36px;
-            background: linear-gradient(135deg, #9E8567, #7A6A4F);
-            border-radius: 10px;
+            background: linear-gradient(135deg, #CCFF00, #0099CC);
+            clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -82,18 +82,18 @@
         }
 
         .nav-items a {
-            color: #A0A0A0;
+            color: #8B949E;
             text-decoration: none;
             font-weight: 600;
             font-size: 13px;
             padding: 8px 14px;
-            border-radius: 8px;
+            clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
             transition: all 0.3s;
         }
 
         .nav-items a:hover {
-            color: #9E8567;
-            background: rgba(158, 133, 103, 0.08);
+            color: #CCFF00;
+            background: rgba(204, 255, 0, 0.08);
         }
 
         .nav-items a.sair {
@@ -107,13 +107,19 @@
         .unread-badge {
             display: none;
             background: #8B3A3A;
-            color: #E0E0E0;
+            color: #E4E7EB;
             font-size: 10px;
             font-weight: 700;
             padding: 2px 6px;
-            border-radius: 10px;
+            clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
             margin-left: 4px;
             vertical-align: top;
+            box-shadow: 0 0 8px rgba(139, 58, 58, 0.6);
+            animation: badgePulse 2s infinite;
+        }
+        @keyframes badgePulse {
+            0%, 100% { box-shadow: 0 0 8px rgba(139, 58, 58, 0.6); }
+            50% { box-shadow: 0 0 16px rgba(139, 58, 58, 0.9), 0 0 24px rgba(139, 58, 58, 0.3); }
         }
 
         .page {
@@ -131,25 +137,28 @@
         .hero h1 {
             font-size: 28px;
             font-weight: 800;
-            color: #F5F5F5;
-            letter-spacing: -0.5px;
+            color: #E4E7EB;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 15px rgba(204, 255, 0, 0.3);
         }
 
         .hero h1 span {
-            color: #9E8567;
+            color: #CCFF00;
+            text-shadow: 0 0 15px rgba(204, 255, 0, 0.3);
         }
 
         .hero p {
-            color: #A0A0A0;
+            color: #8B949E;
             font-size: 14px;
             margin-top: 6px;
         }
 
         .card {
-            background: #151515;
-            backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            border-radius: 16px;
+            background: rgba(17, 18, 24, 0.85);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(204, 255, 0, 0.06);
+            clip-path: polygon(15px 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%, 0 15px);
             padding: 32px;
             box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
             margin-bottom: 24px;
@@ -157,7 +166,7 @@
         }
 
         .card:hover {
-            border-color: rgba(158, 133, 103, 0.15);
+            border-color: rgba(204, 255, 0, 0.15);
         }
 
         .card-header {
@@ -172,7 +181,7 @@
         .card-title {
             font-size: 18px;
             font-weight: 700;
-            color: #9E8567;
+            color: #CCFF00;
         }
 
         .btn-primary {
@@ -180,11 +189,12 @@
             align-items: center;
             gap: 8px;
             padding: 14px 28px;
-            background: linear-gradient(135deg, #9E8567, #7A6A4F);
+            background: linear-gradient(135deg, #0a0b14, #111218);
             color: #000000;
             font-weight: bold;
-            border: none;
-            border-radius: 10px;
+            border: 1px solid rgba(204, 255, 0, 0.3);
+            clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+            box-shadow: 0 0 8px rgba(204, 255, 0, 0.3), inset 0 0 4px rgba(204, 255, 0, 0.1);
             font-size: 15px;
             cursor: pointer;
             text-decoration: none;
@@ -193,7 +203,7 @@
 
         .btn-primary:hover {
             transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(158, 133, 103, 0.3);
+            box-shadow: 0 8px 25px rgba(204, 255, 0, 0.3);
         }
 
         .btn-primary:active {
@@ -205,11 +215,12 @@
             align-items: center;
             gap: 6px;
             padding: 8px 16px;
-            background: rgba(158, 133, 103, 0.1);
-            color: #9E8567;
+            background: linear-gradient(135deg, #0a0b14, #111218);
+            color: #CCFF00;
             font-weight: 600;
-            border: 1px solid rgba(158, 133, 103, 0.2);
-            border-radius: 8px;
+            border: 1px solid rgba(204, 255, 0, 0.3);
+            clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+            box-shadow: 0 0 8px rgba(204, 255, 0, 0.3), inset 0 0 4px rgba(204, 255, 0, 0.1);
             font-size: 13px;
             cursor: pointer;
             text-decoration: none;
@@ -217,8 +228,8 @@
         }
 
         .btn-secondary:hover {
-            background: rgba(158, 133, 103, 0.18);
-            border-color: rgba(158, 133, 103, 0.3);
+            background: rgba(204, 255, 0, 0.18);
+            border-color: rgba(204, 255, 0, 0.3);
         }
 
         .workout-meta {
@@ -226,9 +237,9 @@
             gap: 24px;
             flex-wrap: wrap;
             padding: 16px 20px;
-            background: rgba(158, 133, 103, 0.04);
-            border-radius: 10px;
-            border: 1px solid rgba(158, 133, 103, 0.08);
+            background: rgba(204, 255, 0, 0.04);
+            clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+            border: 1px solid rgba(204, 255, 0, 0.08);
             margin-bottom: 24px;
         }
 
@@ -249,7 +260,7 @@
         .workout-meta-item .value {
             font-size: 14px;
             font-weight: 600;
-            color: #A0A0A0;
+            color: #8B949E;
         }
 
         .tabs {
@@ -261,26 +272,26 @@
 
         .tab-btn {
             padding: 10px 20px;
-            background: #151515;
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            color: #A0A0A0;
+            background: rgba(17, 18, 24, 0.85);
+            border: 1px solid rgba(204, 255, 0, 0.06);
+            color: #8B949E;
             font-weight: 700;
             font-size: 13px;
-            border-radius: 10px;
+            clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
             cursor: pointer;
             transition: all 0.3s;
         }
 
         .tab-btn:hover {
-            border-color: rgba(158, 133, 103, 0.2);
-            color: #A0A0A0;
+            border-color: rgba(204, 255, 0, 0.2);
+            color: #8B949E;
         }
 
         .tab-btn.active {
-            background: rgba(158, 133, 103, 0.12);
-            border-color: #9E8567;
-            color: #9E8567;
-            box-shadow: 0 0 20px rgba(158, 133, 103, 0.1);
+            background: rgba(204, 255, 0, 0.12);
+            border-color: #CCFF00;
+            color: #CCFF00;
+            box-shadow: 0 0 20px rgba(204, 255, 0, 0.1);
         }
 
         .exercises {
@@ -302,16 +313,16 @@
             align-items: center;
             gap: 16px;
             padding: 16px 20px;
-            background: #1a1a1a;
-            border: 1px solid rgba(255, 255, 255, 0.04);
-            border-radius: 12px;
+            background: #0a0b14;
+            border: 1px solid rgba(204, 255, 0, 0.04);
+            clip-path: polygon(15px 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%, 0 15px);
             margin-bottom: 8px;
             transition: all 0.3s;
         }
 
         .exercise-card:hover {
-            background: #1a1a1a;
-            border-color: rgba(158, 133, 103, 0.1);
+            background: #0a0b14;
+            border-color: rgba(204, 255, 0, 0.1);
         }
 
         .exercise-info {
@@ -322,13 +333,13 @@
         .exercise-name {
             font-size: 15px;
             font-weight: 600;
-            color: #E0E0E0;
+            color: #E4E7EB;
             transition: color 0.3s;
         }
 
         .exercise-detail {
             font-size: 12px;
-            color: #A0A0A0;
+            color: #8B949E;
             margin-top: 2px;
         }
 
@@ -341,7 +352,7 @@
         .exercise-sets .set-value {
             font-size: 16px;
             font-weight: 700;
-            color: #9E8567;
+            color: #CCFF00;
         }
 
         .exercise-sets .set-label {
@@ -351,7 +362,7 @@
 
         .exercise-obs {
             font-size: 12px;
-            color: #A0A0A0;
+            color: #8B949E;
             font-style: italic;
             margin-top: 2px;
         }
@@ -370,9 +381,12 @@
         }
 
         .empty-state h3 {
-            color: #A0A0A0;
+            color: #8B949E;
             font-size: 18px;
             margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 15px rgba(204, 255, 0, 0.3);
         }
 
         .empty-state p {
@@ -388,7 +402,7 @@
             padding: 16px 20px;
             background: rgba(255, 144, 0, 0.06);
             border: 1px solid rgba(255, 144, 0, 0.15);
-            border-radius: 12px;
+            clip-path: polygon(15px 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%, 0 15px);
             margin-top: 24px;
         }
 
@@ -397,66 +411,62 @@
         }
 
         .pending-banner .text h4 {
-            color: #F5F5F5;
+            color: #E4E7EB;
             font-size: 14px;
             margin-bottom: 2px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 15px rgba(204, 255, 0, 0.3);
         }
 
         .pending-banner .text p {
-            color: #A0A0A0;
+            color: #8B949E;
             font-size: 13px;
         }
 
         @media (max-width: 768px) {
-            .navbar {
-                padding: 0 16px;
-            }
-            .navbar-inner {
-                height: 56px;
-            }
-            .nav-items a {
-                font-size: 12px;
-                padding: 6px 10px;
-            }
-            .page {
-                padding: 20px 16px;
-            }
-            .hero h1 {
-                font-size: 22px;
-            }
-            .card {
-                padding: 20px;
-            }
-            .tabs {
-                gap: 6px;
-                justify-content: center;
-            }
-            .exercise-card {
-                padding: 12px 16px;
-                flex-wrap: wrap;
-            }
-            .exercise-sets {
-                min-width: auto;
-                text-align: left;
-            }
-            .workout-meta {
-                gap: 12px;
-                padding: 12px 16px;
-            }
-
+            .navbar { padding: 0 16px; }
+            .navbar-inner { height: 56px; }
+            .nav-items a { font-size: 12px; padding: 6px 10px; }
+            .page { padding: 20px 16px; }
+            .hero h1 { font-size: 22px; }
+            .hero p { font-size: 13px; }
+            .card { padding: 20px; }
+            .card-title { font-size: 16px; }
+            .tabs { gap: 6px; justify-content: center; }
+            .tab-btn { font-size: 12px; padding: 8px 14px; }
+            .exercise-card { padding: 12px 16px; flex-wrap: wrap; }
+            .exercise-name { font-size: 14px; }
+            .exercise-sets { min-width: auto; text-align: left; }
+            .workout-meta { gap: 12px; padding: 12px 16px; flex-direction: column; }
+            .btn-primary { font-size: 14px; padding: 12px 20px; width: 100%; justify-content: center; }
         }
 
         @media (max-width: 480px) {
-            .navbar-inner {
-                flex-direction: column;
-                height: auto;
-                padding: 12px 0;
-                gap: 8px;
-            }
-            .nav-items {
-                flex-wrap: wrap;
-                justify-content: center;
-            }
+            .navbar { padding: 0 12px; }
+            .navbar-inner { flex-direction: column; height: auto; padding: 10px 0; gap: 6px; }
+            .brand-logo { font-size: 16px; }
+            .nav-items { flex-wrap: wrap; justify-content: center; gap: 4px; }
+            .nav-items a { font-size: 11px; padding: 5px 8px; }
+            .page { padding: 16px 12px; }
+            .hero h1 { font-size: 18px; }
+            .hero p { font-size: 12px; }
+            .card { padding: 14px; }
+            .card-title { font-size: 14px; }
+            .tab-btn { font-size: 11px; padding: 6px 10px; }
+            .exercise-card { padding: 10px 12px; flex-direction: column; gap: 4px; }
+            .exercise-name { font-size: 13px; }
+            .exercise-detail { font-size: 11px; }
+            .exercise-sets .set-value { font-size: 14px; }
+            .workout-meta { gap: 8px; padding: 10px 12px; }
+            .btn-primary { font-size: 13px; padding: 10px 16px; }
+            .empty-state h3 { font-size: 15px; }
+            .empty-state p { font-size: 13px; }
+            .pending-banner { flex-direction: column; text-align: center; padding: 12px; }
+        }
+
+        body, .navbar, .card, .btn, .exercise-card, .tab-btn {
+            transition: background 0.3s, border-color 0.3s, padding 0.3s, font-size 0.3s, height 0.3s;
         }
 
         ::-webkit-scrollbar {
@@ -475,9 +485,9 @@
         .top-logo {
             text-align: center;
             padding: 20px 0 12px;
-            background: #151515;
-            backdrop-filter: blur(20px);
-            border-bottom: 1px solid rgba(158, 133, 103, 0.1);
+            background: rgba(17, 18, 24, 0.85);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(204, 255, 0, 0.1);
             position: relative;
             z-index: 1;
         }
@@ -493,20 +503,26 @@
 <body>
 
     <div class="top-logo">
-        <img src="/static/logo.svg" alt="AuraFit">
+        <img src="/static/logo.svg" alt="IRONIQ">
     </div>
 
     <nav class="navbar">
         <div class="navbar-inner">
             <a href="/meus_treinos" class="brand-logo">
                 <div class="logo-icon">💪</div>
-                AuraFit
+                IRONIQ
             </a>
             <div class="nav-items">
+                {% if current_user and current_user.role == 'admin' %}
+                <a href="/admin" style="color: #CCFF00; font-weight: bold;">⚙️ Admin</a>
+                {% endif %}
                 <a href="/historico">📈 Evolução</a>
-                <a href="/progresso">📊 IMC</a>
-                <a href="/aluno/agenda">📅 Agenda</a>
+                {% if plano_tem_imc %}<a href="/progresso">📊 IMC</a>{% endif %}
+                <a href="/aluno/agenda-professor">📅 Agenda do Professor</a>
+                {% if plano_tem_dieta %}<a href="/solicitar_dieta">&#127858; Dieta</a>{% endif %}
                 <a href="/chat/{{ personal_email }}" style="position:relative;">💬 Chat<span class="unread-badge" id="badge-aluno">0</span></a>
+                <a href="{{ url_for('ver_perfil', email=current_user.email) }}">👤 Perfil</a>
+                <a href="/feed" style="position:relative;">📢 Feed{% if session.get('notificacoes_nao_lidas', 0) > 0 %}<span class="unread-badge notif-badge" id="notif-badge">{{ session['notificacoes_nao_lidas'] }}</span>{% else %}<span class="unread-badge notif-badge" id="notif-badge" style="display:none">0</span>{% endif %}</a>
                 <a href="/logout" class="sair">⏻ Sair</a>
             </div>
         </div>
@@ -516,6 +532,17 @@
         <div class="hero">
             <h1>🏋️ Meus <span>Treinos</span></h1>
             <p>Sua ficha de treino completa para consulta.</p>
+            {% if current_user %}
+            <p style="color: #8B949E; font-size: 12px; margin-top: 4px;">
+                {% if current_user.foto_perfil %}
+                {% set pf = '/' + current_user.foto_perfil if not current_user.foto_perfil.startswith('/') else current_user.foto_perfil %}
+                <img src="{{ pf }}" style="width:20px;height:20px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:4px;border:1px solid rgba(0,243,255,0.2);">
+                {% else %}
+                <span style="display:inline-flex;width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,#0a0b14,#1a1a2e);border:1px solid rgba(0,243,255,0.15);align-items:center;justify-content:center;font-size:9px;font-weight:700;color:#CCFF00;vertical-align:middle;margin-right:4px;">{{ current_user.nome[:1] }}{{ current_user.sobrenome[:1] }}</span>
+                {% endif %}
+                Logado como <strong style="color: #CCFF00;">{{ current_user.nome }} {{ current_user.sobrenome }}</strong> ({{ current_user.role }})
+            </p>
+            {% endif %}
         </div>
 
         {% if ativo %}

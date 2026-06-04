@@ -1,0 +1,200 @@
+{
+  "main": {
+    "id": "1468c7ff2b218bb8",
+    "type": "split",
+    "children": [
+      {
+        "id": "5d87911017dac27b",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "ddd555c9ce6d66d2",
+            "type": "leaf",
+            "state": {
+              "type": "graph",
+              "state": {},
+              "icon": "lucide-git-fork",
+              "title": "Visualização em gráfico"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "a7b703d14bae7d58",
+    "type": "split",
+    "children": [
+      {
+        "id": "c9443f30f6856f40",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "297af5d66acd42c0",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Explorador de arquivos"
+            }
+          },
+          {
+            "id": "c476fdb40d5ae530",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Procurar"
+            }
+          },
+          {
+            "id": "9cbd9c44762ded5a",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "Marcadores"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "349b30a98b5f5a00",
+    "type": "split",
+    "children": [
+      {
+        "id": "3d573c88103638d2",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "e0e5ad5c23eaf1e1",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Links inversos"
+            }
+          },
+          {
+            "id": "f79f36aa3e85497f",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Links de saída"
+            }
+          },
+          {
+            "id": "d9c3c15868a6f549",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Etiquetas"
+            }
+          },
+          {
+            "id": "7828b3c787761cdc",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "Todas as propriedades"
+            }
+          },
+          {
+            "id": "f3cdfc2839b0df85",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Sumário"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Abrir a troca rápida": false,
+      "graph:Abrir visualização em gráfico": false,
+      "canvas:Criar novo canvas": false,
+      "daily-notes:Abrir a nota de hoje": false,
+      "templates:Inserir modelo": false,
+      "command-palette:Abrir paleta de comandos": false,
+      "bases:Criar nova base": false
+    }
+  },
+  "active": "ddd555c9ce6d66d2",
+  "lastOpenFiles": [
+    "AuraFit-SaaS-main/__pycache__/webhook.cpython-314.pyc",
+    "AuraFit-SaaS-main/runtime.txt",
+    "AuraFit-SaaS-main/Procfile",
+    "AuraFit-SaaS-main/webhook.py",
+    "AuraFit-SaaS-main/usuarios.db-journal",
+    "AuraFit-SaaS-main/test_chat.py",
+    "AuraFit-SaaS-main/templates/aluno_agenda_professor.html",
+    "AuraFit-SaaS-main/usuarios.db",
+    "AuraFit-SaaS-main/templates/reset_senha.html",
+    "AuraFit-SaaS-main/templates/verificar_codigo.html",
+    "AuraFit-SaaS-main/templates/email_enviado.html",
+    "AuraFit-SaaS-main/static/uploads/capa/20260604130451_fc402998.png",
+    "AuraFit-SaaS-main/static/uploads/perfil/20260604130451_97915732.jpeg",
+    "AuraFit-SaaS-main/static/uploads/capa/20260604130037_a650573f.jpeg",
+    "AuraFit-SaaS-main/static/uploads/perfil/20260604130037_392a2bb3.jpeg",
+    "AuraFit-SaaS-main/static/Screenshot_2.png",
+    "AuraFit-SaaS-main/static/logo.svg",
+    "mobile/node_modules/ms/license.md",
+    "mobile/node_modules/supports-hyperlinks/readme.md"
+  ]
+}

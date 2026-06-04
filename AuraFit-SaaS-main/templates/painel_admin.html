@@ -2,130 +2,441 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <title>Painel de Controle - Admin</title>
+    <title>Painel Master - IRONIQ</title>
     <style>
-        body { font-family: 'Segoe UI', sans-serif; background: #050505; color: #E0E0E0; max-width: 1100px; margin: 40px auto; padding: 20px; }
-        body::before {
-            content: '';
-            position: fixed;
-            top: 0; left: 0;
+        * { box-sizing: border-box; }
+        body { font-family: 'Segoe UI', sans-serif; background: #0E1111; color: #E4E7EB; margin: 0; min-height: 100vh; }
+        body::before { content: ''; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(ellipse at 20% 50%, rgba(204, 255, 0, 0.06) 0%, transparent 50%), radial-gradient(ellipse at 80% 20%, rgba(204, 255, 0, 0.04) 0%, transparent 50%); pointer-events: none; z-index: -1; }
+        .top-logo { text-align: center; padding: 20px 0 12px; background: rgba(17, 18, 24, 0.85); backdrop-filter: blur(15px); border-bottom: 1px solid rgba(204, 255, 0, 0.1); position: relative; z-index: 1; }
+        .top-logo img { max-width: 100%; max-height: 40px; width: auto; display: inline-block; }
+        .page { max-width: 1200px; margin: 0 auto; padding: 30px 20px; }
+        .header-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; flex-wrap: wrap; gap: 12px; }
+        .header-bar h1 { color: #E4E7EB; text-transform: uppercase; letter-spacing: 2px; text-shadow: 0 0 10px rgba(204, 255, 0, 0.4); margin: 0; font-size: 22px; }
+        .user-badge { display: flex; align-items: center; gap: 12px; }
+        .user-badge span { color: #CCFF00; font-weight: bold; font-size: 14px; }
+        .user-badge .role { color: #8B949E; font-weight: normal; }
+        .btn { display: inline-block; padding: 8px 16px; border: 1px solid rgba(204, 255, 0, 0.3); clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); cursor: pointer; font-weight: bold; font-size: 13px; text-decoration: none; background: linear-gradient(135deg, #0a0b14, #111218); color: #E4E7EB; box-shadow: 0 0 8px rgba(204, 255, 0, 0.3), inset 0 0 4px rgba(204, 255, 0, 0.1); transition: all 0.2s; }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 0 15px rgba(204, 255, 0, 0.4); }
+        .btn-sair { background: #0a0b14; color: #8B949E; padding: 10px 20px; }
+        .btn-danger { background: #8B3A3A; color: #E4E7EB; border-color: rgba(139, 58, 58, 0.5); }
+        .btn-danger:hover { background: #6B2A2A; box-shadow: 0 0 15px rgba(139, 58, 58, 0.5); }
+        .btn-sm { font-size: 11px; padding: 4px 10px; }
+        /* Metric Cards */
+        .metric-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 28px; }
+        .metric-card { background: rgba(17, 18, 24, 0.85); backdrop-filter: blur(15px); padding: 22px; clip-path: polygon(15px 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%, 0 15px); border: 1px solid rgba(204, 255, 0, 0.1); text-align: center; }
+        .metric-card .valor { font-size: 36px; font-weight: 800; color: #CCFF00; line-height: 1.2; }
+        .metric-card .rotulo { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #8B949E; margin-top: 6px; }
+        .metric-card.personais .valor { color: #4ECDC4; }
+        .metric-card.alunos .valor { color: #FFE66D; }
+        .metric-card.elite .valor { color: #CCFF00; }
+        .metric-card.ia .valor { color: #FF6B6B; }
+        /* Tabs */
+        .tab-bar { display: flex; gap: 0; border-bottom: 2px solid rgba(204, 255, 0, 0.1); margin-bottom: 25px; }
+        .tab-btn { padding: 12px 28px; background: transparent; color: #8B949E; border: none; cursor: pointer; font-weight: bold; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; transition: all 0.3s; clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); }
+        .tab-btn:hover { color: #CCFF00; background: rgba(204, 255, 0, 0.05); }
+        .tab-btn.active { color: #CCFF00; background: rgba(204, 255, 0, 0.1); border-bottom: 2px solid #CCFF00; margin-bottom: -2px; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        /* Card */
+        .card { background: rgba(17, 18, 24, 0.85); backdrop-filter: blur(15px); padding: 25px; clip-path: polygon(15px 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%, 0 15px); border: 1px solid rgba(204, 255, 0, 0.08); margin-bottom: 20px; }
+        .card h3 { color: #CCFF00; text-transform: uppercase; letter-spacing: 1px; font-size: 15px; margin: 0 0 15px; display: flex; align-items: center; gap: 10px; }
+        .card.danger { border-color: rgba(139, 58, 58, 0.4); }
+        .card.danger h3 { color: #FF6B6B; }
+        table { width: 100%; border-collapse: collapse; font-size: 13px; }
+        th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid rgba(204, 255, 0, 0.06); }
+        th { color: #CCFF00; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; background: rgba(0,0,0,0.2); }
+        tr:hover { background: rgba(0,243,255,0.04); }
+        .badge { display: inline-block; padding: 3px 10px; font-size: 10px; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px; clip-path: polygon(5px 0, 100% 0, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0 100%, 0 5px); }
+        .badge-start { background: rgba(139, 148, 158, 0.2); color: #8B949E; }
+        .badge-pro { background: rgba(78, 205, 196, 0.2); color: #4ECDC4; }
+        .badge-elite { background: rgba(167, 139, 250, 0.2); color: #CCFF00; box-shadow: 0 0 12px rgba(167, 139, 250, 0.3); }
+        .badge-VIP { background: rgba(255, 215, 0, 0.2); color: #FFD700; box-shadow: 0 0 12px rgba(255, 215, 0, 0.3); }
+        .plan-select { background: #0a0b14; color: #E4E7EB; border: 1px solid rgba(204, 255, 0, 0.15); padding: 4px 6px; font-size: 11px; clip-path: polygon(5px 0, 100% 0, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0 100%, 0 5px); cursor: pointer; }
+        .plan-form { display: flex; gap: 4px; align-items: center; }
+        .plan-form button { font-size: 10px; padding: 4px 8px; }
+        /* Modal */
+        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); backdrop-filter: blur(5px); z-index: 1000; justify-content: center; align-items: center; }
+        .modal-overlay.active { display: flex; }
+        .modal { background: rgba(17, 18, 24, 0.97); border: 1px solid rgba(204, 255, 0, 0.2); padding: 30px; max-width: 600px; width: 92%; clip-path: polygon(15px 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%, 0 15px); box-shadow: 0 0 40px rgba(204, 255, 0, 0.2); max-height: 80vh; overflow-y: auto; }
+        .modal h3 { color: #CCFF00; text-transform: uppercase; letter-spacing: 1px; margin: 0 0 20px; }
+        .modal .fechar { float: right; background: none; border: none; color: #8B949E; font-size: 24px; cursor: pointer; }
+        .modal .fechar:hover { color: #FF6B6B; }
+        @media (max-width: 768px) {
+            .metric-row { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+            .metric-card { padding: 16px; }
+            .metric-card .valor { font-size: 26px; }
+            .header-bar { flex-direction: column; text-align: center; }
+            .page { padding: 16px 10px; }
+            .card { padding: 16px; overflow-x: auto; }
+            .prof-grid { grid-template-columns: 1fr; }
+            .tab-btn { padding: 10px 14px; font-size: 11px; }
+            .prof-plan-form { flex-direction: column; }
+            .prof-btn-group { flex-direction: column; }
+        }
+        @media (max-width: 480px) {
+            .metric-row { grid-template-columns: 1fr 1fr; gap: 8px; }
+            .metric-card { padding: 12px; }
+            .metric-card .valor { font-size: 22px; }
+            .modal { padding: 20px; }
+        }
+        /* ===== PROFESSOR CARD GRID ===== */
+        .prof-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 16px;
+        }
+        .prof-card {
+            background: rgba(13, 14, 20, 0.9);
+            border: 1px solid rgba(204, 255, 0, 0.08);
+            clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        .prof-card:hover {
+            border-color: rgba(204, 255, 0, 0.2);
+            box-shadow: 0 0 20px rgba(204, 255, 0, 0.06);
+        }
+        .prof-card-top {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .prof-avatar {
+            width: 52px; height: 52px;
+            min-width: 52px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 2px solid rgba(204, 255, 0, 0.2);
+            flex-shrink: 0;
+        }
+        .prof-avatar-img { width: 100%; height: 100%; object-fit: cover; }
+        .prof-avatar-fallback {
             width: 100%; height: 100%;
-            background:
-                radial-gradient(ellipse at 20% 50%, rgba(158, 133, 103, 0.06) 0%, transparent 50%),
-                radial-gradient(ellipse at 80% 20%, rgba(158, 133, 103, 0.04) 0%, transparent 50%);
-            pointer-events: none;
-            z-index: -1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            font-weight: 700;
+            color: #CCFF00;
+            background: linear-gradient(135deg, #0a0b14, #1a1a2e);
+            text-transform: uppercase;
         }
-        .card { background: #151515; backdrop-filter: blur(20px); padding: 30px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.06); box-shadow: 0 4px 10px rgba(0,0,0,0.3); margin-bottom: 25px; }
-        h2, h3 { color: #F5F5F5; margin-top: 0; }
-        .personal-block { border-left: 4px solid #9E8567; padding-left: 15px; margin-bottom: 30px; }
-        table { width: 100%; border-collapse: collapse; margin-top: 10px; margin-bottom: 15px; }
-        th, td { padding: 12px; text-align: left; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
-        th { background: #1a1a1a; color: #9E8567; font-size: 14px; }
-        .btn { display: inline-block; padding: 6px 12px; text-decoration: none; border-radius: 4px; font-weight: bold; font-size: 13px; margin-right: 5px; border: none; transition: all 0.3s ease; }
-        .btn-ver { background: #1a1a1a; color: #E0E0E0; border: 1px solid #9E8567; }
-        .btn-criar { background: linear-gradient(135deg, #9E8567, #7A6A4F); color: #000000; font-weight: bold; }
-        .btn-criar:hover { transform: translateY(-2px); box-shadow: 0 4px 15px rgba(158, 133, 103, 0.4); }
-        .btn-desvincular { background: #8B3A3A; color: #E0E0E0; font-weight: bold; }
-        .header-painel { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
-        .top-logo {
-            text-align: center;
-            padding: 20px 0 12px;
-            background: #151515;
-            backdrop-filter: blur(20px);
-            border-bottom: 1px solid rgba(158, 133, 103, 0.1);
-            position: relative;
-            z-index: 1;
+        .prof-card-header { flex: 1; min-width: 0; }
+        .prof-name {
+            font-size: 15px;
+            font-weight: 700;
+            color: #E4E7EB;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
-        .top-logo img {
-            max-width: 100%;
-            max-height: 40px;
-            width: auto;
-            display: inline-block;
+        .prof-email {
+            font-size: 12px;
+            color: #8B949E;
+            margin-top: 1px;
         }
+        .prof-count {
+            font-size: 11px;
+            color: #8B949E;
+            margin-left: 8px;
+        }
+        .prof-card-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .prof-plan-form {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+        .prof-plan-select {
+            flex: 1;
+            padding: 5px 8px;
+            background: #0a0b14;
+            color: #E4E7EB;
+            border: 1px solid rgba(204, 255, 0, 0.12);
+            font-size: 11px;
+            clip-path: polygon(5px 0, 100% 0, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0 100%, 0 5px);
+            cursor: pointer;
+            outline: none;
+        }
+        .prof-btn-group {
+            display: flex;
+            gap: 6px;
+        }
+        .prof-btn-group .btn-sm { flex: 1; text-align: center; }
+        /* Expand */
+        .prof-expand { margin-top: auto; }
+        .prof-expand-btn {
+            width: 100%;
+            padding: 10px 14px;
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(0,243,255,0.10);
+            color: #B0B8C0;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.25s;
+        }
+        .prof-expand-btn:hover {
+            background: rgba(0,243,255,0.05);
+            color: #CCFF00;
+            border-color: rgba(0,243,255,0.2);
+        }
+        .prof-expand-btn .chevron {
+            transition: transform 0.3s;
+        }
+        .prof-expand-btn.open .chevron {
+            transform: rotate(180deg);
+        }
+        .prof-alunos {
+            display: none;
+            padding-top: 12px;
+        }
+        .prof-alunos.open { display: block; }
+        .alunos-mini-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .aluno-mini-card {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 10px;
+            background: rgba(0,0,0,0.2);
+            clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+            transition: background 0.2s;
+        }
+        .aluno-mini-card:hover { background: rgba(0,243,255,0.04); }
+        .aluno-mini-avatar {
+            width: 32px; height: 32px;
+            min-width: 32px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 1px solid rgba(0,243,255,0.12);
+        }
+        .aluno-mini-img { width: 100%; height: 100%; object-fit: cover; }
+        .aluno-mini-init {
+            width: 100%; height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 700;
+            color: #CCFF00;
+            background: linear-gradient(135deg, #0a0b14, #1a1a2e);
+        }
+        .aluno-mini-info { flex: 1; min-width: 0; }
+        .aluno-mini-name { font-size: 13px; color: #E4E7EB; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .aluno-mini-email { font-size: 11px; color: #666; }
+        .aluno-mini-actions { display: flex; gap: 4px; flex-shrink: 0; }
+        .aluno-mini-actions .btn-sm { font-size: 11px; padding: 3px 8px; }
+        .prof-empty { color: #555; font-size: 13px; text-align: center; padding: 12px; margin: 0; }
     </style>
     <link rel="stylesheet" href="/static/global.css">
 </head>
 <body>
+<div class="top-logo">
+    <img src="/static/logo.svg" alt="IRONIQ">
+</div>
 
-    <div class="top-logo">
-        <img src="/static/logo.svg" alt="AuraFit">
+<div class="page">
+    <div class="header-bar">
+        <h1>&#9881;&#65039; Painel de Gest&atilde;o Master</h1>
+        <div class="user-badge">
+            {% if current_user %}
+            <span>&#128081; {{ current_user.nome }} {{ current_user.sobrenome }} <span class="role">({{ current_user.role }})</span></span>
+            {% endif %}
+            <a href="/admin/financeiro" class="btn btn-sair" style="border-color:rgba(167,139,250,0.4);color:#CCFF00;">📊 Financeiro</a>
+            <a href="/logout" class="btn btn-sair">Sair do Sistema</a>
+        </div>
     </div>
 
-    <div class="header-painel">
-        <h2>⚙️ Painel de Gestão Master (SaaS)</h2>
-        <a href="/logout" class="btn" style="background: #1a1a1a; color: #A0A0A0; padding: 10px 20px;">Sair do Sistema</a>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    {% for cat, msg in messages %}
+    <div style="padding: 12px 16px; margin-bottom: 16px; clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+        {% if cat == 'sucesso' %}background: rgba(204, 255, 0, 0.15); border: 1px solid rgba(204, 255, 0, 0.3); color: #CCFF00;
+        {% else %}background: rgba(139, 58, 58, 0.3); border: 1px solid rgba(139, 58, 58, 0.5); color: #FF6B6B;
+        {% endif %}">
+        {{ msg }}
+    </div>
+    {% endfor %}
+    {% endif %}
+    {% endwith %}
+
+    <!-- Metric Cards -->
+    <div class="metric-row">
+        <div class="metric-card personais">
+            <div class="valor">{{ total_personais }}</div>
+            <div class="rotulo">Personais Ativos</div>
+        </div>
+        <div class="metric-card alunos">
+            <div class="valor">{{ total_alunos }}</div>
+            <div class="rotulo">Alunos Totais</div>
+        </div>
+        <div class="metric-card elite">
+            <div class="valor">{{ planos_elite }}</div>
+            <div class="rotulo">Planos Elite Ativos</div>
+        </div>
+        <div class="metric-card ia">
+            <div class="valor">{{ uso_ia }}</div>
+            <div class="rotulo">Uso de IA</div>
+        </div>
     </div>
 
-    <div class="card">
-        <h3>📋 Professores Ativos e Alunos Vinculados</h3>
-        
-        {% for personal, alunos in estrutura.items() %}
-        <div class="personal-block">
-            <h4 style="color: #F5F5F5; margin-bottom: 5px;">💪 Professor: {{ personal.nome }} {{ personal.sobrenome }}</h4>
-            <p style="color: #A0A0A0; margin-top: 0; font-size: 13px;">Contato: {{ personal.email }} | Tel: {{ personal.telefone }}</p>
-            
+    <!-- Tabs -->
+    <div class="tab-bar">
+        <button class="tab-btn active" onclick="abrirTab(event, 'tabProfessores')">&#128170; Professores</button>
+        <button class="tab-btn" onclick="abrirTab(event, 'tabOrfaos')">&#128101; Alunos sem V&iacute;nculo</button>
+    </div>
+
+    <!-- Tab: Professores -->
+    <div id="tabProfessores" class="tab-content active">
+        <div class="card">
+            <h3>&#128170; Professores Cadastrados</h3>
+            <div class="prof-grid">
+                {% for p in personais %}
+                {% set qtd = estrutura[p['email']]|length %}
+                {% set plano = p.plano_assinatura or 'start' %}
+                <div class="prof-card">
+                    <div class="prof-card-top">
+                        <div class="prof-avatar">
+                            {% if p.foto_perfil %}
+                            {% set pf = '/' + p.foto_perfil if not p.foto_perfil.startswith('/') else p.foto_perfil %}
+                            <img src="{{ pf }}" class="prof-avatar-img">
+                            {% else %}
+                            <span class="prof-avatar-fallback">{{ p.nome[:1] }}{{ p.sobrenome[:1] }}</span>
+                            {% endif %}
+                        </div>
+                        <div class="prof-card-header">
+                            <div class="prof-name">{{ p.nome }} {{ p.sobrenome }}</div>
+                            <div class="prof-email">{{ p.email }}</div>
+                            <span class="badge badge-{{ plano }}">{{ plano|upper }}</span>
+                            <span class="prof-count">{{ qtd }} aluno{% if qtd != 1 %}s{% endif %}</span>
+                        </div>
+                    </div>
+
+                    <div class="prof-card-actions">
+                        <form method="POST" action="/admin/alterar_plano" class="prof-plan-form">
+                            <input type="hidden" name="email" value="{{ p.email }}">
+                            <select name="plano" class="prof-plan-select">
+                                <option value="start" {% if plano == 'start' %}selected{% endif %}>Start</option>
+                                <option value="pro" {% if plano == 'pro' %}selected{% endif %}>Pro</option>
+                                <option value="elite" {% if plano == 'elite' %}selected{% endif %}>Elite</option>
+                                <option value="VIP" {% if plano == 'VIP' %}selected{% endif %}>VIP</option>
+                            </select>
+                            <button type="submit" class="btn btn-sm">Alterar Plano</button>
+                        </form>
+                        <div class="prof-btn-group">
+                            <a href="/admin/editar/{{ p.email }}" class="btn btn-sm">✏️ Editar</a>
+                            <a href="/admin/suspender/{{ p.email }}" class="btn btn-sm btn-danger" onclick="return confirm('Suspender {{ p.nome }} {{ p.sobrenome }}?')">🚫 Suspender</a>
+                        </div>
+                    </div>
+
+                    <!-- Expandable students -->
+                    <div class="prof-expand">
+                        <button class="prof-expand-btn" onclick="toggleAlunos(this)" data-email="{{ p.email }}">
+                            <span>👥 Ver Alunos ({{ qtd }})</span>
+                            <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                        </button>
+                        <div class="prof-alunos" id="alunos-{{ p.email|replace('@','_')|replace('.','_') }}">
+                            {% if qtd > 0 %}
+                            <div class="alunos-mini-grid">
+                                {% for a in estrutura[p['email']] %}
+                                <div class="aluno-mini-card">
+                                    <div class="aluno-mini-avatar">
+                                        {% if a.foto_perfil %}
+                                        {% set af = '/' + a.foto_perfil if not a.foto_perfil.startswith('/') else a.foto_perfil %}
+                                        <img src="{{ af }}" class="aluno-mini-img">
+                                        {% else %}
+                                        <span class="aluno-mini-init">{{ a.nome[:1] }}{{ a.sobrenome[:1] }}</span>
+                                        {% endif %}
+                                    </div>
+                                    <div class="aluno-mini-info">
+                                        <div class="aluno-mini-name">{{ a.nome }} {{ a.sobrenome }}</div>
+                                        <div class="aluno-mini-email">{{ a.email }}</div>
+                                    </div>
+                                    <div class="aluno-mini-actions">
+                                        <a href="/progresso/{{ a.email }}" class="btn btn-sm" title="Avaliação">📊</a>
+                                        <a href="/compartilhado/desvincular/{{ a.email }}" class="btn btn-sm btn-danger" onclick="return confirm('Remover {{ a.nome }}?')" title="Remover">✕</a>
+                                    </div>
+                                </div>
+                                {% endfor %}
+                            </div>
+                            {% else %}
+                            <p class="prof-empty">Nenhum aluno vinculado.</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+                {% if not personais %}
+                <div class="empty-state" style="grid-column:1/-1;">
+                    <div class="empty-icon">📭</div>
+                    <h3>Nenhum personal cadastrado</h3>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Tab: Alunos sem Vínculo -->
+    <div id="tabOrfaos" class="tab-content">
+        <div class="card danger">
+            <h3>&#9888;&#65039; Alunos sem Professor</h3>
             <table>
                 <thead>
                     <tr>
-                        <th>Nome do Aluno</th>
+                        <th>Nome</th>
                         <th>E-mail</th>
-                        <th>CPF</th>
-                        <th>Ações Específicas</th>
+                        <th>Telefone</th>
+                        <th>Status</th>
                     </tr>
                 </thead>
                 <tbody>
-                    {% for aluno in alunos %}
+                    {% for aluno in orfaos %}
                     <tr>
                         <td>{{ aluno.nome }} {{ aluno.sobrenome }}</td>
-                        <td>{{ aluno.email }}</td>
-                        <td>{{ aluno.cpf }}</td>
-                        <td>
-                            <a href="/progresso/{{ aluno.email }}" class="btn btn-criar">📊 Avaliação Corporal</a>
-                            <a href="/compartilhado/ver_treino/{{ aluno.email }}" class="btn btn-ver">👁️ Ver Evolução</a>
-                            <a href="/compartilhado/desvincular/{{ aluno.email }}" class="btn btn-desvincular" onclick="return confirm('Deseja desvincular o aluno deste professor?')">Remover Vínculo</a>
-                        </td>
+                        <td style="color: #8B949E;">{{ aluno.email }}</td>
+                        <td>{{ aluno.telefone }}</td>
+                        <td style="color: #FF6B6B; font-weight: bold;">Aguardando V&iacute;nculo</td>
                     </tr>
                     {% endfor %}
-                    {% if not alunos %}
+                    {% if not orfaos %}
                     <tr>
-                        <td colspan="4" style="color: #A0A0A0; font-style: italic;">Este professor ainda não possui nenhum aluno vinculado.</td>
+                        <td colspan="4" style="color: #CCFF00; text-align: center; font-weight: bold;">Todos os alunos da plataforma est&atilde;o vinculados a um professor!</td>
                     </tr>
                     {% endif %}
                 </tbody>
             </table>
         </div>
-        {% endfor %}
     </div>
+</div>
 
-    <div class="card" style="border-color: #8B3A3A;">
-        <h3 style="color: #8B3A3A;">⚠️ Alunos sem Professor Cadastrado</h3>
-        <table>
-            <thead>
-                <tr>
-                    <th>Nome do Aluno</th>
-                    <th>E-mail</th>
-                    <th>Telefone</th>
-                    <th>Status</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for aluno in orfaos %}
-                <tr>
-                    <td>{{ aluno.nome }} {{ aluno.sobrenome }}</td>
-                    <td>{{ aluno.email }}</td>
-                    <td>{{ aluno.telefone }}</td>
-                    <td style="color: #8B3A3A; font-weight: bold;">Aguardando Vínculo</td>
-                </tr>
-                {% endfor %}
-                {% if not orfaos %}
-                <tr>
-                    <td colspan="4" style="color: #9E8567; text-align: center; font-weight: bold;">Todos os alunos da plataforma estão vinculados a um professor!</td>
-                </tr>
-                {% endif %}
-            </tbody>
-        </table>
-    </div>
+<script>
+function abrirTab(evt, tabId) {
+    document.querySelectorAll('.tab-content').forEach(function(t) { t.classList.remove('active'); });
+    document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('active'); });
+    document.getElementById(tabId).classList.add('active');
+    evt.currentTarget.classList.add('active');
+}
 
+function toggleAlunos(btn) {
+    var container = btn.nextElementSibling;
+    container.classList.toggle('open');
+    btn.classList.toggle('open');
+}
+</script>
 </body>
 </html>

@@ -1,4 +1,5 @@
 import json
+import os
 import re
 import math
 from datetime import datetime, timedelta
@@ -6,12 +7,13 @@ from functools import wraps
 
 import jwt
 from flask import Blueprint, request, jsonify, g, current_app
+from werkzeug.security import generate_password_hash, check_password_hash
 
 from db import get_db, extrair_blocos_treino, determinar_status_imc
 
 api_bp = Blueprint('api', __name__, url_prefix='/api')
 
-SECRET_KEY = 'chave_secreta_api_jwt_2024'
+SECRET_KEY = os.getenv('JWT_SECRET', 'chave_secreta_api_jwt_2024')
 
 def token_obrigatorio(f):
     @wraps(f)
@@ -29,6 +31,21 @@ def token_obrigatorio(f):
             return jsonify({"erro": "Token inválido"}), 401
         return f(*args, **kwargs)
     return decorator
+
+def verificar_acesso_api(email_aluno):
+    """Verifica se o usuário autenticado via API pode acessar dados de um aluno."""
+    if g.usuario_tipo == 'admin':
+        return True
+    if g.usuario_tipo == 'personal':
+        db = get_db()
+        aluno = db.cursor().execute(
+            "SELECT personal_vinculado FROM usuarios WHERE email = ?",
+            (email_aluno,)
+        ).fetchone()
+        return aluno and aluno['personal_vinculado'] == g.usuario_email
+    if g.usuario_tipo == 'aluno':
+        return g.usuario_email == email_aluno
+    return False
 
 def admin_required(f):
     @wraps(f)
@@ -61,16 +78,18 @@ def api_login():
 
     db = get_db()
     usuario = db.cursor().execute(
-        'SELECT * FROM usuarios WHERE email = ? AND senha = ?',
-        (email, senha)
+        'SELECT * FROM usuarios WHERE email = ?',
+        (email,)
     ).fetchone()
 
-    if not usuario:
+    if not usuario or not check_password_hash(usuario['senha'], senha):
         return jsonify({"erro": "Email ou senha incorretos"}), 401
 
+    role = usuario['role'] if 'role' in [d[0] for d in db.cursor().execute("PRAGMA table_info(usuarios)").fetchall()] else usuario['tipo']
     payload = {
         "email": usuario['email'],
         "tipo": usuario['tipo'],
+        "role": role,
         "exp": datetime.utcnow() + timedelta(days=30)
     }
     token = jwt.encode(payload, SECRET_KEY, algorithm='HS256')
@@ -102,15 +121,26 @@ def api_cadastrar():
     email = dados['email'].strip().lower()
     personal_vinculado = dados.get('personal_vinculado', '').strip().lower()
 
+    # Check plan limit
+    if dados['tipo'] == 'aluno' and personal_vinculado:
+        from db import contar_alunos_do_personal, plano_limite_alunos
+        from db import contar_alunos_do_personal, plano_limite_alunos, get_plano_personal
+        plan = get_plano_personal(personal_vinculado)
+        limite = plano_limite_alunos(plan)
+        atual = contar_alunos_do_personal(personal_vinculado)
+        if atual >= limite:
+            return jsonify({"erro": f"Personal atingiu o limite de {limite} alunos no plano {plan.upper()}."}), 409
+
     db = get_db()
     try:
+        senha_hash = generate_password_hash(dados['senha'])
         db.cursor().execute("""
-            INSERT INTO usuarios (email, senha, nome, sobrenome, cpf, telefone, tipo, personal_vinculado)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+            INSERT INTO usuarios (email, senha, nome, sobrenome, cpf, telefone, tipo, role, personal_vinculado)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
         """, (
-            email, dados['senha'], dados['nome'].strip(),
+            email, senha_hash, dados['nome'].strip(),
             dados['sobrenome'].strip(), dados['cpf'].strip(),
-            dados['telefone'].strip(), dados['tipo'],
+            dados['telefone'].strip(), dados['tipo'], dados['tipo'],
             personal_vinculado if dados['tipo'] == 'aluno' else None
         ))
         db.commit()
@@ -434,6 +464,8 @@ def api_personal_alunos():
 @api_bp.route('/personal/aluno/<email_aluno>/treinos', methods=['GET'])
 @personal_required
 def api_personal_ver_treinos(email_aluno):
+    if not verificar_acesso_api(email_aluno):
+        return jsonify({"erro": "Acesso negado a este aluno"}), 403
     db = get_db()
     treino = db.cursor().execute(
         "SELECT * FROM treinos_gerados WHERE usuario_email = ? AND status = 'ativo' ORDER BY id DESC",
@@ -448,6 +480,8 @@ def api_personal_ver_treinos(email_aluno):
 @api_bp.route('/personal/aluno/<email_aluno>/criar_treino', methods=['POST'])
 @personal_required
 def api_personal_criar_treino(email_aluno):
+    if not verificar_acesso_api(email_aluno):
+        return jsonify({"erro": "Acesso negado a este aluno"}), 403
     dados = request.get_json()
     if not dados:
         return jsonify({"erro": "Dados obrigatórios"}), 400
@@ -495,6 +529,8 @@ def api_personal_criar_treino(email_aluno):
 @api_bp.route('/personal/aluno/<email_aluno>/aprovar_treino/<int:id_treino>', methods=['POST'])
 @personal_required
 def api_personal_aprovar_treino(email_aluno, id_treino):
+    if not verificar_acesso_api(email_aluno):
+        return jsonify({"erro": "Acesso negado a este aluno"}), 403
     db = get_db()
     dados = request.get_json() or {}
 
@@ -524,6 +560,8 @@ def api_personal_aprovar_treino(email_aluno, id_treino):
 @api_bp.route('/personal/aluno/<email_aluno>/recusar_treino/<int:id_treino>', methods=['POST'])
 @personal_required
 def api_personal_recusar_treino(email_aluno, id_treino):
+    if not verificar_acesso_api(email_aluno):
+        return jsonify({"erro": "Acesso negado a este aluno"}), 403
     db = get_db()
     db.cursor().execute(
         "UPDATE treinos_gerados SET status = 'rejeitado' WHERE id = ?",
@@ -535,6 +573,8 @@ def api_personal_recusar_treino(email_aluno, id_treino):
 @api_bp.route('/personal/aluno/<email_aluno>/progresso', methods=['GET'])
 @personal_required
 def api_personal_progresso_aluno(email_aluno):
+    if not verificar_acesso_api(email_aluno):
+        return jsonify({"erro": "Acesso negado a este aluno"}), 403
     db = get_db()
     registros = db.cursor().execute(
         "SELECT * FROM historico_progresso WHERE usuario_email = ? ORDER BY id DESC",
@@ -545,6 +585,8 @@ def api_personal_progresso_aluno(email_aluno):
 @api_bp.route('/personal/aluno/<email_aluno>/progresso/salvar', methods=['POST'])
 @personal_required
 def api_personal_salvar_progresso(email_aluno):
+    if not verificar_acesso_api(email_aluno):
+        return jsonify({"erro": "Acesso negado a este aluno"}), 403
     dados = request.get_json()
     if not dados or not dados.get('peso') or not dados.get('altura'):
         return jsonify({"erro": "peso e altura obrigatórios"}), 400
@@ -596,6 +638,8 @@ def api_personal_salvar_progresso(email_aluno):
 @api_bp.route('/personal/aluno/<email_aluno>/historico', methods=['GET'])
 @personal_required
 def api_personal_historico_completo(email_aluno):
+    if not verificar_acesso_api(email_aluno):
+        return jsonify({"erro": "Acesso negado a este aluno"}), 403
     db = get_db()
     aluno = db.cursor().execute("SELECT * FROM usuarios WHERE email = ?", (email_aluno,)).fetchone()
     if not aluno:
@@ -624,6 +668,8 @@ def api_personal_historico_completo(email_aluno):
 @api_bp.route('/personal/aluno/<email_aluno>/alterar_senha', methods=['POST'])
 @personal_required
 def api_personal_alterar_senha(email_aluno):
+    if not verificar_acesso_api(email_aluno):
+        return jsonify({"erro": "Acesso negado a este aluno"}), 403
     dados = request.get_json()
     if not dados or not dados.get('nova_senha'):
         return jsonify({"erro": "nova_senha obrigatória"}), 400
@@ -631,7 +677,7 @@ def api_personal_alterar_senha(email_aluno):
     db = get_db()
     db.cursor().execute(
         "UPDATE usuarios SET senha = ? WHERE email = ?",
-        (dados['nova_senha'], email_aluno)
+        (generate_password_hash(dados['nova_senha']), email_aluno)
     )
     db.commit()
     return jsonify({"ok": True})
@@ -639,6 +685,8 @@ def api_personal_alterar_senha(email_aluno):
 @api_bp.route('/personal/aluno/<email_aluno>/desvincular', methods=['POST'])
 @personal_required
 def api_personal_desvincular(email_aluno):
+    if not verificar_acesso_api(email_aluno):
+        return jsonify({"erro": "Acesso negado a este aluno"}), 403
     db = get_db()
     db.cursor().execute("UPDATE usuarios SET personal_vinculado = NULL WHERE email = ?", (email_aluno,))
     db.cursor().execute("UPDATE treinos_gerados SET status = 'arquivado' WHERE usuario_email = ?", (email_aluno,))

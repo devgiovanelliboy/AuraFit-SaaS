@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Plano - IRONIQ</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #0E1111; color: #E8EAED; margin: 0; min-height: 100vh; }
+        body::before { content: ''; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(ellipse at 20% 50%, rgba(204, 255, 0, 0.06) 0%, transparent 50%), radial-gradient(ellipse at 80% 20%, rgba(204, 255, 0, 0.04) 0%, transparent 50%); pointer-events: none; z-index: -1; }
+        .top-logo { text-align: center; padding: 20px 0 12px; background: #0E1111; border-bottom: 1px solid #2A2E2E; }
+        .top-logo img { max-height: 40px; display: inline-block; }
+        .page { max-width: 960px; margin: 0 auto; padding: 30px 20px; }
+        h2 { color: #E8EAED; text-transform: uppercase; letter-spacing: 2px; margin: 0 0 8px; text-align: center; }
+        .btn-voltar { display: inline-block; background: #1A1D1D; color: #CCFF00; padding: 10px 20px; text-decoration: none; border: 1px solid #2A2E2E; border-radius: 12px; font-weight: bold; font-size: 13px; margin-bottom: 20px; }
+        .btn-voltar:hover { background: #2A2E2E; }
+        .btn { display: inline-block; padding: 10px 20px; border: 1px solid #2A2E2E; border-radius: 12px; cursor: pointer; font-weight: bold; font-size: 13px; text-decoration: none; background: #1A1D1D; color: #E8EAED; text-align: center; }
+        .btn-primary { background: #CCFF00; color: #0E1111; border-color: #CCFF00; }
+        .btn-primary:hover { background: #b8e600; }
+        .btn-disabled { opacity: 0.5; cursor: not-allowed; pointer-events: none; background: #1A1D1D; color: #666; border-color: #2A2E2E; }
+        .banner-plano { text-align: center; padding: 24px 30px; margin-bottom: 30px; background: #1A1D1D; border: 1px solid #2A2E2E; border-radius: 12px; }
+        .banner-plano .label { font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: #9AA0A6; margin-bottom: 4px; }
+        .banner-plano .nome-plano { font-size: 28px; font-weight: 800; text-transform: uppercase; letter-spacing: 3px; }
+        .banner-plano .nome-plano.start { color: #E8EAED; }
+        .banner-plano .nome-plano.pro { color: #CCFF00; }
+        .banner-plano .nome-plano.elite { color: #CCFF00; }
+        .banner-plano .nome-plano.VIP { color: #CCFF00; }
+        .banner-plano .desc { color: #9AA0A6; font-size: 13px; margin-top: 6px; }
+        .banner-plano .uso { color: #9AA0A6; font-size: 12px; margin-top: 10px; }
+        .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 10px; }
+        .pricing-card { background: #1A1D1D; padding: 30px 24px; border-radius: 12px; display: flex; flex-direction: column; position: relative; border: 1px solid #2A2E2E; }
+        .pricing-card:hover { border-color: #CCFF00; }
+        .pricing-card .recomendado { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: #CCFF00; color: #0E1111; font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; padding: 4px 14px; border-radius: 12px; white-space: nowrap; }
+        .pricing-card .plan-name { font-size: 18px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; text-align: center; margin-bottom: 4px; color: #E8EAED; }
+        .pricing-card .plan-price { text-align: center; font-size: 32px; font-weight: 800; color: #E8EAED; margin-bottom: 2px; }
+        .pricing-card .plan-price small { font-size: 14px; font-weight: 400; color: #9AA0A6; }
+        .pricing-card .plan-desc { text-align: center; color: #9AA0A6; font-size: 12px; margin-bottom: 20px; }
+        .pricing-card .plan-students { text-align: center; font-size: 14px; color: #CCFF00; font-weight: 600; margin-bottom: 16px; }
+        .pricing-card ul { list-style: none; padding: 0; margin: 0 0 20px; flex: 1; }
+        .pricing-card ul li { padding: 8px 0; border-bottom: 1px solid #2A2E2E; font-size: 13px; color: #B0B5C0; }
+        .pricing-card ul li:last-child { border-bottom: none; }
+        .pricing-card ul li .check { color: #CCFF00; margin-right: 8px; }
+        .pricing-card ul li .cross { color: #5F6368; margin-right: 8px; }
+        .pricing-card .btn { width: 100%; text-align: center; box-sizing: border-box; margin-top: auto; }
+        .flash { text-align: center; padding: 12px 16px; margin-bottom: 20px; border-radius: 12px; font-weight: 600; }
+        .flash.sucesso { background: rgba(204, 255, 0, 0.1); border: 1px solid #CCFF00; color: #CCFF00; }
+        .flash.erro { background: rgba(255, 107, 107, 0.1); border: 1px solid #FF6B6B; color: #FF6B6B; }
+        @media (max-width: 768px) {
+            .pricing-grid { grid-template-columns: 1fr; gap: 16px; }
+            .page { padding: 20px 14px; }
+            .banner-plano .nome-plano { font-size: 22px; }
+            .pricing-card { padding: 24px 18px; }
+        }
+        @media (max-width: 480px) {
+            .page { padding: 14px 10px; }
+            .banner-plano { padding: 18px 16px; }
+            .banner-plano .nome-plano { font-size: 18px; }
+            .pricing-card .plan-price { font-size: 26px; }
+            .pricing-card ul li { font-size: 12px; padding: 6px 0; }
+            .btn { font-size: 12px; padding: 8px 16px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="top-logo">
+        <img src="/static/logo.svg" alt="IRONIQ">
+    </div>
+    <div class="page">
+        <a href="{{ url_for('painel_personal') }}" class="btn-voltar">&#11013; Painel do Professor</a>
+
+        <h2>&#128081; Meu Plano</h2>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        {% for cat, msg in messages %}
+        <div class="flash {{ cat }}">{{ msg }}</div>
+        {% endfor %}
+        {% endif %}
+        {% endwith %}
+
+        <div class="banner-plano">
+            <div class="label">Seu Plano Atual</div>
+            {% set nomes = {'start': 'Start', 'pro': 'Pro', 'elite': 'Elite', 'VIP': 'VIP'} %}
+            <div class="nome-plano {{ plano_atual }}">{{ nomes.get(plano_atual, 'Start') }}</div>
+            <div class="desc">
+                {% if plano_atual == 'start' %}
+                    Até {{ limite_alunos }} alunos. Treinos e medidas.
+                {% elif plano_atual == 'pro' %}
+                    Até {{ limite_alunos }} alunos. Tudo do Start + IMC.
+                {% elif plano_atual == 'VIP' %}
+                    Alunos ilimitados. Todos os recursos liberados.
+                {% else %}
+                    Alunos ilimitados. Tudo do Pro + Dieta com IA.
+                {% endif %}
+            </div>
+            <div class="uso">{{ alunos_count }} / {{ limite_alunos if limite_alunos < 999999 else '&infin;'|safe }} alunos vinculados</div>
+        </div>
+
+        <div class="pricing-grid">
+            <!-- START -->
+            <div class="pricing-card">
+                <div class="plan-name">Start</div>
+                <div class="plan-price">R$ 29,90 <small>/mês</small></div>
+                <div class="plan-desc">Para começar</div>
+                <div class="plan-students">&#128101; Até 5 alunos</div>
+                <ul>
+                    <li><span class="check">&#10003;</span> Gerenciamento de alunos</li>
+                    <li><span class="check">&#10003;</span> Criação de treinos</li>
+                    <li><span class="check">&#10003;</span> Registro de medidas</li>
+                    <li><span class="cross">&#10007;</span> Cálculo de IMC</li>
+                    <li><span class="cross">&#10007;</span> Dieta com IA</li>
+                </ul>
+                {% if plano_atual == 'start' %}
+                    <div class="btn btn-disabled">&#10003; Plano Atual</div>
+                {% else %}
+                    <a href="{{ url_for('simular_pagamento', novo_plano='start') }}" class="btn btn-primary">Assinar Start</a>
+                {% endif %}
+            </div>
+
+            <!-- PRO -->
+            <div class="pricing-card">
+                <div class="plan-name">Pro</div>
+                <div class="plan-price">R$ 59,90 <small>/mês</small></div>
+                <div class="plan-desc">Para profissionais</div>
+                <div class="plan-students">&#128101; Até 20 alunos</div>
+                <ul>
+                    <li><span class="check">&#10003;</span> Tudo do Start</li>
+                    <li><span class="check">&#10003;</span> Cálculo de IMC</li>
+                    <li><span class="check">&#10003;</span> Relatórios de evolução</li>
+                    <li><span class="check">&#10003;</span> Gráficos de progresso</li>
+                    <li><span class="cross">&#10007;</span> Dieta com IA</li>
+                </ul>
+                {% if plano_atual == 'pro' %}
+                    <div class="btn btn-disabled">&#10003; Plano Atual</div>
+                {% elif plano_atual == 'elite' or plano_atual == 'VIP' %}
+                    <div class="btn btn-disabled" style="color:#CCFF00;border-color:#2A2E2E;">&#10003; Incluso no {{ nomes.get(plano_atual) }}</div>
+                {% else %}
+                    <a href="{{ url_for('simular_pagamento', novo_plano='pro') }}" class="btn btn-primary">Assinar Pro</a>
+                {% endif %}
+            </div>
+
+            <!-- ELITE -->
+            <div class="pricing-card">
+                <span class="recomendado">Mais Recomendado</span>
+                <div class="plan-name">Elite</div>
+                <div class="plan-price">R$ 99,90 <small>/mês</small></div>
+                <div class="plan-desc">O pacote completo</div>
+                <div class="plan-students">&#128101; Alunos ilimitados</div>
+                <ul>
+                    <li><span class="check">&#10003;</span> Tudo do Pro</li>
+                    <li><span class="check">&#10003;</span> Dieta com IA</li>
+                    <li><span class="check">&#10003;</span> Planos alimentares</li>
+                    <li><span class="check">&#10003;</span> Macronutrientes</li>
+                    <li><span class="check">&#10003;</span> Suporte prioritário</li>
+                </ul>
+                {% if plano_atual == 'elite' or plano_atual == 'VIP' %}
+                    <div class="btn btn-disabled">&#10003; Plano Atual</div>
+                {% else %}
+                    <a href="{{ url_for('simular_pagamento', novo_plano='elite') }}" class="btn btn-primary">Assinar Elite</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</body>
+</html>

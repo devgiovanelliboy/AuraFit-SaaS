@@ -3,39 +3,39 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Evolução de Cargas - AuraFit</title>
+    <title>Evolução de Cargas - IRONIQ</title>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
-        body { font-family: 'Segoe UI', sans-serif; background: #050505; color: #E0E0E0; max-width: 750px; margin: 40px auto; padding: 20px; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', sans-serif; background: #0E1111; color: #E4E7EB; max-width: 750px; margin: 40px auto; padding: 20px; box-sizing: border-box; }
         body::before {
             content: '';
             position: fixed;
             top: 0; left: 0;
             width: 100%; height: 100%;
             background:
-                radial-gradient(ellipse at 20% 50%, rgba(158, 133, 103, 0.06) 0%, transparent 50%),
-                radial-gradient(ellipse at 80% 20%, rgba(158, 133, 103, 0.04) 0%, transparent 50%);
+                radial-gradient(ellipse at 20% 50%, rgba(204, 255, 0, 0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(204, 255, 0, 0.04) 0%, transparent 50%);
             pointer-events: none;
             z-index: -1;
         }
-        .card { background: #151515; backdrop-filter: blur(20px); padding: 30px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.06); box-shadow: 0 4px 10px rgba(0,0,0,0.3); }
-        h2 { color: #F5F5F5; margin-top: 0; }
+        .card { background: rgba(17, 18, 24, 0.85); backdrop-filter: blur(20px); padding: 30px; border: 1px solid rgba(204, 255, 0, 0.25); border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); }
+        h2 { color: #E4E7EB; margin-top: 0; text-transform: uppercase; letter-spacing: 2px; }
         
-        .btn-voltar { display: inline-block; background: #222222; color: #E0E0E0; padding: 10px 20px; text-decoration: none; border-radius: 6px; margin-bottom: 20px; font-weight: bold; font-size: 14px; border: 1px solid transparent; }
-        .btn-voltar:hover { color: #9E8567; border-color: #9E8567; background: transparent; }
+        .btn-voltar { display: inline-block; background: rgba(204, 255, 0, 0.15); border: 1px solid #CCFF00; color: #CCFF00; box-shadow: 0 0 10px rgba(204, 255, 0, 0.3); border-radius: 4px; padding: 10px 20px; text-decoration: none; margin-bottom: 20px; font-weight: bold; font-size: 14px; }
+        .btn-voltar:hover { color: #CCFF00; border-color: #CCFF00; background: transparent; }
 
         /* ABAS DO TREINO SELECIONADO */
         .tabs-container { display: flex; gap: 8px; margin: 20px 0; }
-        .tab-link { background: #222222; border: 1px solid transparent; color: #A0A0A0; padding: 10px 20px; border-radius: 4px; font-weight: bold; cursor: pointer; text-decoration: none; font-size: 13px; }
-        .tab-link.active { background: rgba(158, 133, 103, 0.15); color: #9E8567; border-color: #9E8567; }
+        .tab-link { background: #222222; border: 1px solid transparent; color: #8B949E; padding: 10px 20px; border-radius: 4px; font-weight: bold; cursor: pointer; text-decoration: none; font-size: 13px; }
+        .tab-link.active { background: rgba(204, 255, 0, 0.15); color: #CCFF00; border-color: #CCFF00; }
 
-        .chart-container { position: relative; height: 320px; width: 100%; margin-top: 15px; background: #050505; padding: 15px; border-radius: 6px; border: 1px solid rgba(255, 255, 255, 0.06); box-sizing: border-box; }
+        .chart-container { position: relative; height: 320px; width: 100%; margin-top: 15px; background: #0E1111; padding: 15px; border: 1px solid rgba(204, 255, 0, 0.25); border-radius: 10px; box-sizing: border-box; }
         .top-logo {
             text-align: center;
             padding: 20px 0 12px;
-            background: #151515;
+            background: rgba(17, 18, 24, 0.85);
             backdrop-filter: blur(20px);
-            border-bottom: 1px solid rgba(158, 133, 103, 0.1);
+            border-bottom: 1px solid rgba(204, 255, 0, 0.1);
             position: relative;
             z-index: 1;
         }
@@ -45,20 +45,46 @@
             width: auto;
             display: inline-block;
         }
+
+        /* --- Responsivo --- */
+        @media (max-width: 768px) {
+            body { margin: 20px auto; padding: 10px; }
+            .card { padding: 18px; }
+            h2 { font-size: 18px; }
+            .btn-voltar { font-size: 12px; padding: 8px 14px; margin-bottom: 14px; }
+            .tabs-container { flex-wrap: wrap; gap: 6px; }
+            .tab-link { font-size: 12px; padding: 8px 14px; }
+            .chart-container { height: 260px; }
+        }
+        @media (max-width: 480px) {
+            body { margin: 10px auto; padding: 6px; }
+            .card { padding: 12px; }
+            h2 { font-size: 15px; }
+            .btn-voltar { font-size: 11px; padding: 6px 10px; }
+            .tabs-container { gap: 4px; }
+            .tab-link { font-size: 11px; padding: 6px 10px; }
+            .chart-container { height: 220px; padding: 8px; }
+        }
+        body, .card, .btn-voltar, .tab-link { transition: all 0.3s ease; }
     </style>
     <link rel="stylesheet" href="/static/global.css">
 </head>
 <body>
 
     <div class="top-logo">
-        <img src="/static/logo.svg" alt="AuraFit">
+        <img src="/static/logo.svg" alt="IRONIQ">
     </div>
 
+    {% if current_user and current_user.role == 'aluno' %}
+    <a href="/meus_treinos" class="btn-voltar">⬅️ Meus Treinos</a>
+    {% else %}
     <a href="/personal" class="btn-voltar">⬅️ Voltar ao Painel do Professor</a>
+    <a href="/meu_plano" class="btn" style="font-size:12px;padding:6px 12px;border-color:rgba(255,154,0,0.3);color:#FFD700;">&#128081; Meu Plano</a>
+    {% endif %}
 
     <div class="card">
         <h2>💪 Histórico de Evolução de Cargas</h2>
-        <p style="color: #A0A0A0; margin-top: -5px;">Visualizando o progresso de força de: <strong>{{ aluno.nome }} {{ aluno.sobrenome }}</strong></p>
+        <p style="color: #8B949E; margin-top: -5px;">Visualizando o progresso de força de: <strong>{{ aluno.nome }} {{ aluno.sobrenome }}</strong></p>
 
         <div class="tabs-container">
             {% for letra in ['A', 'B', 'C', 'D', 'E'] %}
@@ -84,11 +110,11 @@
                     datasets: [{
                         label: 'Carga Máxima Levantada (kg)',
                         data: valoresPesos,
-                        borderColor: '#9E8567',
-                        backgroundColor: 'rgba(158, 133, 103, 0.08)',
+                        borderColor: '#CCFF00',
+                        backgroundColor: 'rgba(204, 255, 0, 0.08)',
                         borderWidth: 3,
                         tension: 0.2,
-                        pointBackgroundColor: '#9E8567',
+                        pointBackgroundColor: '#CCFF00',
                         pointRadius: 5
                     }]
                 },
@@ -96,8 +122,8 @@
                     responsive: true,
                     maintainAspectRatio: false,
                     scales: {
-                        y: { grid: { color: '#333333' }, ticks: { color: '#A0A0A0' } },
-                        x: { grid: { display: false }, ticks: { color: '#A0A0A0' } }
+                        y: { grid: { color: '#333333' }, ticks: { color: '#8B949E' } },
+                        x: { grid: { display: false }, ticks: { color: '#8B949E' } }
                     },
                     plugins: { legend: { labels: { color: '#fff' } } }
                 }
@@ -107,7 +133,7 @@
 
     <div class="card" style="margin-top: 24px;">
         <h2>📋 Histórico de Treinos e Observações</h2>
-        <p style="color: #A0A0A0; font-size: 13px; margin-top: -5px;">Registros de carga e anotações do aluno durante os treinos.</p>
+        <p style="color: #8B949E; font-size: 13px; margin-top: -5px;">Registros de carga e anotações do aluno durante os treinos.</p>
 
         {% if historico %}
             {% for h in historico %}
@@ -118,17 +144,17 @@
                     {% set tem_alerta = true %}
                 {% endif %}
             {% endfor %}
-            <div style="background: {% if tem_alerta %}rgba(255, 144, 0, 0.06){% else %}rgba(255, 255, 255, 0.02){% endif %}; border: 1px solid {% if tem_alerta %}rgba(255, 144, 0, 0.15){% else %}rgba(255, 255, 255, 0.04){% endif %}; border-left: 4px solid {% if tem_alerta %}#9E8567{% else %}#9E8567{% endif %}; border-radius: 10px; padding: 16px; margin-bottom: 12px;">
+            <div style="background: {% if tem_alerta %}rgba(255, 144, 0, 0.06){% else %}rgba(204, 255, 0, 0.02){% endif %}; border: 1px solid {% if tem_alerta %}rgba(255, 144, 0, 0.15){% else %}rgba(204, 255, 0, 0.04){% endif %}; border-left: 4px solid {% if tem_alerta %}#CCFF00{% else %}#CCFF00{% endif %}; border-radius: 10px; padding: 16px; margin-bottom: 12px;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
                     <div>
-                        <strong style="color: {% if tem_alerta %}#9E8567{% else %}#9E8567{% endif %};">{{ h.tipo_treino }}</strong>
-                        <span style="color: #A0A0A0; font-size: 13px; margin-left: 12px;">📅 {{ h.data_execucao }}</span>
+                        <strong style="color: {% if tem_alerta %}#CCFF00{% else %}#CCFF00{% endif %};">{{ h.tipo_treino }}</strong>
+                        <span style="color: #8B949E; font-size: 13px; margin-left: 12px;">📅 {{ h.data_execucao }}</span>
                     </div>
                     {% if tem_alerta %}
-                    <span style="background: rgba(255, 144, 0, 0.15); color: #9E8567; padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: bold;">⚠️ Atenção</span>
+                    <span style="background: rgba(255, 144, 0, 0.15); color: #CCFF00; padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: bold;">⚠️ Atenção</span>
                     {% endif %}
                 </div>
-                <pre style="margin: 0; font-size: 13px; color: #A0A0A0; white-space: pre-wrap; font-family: inherit; line-height: 1.5;">{{ h.cargas_anotadas }}</pre>
+                <pre style="margin: 0; font-size: 13px; color: #8B949E; white-space: pre-wrap; font-family: inherit; line-height: 1.5;">{{ h.cargas_anotadas }}</pre>
             </div>
             {% endfor %}
         {% else %}

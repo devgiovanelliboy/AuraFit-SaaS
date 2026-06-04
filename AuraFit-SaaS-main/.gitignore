@@ -1,6 +1,25 @@
-__pycache__/
-*.pyc
-venv/
+# Environment variables
 .env
-usuarios.db
+
+# Python cache
 __pycache__/
+*.py[cod]
+
+# Database
+*.db
+*.db-journal
+
+# Uploads
+static/uploads/*
+
+# IDE
+.vscode/
+.idea/
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# Virtual environment
+venv/
+.venv/

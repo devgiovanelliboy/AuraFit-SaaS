@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solicitar Dieta - IRONIQ</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { font-family: 'Segoe UI', sans-serif; background: #0E1111; color: #E4E7EB; margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
+        body::before { content: ''; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(ellipse at 20% 50%, rgba(204, 255, 0, 0.06) 0%, transparent 50%), radial-gradient(ellipse at 80% 20%, rgba(204, 255, 0, 0.04) 0%, transparent 50%); pointer-events: none; z-index: -1; }
+        .navbar { position: sticky; top: 0; z-index: 100; background: rgba(17, 18, 24, 0.85); backdrop-filter: blur(15px); border-bottom: 1px solid rgba(204, 255, 0, 0.1); padding: 0 24px; }
+        .navbar-inner { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; height: 64px; }
+        .brand-logo { display: flex; align-items: center; gap: 10px; color: #CCFF00; font-weight: 800; font-size: 20px; text-decoration: none; letter-spacing: 1px; }
+        .brand-logo .logo-icon { width: 36px; height: 36px; background: linear-gradient(135deg, #CCFF00, #0099CC); clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); display: flex; align-items: center; justify-content: center; font-size: 18px; }
+        .nav-items { display: flex; gap: 8px; align-items: center; }
+        .nav-items a { color: #8B949E; text-decoration: none; font-weight: 600; font-size: 14px; padding: 8px 14px; clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); transition: all 0.3s; }
+        .nav-items a:hover, .nav-items a.active { background: rgba(204, 255, 0, 0.12); color: #CCFF00; }
+
+        .page { max-width: 640px; margin: 0 auto; padding: 30px 20px; width: 100%; flex: 1; display: flex; flex-direction: column; justify-content: center; }
+        .form-card { background: rgba(17, 18, 24, 0.88); backdrop-filter: blur(15px); padding: 36px 32px; clip-path: polygon(18px 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%, 0 18px); border: 1px solid rgba(204, 255, 0, 0.15); box-shadow: 0 0 30px rgba(204, 255, 0, 0.08); }
+        .form-card h2 { color: #CCFF00; text-transform: uppercase; letter-spacing: 2px; font-size: 20px; text-align: center; margin: 0 0 6px; text-shadow: 0 0 10px rgba(204, 255, 0, 0.3); }
+        .form-card .subtitle { text-align: center; color: #8B949E; font-size: 13px; margin-bottom: 28px; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; font-size: 11px; color: #8B949E; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 6px; font-weight: 600; }
+        .form-group label .icon { margin-right: 6px; }
+        .form-group select, .form-group input, .form-group textarea { width: 100%; padding: 12px 14px; background: #0a0b14; color: #E4E7EB; border: 1px solid rgba(204, 255, 0, 0.15); clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px); font-size: 14px; font-family: inherit; transition: border-color 0.2s; }
+        .form-group select:focus, .form-group input:focus, .form-group textarea:focus { border-color: #CCFF00; outline: none; box-shadow: 0 0 12px rgba(204, 255, 0, 0.15); }
+        .form-group textarea { resize: vertical; min-height: 80px; }
+        .form-group select { cursor: pointer; }
+        .form-group select option { background: #0a0b14; color: #E4E7EB; }
+        .btn-submit { display: block; width: 100%; padding: 16px; margin-top: 28px; background: linear-gradient(135deg, #b44aff, #CCFF00); color: #000; font-weight: 800; font-size: 15px; text-transform: uppercase; letter-spacing: 1.5px; border: none; clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px); cursor: pointer; box-shadow: 0 0 25px rgba(180, 74, 255, 0.4); transition: all 0.3s; }
+        .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 0 40px rgba(180, 74, 255, 0.7), 0 0 60px rgba(204, 255, 0, 0.3); }
+        .btn-submit:active { transform: translateY(0); }
+        .btn-voltar { display: inline-block; background: rgba(204, 255, 0, 0.1); color: #CCFF00; padding: 10px 20px; text-decoration: none; border: 1px solid #CCFF00; clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); font-weight: bold; font-size: 13px; margin-bottom: 20px; transition: all 0.2s; align-self: flex-start; }
+        .btn-voltar:hover { background: rgba(204, 255, 0, 0.25); box-shadow: 0 0 15px rgba(204, 255, 0, 0.5); }
+        .flash { text-align: center; padding: 12px 16px; margin-bottom: 20px; clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); font-weight: 600; }
+        .flash.erro { background: rgba(139, 58, 58, 0.3); border: 1px solid rgba(139, 58, 58, 0.5); color: #FF6B6B; }
+        .info-text { text-align: center; font-size: 12px; color: #555; margin-top: 16px; }
+        @media (max-width: 480px) {
+            .navbar-inner { flex-direction: column; height: auto; padding: 10px 0; gap: 6px; }
+            .nav-items { flex-wrap: wrap; justify-content: center; gap: 4px; }
+            .nav-items a { font-size: 11px; padding: 5px 8px; }
+            .brand-logo { font-size: 16px; }
+            .page { padding: 20px 14px; }
+            .form-card { padding: 24px 18px; }
+            .form-card h2 { font-size: 17px; }
+            .btn-submit { font-size: 13px; padding: 14px; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-inner">
+            <a href="/meus_treinos" class="brand-logo">
+                <div class="logo-icon">&#128170;</div>
+                IRONIQ
+            </a>
+            <div class="nav-items">
+                <a href="/meus_treinos">&#127943; Treinos</a>
+                {% if plano_tem_imc %}<a href="/progresso">&#128202; Medidas</a>{% endif %}
+                <a href="/aluno/agenda">&#128197; Agenda</a>
+                {% if plano_tem_dieta %}<a href="/solicitar_dieta" class="active">&#127858; Dieta</a>{% endif %}
+                <a href="/logout" style="color: #8B3A3A;">Sair</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="page">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        {% for cat, msg in messages %}
+        <div class="flash {{ cat }}">{{ msg }}</div>
+        {% endfor %}
+        {% endif %}
+        {% endwith %}
+
+        <a href="/meus_treinos" class="btn-voltar">&#11013; Voltar</a>
+
+        <div class="form-card">
+            <h2>&#127858; Solicitar Plano Alimentar</h2>
+            <p class="subtitle">Preencha os dados abaixo para seu personal trainer montar a dieta ideal.</p>
+
+            <form method="POST" action="/solicitar_dieta">
+                <div class="form-group">
+                    <label><span class="icon">&#127919;</span> Objetivo</label>
+                    <select name="objetivo" required>
+                        <option value="Hipertrofia">Hipertrofia</option>
+                        <option value="Emagrecimento">Emagrecimento</option>
+                        <option value="Manutencao">Manutenção / Performance</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label><span class="icon">&#9878;</span> Peso Atual (kg)</label>
+                    <input type="number" name="peso" placeholder="Ex: 75" step="0.1" min="1" max="500" required>
+                </div>
+
+                <div class="form-group">
+                    <label><span class="icon">&#9888;</span> Restrições Alimentares</label>
+                    <textarea name="restricoes" placeholder="Descreva alergias, intolerâncias ou alimentos que não consome (Ex: lactose, glúten, carne vermelha, vegano...)" rows="3"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label><span class="icon">&#128170;</span> Nível de Atividade Física</label>
+                    <select name="nivel_atividade">
+                        <option value="Sedentario">Sedentário</option>
+                        <option value="Moderado" selected>Moderado</option>
+                        <option value="Ativo">Ativo</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label><span class="icon">&#128200;</span> Meta Calórica (kcal/dia) <span style="color:#555;font-weight:400;">— opcional</span></label>
+                    <input type="number" name="calorias_alvo" placeholder="Ex: 2500">
+                </div>
+
+                <button type="submit" class="btn-submit">&#9889; ENVIAR SOLICITAÇÃO AO PERSONAL</button>
+            </form>
+
+            <p class="info-text">Seus dados serão analisados pelo seu personal trainer. Você receberá notificação quando o plano for aprovado.</p>
+        </div>
+    </div>
+</body>
+</html>

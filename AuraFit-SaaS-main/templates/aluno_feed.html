@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feed do Coach - IRONIQ</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', sans-serif; background: #0E1111; color: #E4E7EB; min-height: 100vh; }
+        body::before { content: ''; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(ellipse at 20% 50%, rgba(204, 255, 0, 0.06) 0%, transparent 50%), radial-gradient(ellipse at 80% 20%, rgba(204, 255, 0, 0.04) 0%, transparent 50%); pointer-events: none; z-index: -1; }
+        .top-logo { text-align: center; padding: 20px 0 12px; background: rgba(17, 18, 24, 0.85); backdrop-filter: blur(15px); border-bottom: 1px solid rgba(204, 255, 0, 0.1); }
+        .top-logo img { max-height: 40px; }
+        .page { max-width: 700px; margin: 0 auto; padding: 24px 20px 40px; }
+        .header-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 12px; }
+        .header-bar h1 { font-size: 18px; text-transform: uppercase; letter-spacing: 2px; text-shadow: 0 0 10px rgba(204, 255, 0, 0.3); }
+        .header-bar .btn-voltar { padding: 8px 16px; color: #8B949E; text-decoration: none; font-weight: 600; font-size: 13px; clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); border: 1px solid rgba(204, 255, 0, 0.3); background: linear-gradient(135deg, #0a0b14, #111218); transition: all 0.3s; }
+        .header-bar .btn-voltar:hover { color: #CCFF00; }
+        .coach-info { display: flex; align-items: center; gap: 16px; background: rgba(17, 18, 24, 0.85); backdrop-filter: blur(15px); border: 1px solid rgba(204, 255, 0, 0.08); clip-path: polygon(15px 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%, 0 15px); padding: 20px; margin-bottom: 24px; }
+        .coach-avatar { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; border: 2px solid rgba(204, 255, 0, 0.25); flex-shrink: 0; }
+        .coach-avatar-fallback { width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg, #00222a, #00333d); display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 700; color: #CCFF00; border: 2px solid rgba(204, 255, 0, 0.25); flex-shrink: 0; }
+        .coach-name { font-size: 18px; font-weight: 700; }
+        .coach-label { font-size: 12px; color: #8B949E; text-transform: uppercase; letter-spacing: 0.5px; }
+
+        .post-card { background: rgba(17, 18, 24, 0.85); backdrop-filter: blur(15px); border: 1px solid rgba(204, 255, 0, 0.06); clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px); padding: 20px 20px 12px; margin-bottom: 16px; transition: border-color 0.3s; }
+        .post-card:hover { border-color: rgba(204, 255, 0, 0.15); }
+        .post-data { font-size: 11px; color: #666; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; }
+        .post-conteudo { font-size: 14px; line-height: 1.6; color: #D0D5E0; white-space: pre-wrap; }
+        .post-imagem { margin-top: 12px; }
+        .post-imagem img { max-width: 100%; max-height: 400px; border-radius: 8px; border: 1px solid rgba(204, 255, 0, 0.08); }
+
+        .reaction-bar { display: flex; gap: 4px; margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(204, 255, 0, 0.06); flex-wrap: wrap; }
+        .reaction-btn { display: inline-flex; align-items: center; gap: 5px; padding: 5px 12px; border: 1px solid rgba(204, 255, 0, 0.10); background: rgba(10, 11, 20, 0.5); color: #8B949E; font-size: 13px; clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px); cursor: pointer; transition: all 0.2s; user-select: none; }
+        .reaction-btn:hover { border-color: rgba(204, 255, 0, 0.3); background: rgba(204, 255, 0, 0.06); color: #CCFF00; }
+        .reaction-btn.active { border-color: rgba(204, 255, 0, 0.5); background: rgba(204, 255, 0, 0.10); color: #CCFF00; box-shadow: 0 0 12px rgba(204, 255, 0, 0.15); }
+        .reaction-btn .count { font-size: 11px; font-weight: 600; min-width: 12px; text-align: center; }
+        .reaction-btn.loading { opacity: 0.5; pointer-events: none; }
+
+        .comments-section { margin-top: 8px; }
+        .comments-toggle { display: inline-flex; align-items: center; gap: 6px; padding: 6px 0; color: #666; font-size: 12px; cursor: pointer; transition: color 0.2s; background: none; border: none; }
+        .comments-toggle:hover { color: #CCFF00; }
+        .comments-toggle .arrow { display: inline-block; transition: transform 0.2s; font-size: 10px; }
+        .comments-toggle.open .arrow { transform: rotate(90deg); }
+        .comments-body { display: none; padding-top: 10px; }
+        .comments-body.open { display: block; }
+
+        .comment-input-wrap { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 14px; }
+        .comment-input-avatar { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; flex-shrink: 0; border: 1px solid rgba(204, 255, 0, 0.15); }
+        .comment-input-avatar-fallback { width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, #00222a, #00333d); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: #CCFF00; border: 1px solid rgba(204, 255, 0, 0.15); flex-shrink: 0; }
+        .comment-input-inner { flex: 1; display: flex; gap: 8px; }
+        .comment-input-inner input { flex: 1; padding: 9px 14px; background: #0a0b14; border: 1px solid rgba(204, 255, 0, 0.10); color: #E4E7EB; font-size: 13px; font-family: inherit; clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px); outline: none; transition: border 0.3s; }
+        .comment-input-inner input:focus { border-color: rgba(204, 255, 0, 0.3); }
+        .comment-input-inner input::placeholder { color: #444; }
+        .comment-send-btn { padding: 9px 16px; background: linear-gradient(135deg, #0a0b14, #111218); border: 1px solid rgba(204, 255, 0, 0.2); color: #CCFF00; font-size: 12px; font-weight: 600; clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px); cursor: pointer; transition: all 0.2s; white-space: nowrap; }
+        .comment-send-btn:hover { border-color: rgba(204, 255, 0, 0.5); box-shadow: 0 0 10px rgba(204, 255, 0, 0.15); }
+        .comment-send-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+        .comment-item { display: flex; gap: 10px; padding: 10px 12px; margin-bottom: 8px; background: rgba(10, 11, 20, 0.6); border: 1px solid rgba(255,255,255,0.03); clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px); }
+        .comment-avatar { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+        .comment-avatar-fallback { width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(135deg, #00222a, #00333d); display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: #CCFF00; flex-shrink: 0; }
+        .comment-body { flex: 1; min-width: 0; }
+        .comment-header { display: flex; align-items: baseline; gap: 8px; margin-bottom: 2px; }
+        .comment-author { font-size: 12px; font-weight: 600; color: #8B949E; }
+        .comment-time { font-size: 10px; color: #555; }
+        .comment-text { font-size: 13px; color: #C0C5D0; line-height: 1.4; }
+        .comments-loading { text-align: center; padding: 16px; color: #555; font-size: 12px; }
+
+        .empty-feed { text-align: center; padding: 40px 20px; color: #444; }
+        .empty-feed .icon { font-size: 48px; opacity: 0.3; margin-bottom: 10px; }
+        .empty-feed p { font-size: 13px; }
+
+        /* Toast notification */
+        .toast-container { position: fixed; top: 16px; right: 16px; z-index: 9999; display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
+        .toast { display: flex; align-items: flex-start; gap: 12px; padding: 14px 18px; background: rgba(10, 11, 20, 0.95); backdrop-filter: blur(20px); border: 1px solid rgba(204, 255, 0, 0.15); clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px); box-shadow: 0 4px 30px rgba(0,0,0,0.5), 0 0 20px rgba(204, 255, 0, 0.08); min-width: 280px; max-width: 400px; pointer-events: auto; animation: toastIn 0.3s ease-out; }
+        .toast-avatar { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; flex-shrink: 0; border: 1px solid rgba(204, 255, 0, 0.15); }
+        .toast-avatar-fallback { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, #00222a, #00333d); display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; color: #CCFF00; flex-shrink: 0; border: 1px solid rgba(204, 255, 0, 0.15); }
+        .toast-body { flex: 1; }
+        .toast-title { font-size: 13px; font-weight: 700; color: #CCFF00; margin-bottom: 2px; }
+        .toast-text { font-size: 12px; color: #999; line-height: 1.3; }
+        .toast-close { background: none; border: none; color: #555; font-size: 16px; cursor: pointer; padding: 0 0 0 8px; line-height: 1; }
+        .toast-close:hover { color: #FF6B6B; }
+        @keyframes toastIn { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: translateX(0); } }
+        @keyframes toastOut { from { opacity: 1; transform: translateX(0); } to { opacity: 0; transform: translateX(40px); } }
+
+        .empty-comments { text-align: center; padding: 12px; color: #444; font-size: 12px; }
+    </style>
+    <link rel="stylesheet" href="/static/global.css">
+</head>
+<body>
+<div class="top-logo"><img src="/static/logo.svg" alt="IRONIQ"></div>
+<div class="page">
+    <div class="header-bar">
+        <h1>📢 Feed do Coach</h1>
+        <a href="{{ url_for('meus_treinos') }}" class="btn-voltar">⬅ Voltar</a>
+    </div>
+
+    <div class="coach-info">
+        {% set fp = personal.foto_perfil %}
+        {% if fp and fp|length > 1 %}
+        {% set src = ('/' ~ fp) if not fp.startswith('/') else fp %}
+        <img class="coach-avatar" src="{{ src }}" alt="Coach">
+        {% else %}
+        <div class="coach-avatar-fallback">{{ personal.nome[:1] }}{{ personal.sobrenome[:1] }}</div>
+        {% endif %}
+        <div>
+            <div class="coach-label">Seu Personal</div>
+            <div class="coach-name">{{ personal.nome }} {{ personal.sobrenome }}</div>
+        </div>
+    </div>
+
+    {% if posts %}
+    {% for p in posts %}
+    <div class="post-card" data-post-id="{{ p.id }}">
+        <div class="post-data">{{ p.data_criacao }}</div>
+        <div class="post-conteudo">{{ p.conteudo }}</div>
+        {% if p.imagem_post %}
+        {% set img = '/' ~ p.imagem_post if not p.imagem_post.startswith('/') else p.imagem_post %}
+        <div class="post-imagem"><img src="{{ img }}" alt="Post image"></div>
+        {% endif %}
+
+        <div class="reaction-bar">
+            {% for emoji in ['🔥', '💪', '🚀', '👏'] %}
+            {% set count = p.reacoes.get(emoji, 0) %}
+            <button class="reaction-btn{% if p.user_reacao == emoji %} active{% endif %}"
+                    data-emoji="{{ emoji }}"
+                    onclick="reagir({{ p.id }}, '{{ emoji }}', this)">
+                {{ emoji }} <span class="count">{{ count }}</span>
+            </button>
+            {% endfor %}
+        </div>
+
+        <div class="comments-section">
+            <button class="comments-toggle" onclick="toggleComments(this, {{ p.id }})">
+                <span class="arrow">▶</span> Comentários <span class="count-badge">({{ p.comentarios_count }})</span>
+            </button>
+            <div class="comments-body" id="comments-{{ p.id }}">
+                <div class="comment-input-wrap">
+                    {% set minha_foto = session.get('foto_perfil', '') %}
+                    {% if minha_foto and minha_foto|length > 1 %}
+                    {% set src_mf = ('/' ~ minha_foto) if not minha_foto.startswith('/') else minha_foto %}
+                    <img class="comment-input-avatar" src="{{ src_mf }}" alt="">
+                    {% else %}
+                    <div class="comment-input-avatar-fallback">{{ session.get('usuario_nome', '?')[:1] }}</div>
+                    {% endif %}
+                    <div class="comment-input-inner">
+                        <input type="text" placeholder="Escreva um comentário..." maxlength="500"
+                               onkeydown="if(event.key==='Enter')enviarComentario({{ p.id }}, this)">
+                        <button class="comment-send-btn" onclick="enviarComentario({{ p.id }}, this.previousElementSibling)">Enviar</button>
+                    </div>
+                </div>
+                <div class="comments-list" id="comments-list-{{ p.id }}">
+                    <div class="comments-loading">Carregando comentários...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+    {% else %}
+    <div class="empty-feed">
+        <div class="icon">📢</div>
+        <p>Seu personal ainda não publicou nenhum post. Fique ligado!</p>
+    </div>
+    {% endif %}
+</div>
+
+<div class="toast-container" id="toast-container"></div>
+
+<script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+<script>
+var socket = io();
+var currentUserEmail = '{{ session.get("usuario_logado", "") }}';
+
+socket.on('nova_notificacao', function(data) {
+    showToast(data);
+    // Atualizar badge se existir
+    var badge = document.getElementById('notif-badge');
+    if (badge) {
+        var atual = parseInt(badge.textContent) || 0;
+        badge.textContent = atual + 1;
+        badge.style.display = 'flex';
+    }
+});
+
+function showToast(data) {
+    var container = document.getElementById('toast-container');
+    var toast = document.createElement('div');
+    toast.className = 'toast';
+
+    var fp = data.personal_foto || '';
+    var iniciais = data.personal_nome ? data.personal_nome.split(' ').map(function(w){return w[0]}).join('').slice(0,2) : 'PC';
+    var avatarHtml = (fp && fp.length > 1)
+        ? '<img class="toast-avatar" src="' + (fp.startsWith('/') ? '' : '/') + fp + '" alt="">'
+        : '<div class="toast-avatar-fallback">' + iniciais + '</div>';
+
+    toast.innerHTML = avatarHtml +
+        '<div class="toast-body">' +
+            '<div class="toast-title">📢 ' + data.personal_nome + '</div>' +
+            '<div class="toast-text">' + (data.conteudo || 'Novo post publicado!') + '</div>' +
+        '</div>' +
+        '<button class="toast-close" onclick="fecharToast(this)">✕</button>';
+
+    toast.addEventListener('click', function(e) {
+        if (e.target.tagName !== 'BUTTON') {
+            window.location.href = '/feed';
+        }
+    });
+    container.appendChild(toast);
+    setTimeout(function() {
+        fecharToast(toast.querySelector('.toast-close'));
+    }, 6000);
+}
+
+function fecharToast(btn) {
+    var toast = btn.parentElement;
+    toast.style.animation = 'toastOut 0.3s ease-in forwards';
+    setTimeout(function() { toast.remove(); }, 300);
+}
+
+function reagir(postId, emoji, btn) {
+    btn.classList.add('loading');
+    fetch('/api/reagir/' + postId, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({emoji: emoji})
+    })
+    .then(function(r) { return r.json(); })
+    .then(function(data) {
+        var card = btn.closest('.post-card');
+        var botoes = card.querySelectorAll('.reaction-btn');
+        botoes.forEach(function(b) {
+            if (b.dataset.emoji === emoji) {
+                if (data.status === 'removida') {
+                    b.classList.remove('active');
+                    b.querySelector('.count').textContent = Math.max(0, parseInt(b.querySelector('.count').textContent) - 1);
+                } else if (data.status === 'adicionada') {
+                    b.classList.add('active');
+                    b.querySelector('.count').textContent = parseInt(b.querySelector('.count').textContent) + 1;
+                } else if (data.status === 'atualizada') {
+                    b.classList.add('active');
+                    b.querySelector('.count').textContent = parseInt(b.querySelector('.count').textContent) + 1;
+                }
+            } else {
+                // Se este botao estava ativo e nao eh o que clicamos, remover active
+                // (significa que o usuario trocou de reacao)
+                if (data.status !== 'adicionada' && data.status !== 'removida') {
+                    // Para cima do count que recebeu o incremento
+                }
+            }
+            // Caso o usuario trocou de emoji
+            if (data.status === 'atualizada') {
+                botoes.forEach(function(b2) {
+                    if (b2.dataset.emoji !== emoji && b2.classList.contains('active')) {
+                        b2.classList.remove('active');
+                        var countEl = b2.querySelector('.count');
+                        countEl.textContent = Math.max(0, parseInt(countEl.textContent) - 1);
+                    }
+                });
+            }
+        });
+    })
+    .catch(function() { showToast({personal_nome: 'Erro', conteudo: 'Não foi possível reagir.'}); })
+    .finally(function() { btn.classList.remove('loading'); });
+}
+
+function toggleComments(btn, postId) {
+    var body = document.getElementById('comments-' + postId);
+    btn.classList.toggle('open');
+    body.classList.toggle('open');
+    if (body.classList.contains('open') && body.dataset.loaded !== '1') {
+        carregarComentarios(postId);
+        body.dataset.loaded = '1';
+    }
+}
+
+function carregarComentarios(postId) {
+    var list = document.getElementById('comments-list-' + postId);
+    list.innerHTML = '<div class="comments-loading">Carregando comentários...</div>';
+    fetch('/api/comentarios/' + postId)
+    .then(function(r) { return r.json(); })
+    .then(function(data) {
+        if (data.comentarios && data.comentarios.length > 0) {
+            list.innerHTML = data.comentarios.map(function(c) {
+                var fp = c.foto_perfil || '';
+                var iniciais = c.nome ? c.nome.split(' ').map(function(w){return w[0]}).join('').slice(0,2) : '??';
+                var avatarHtml = (fp && fp.length > 1)
+                    ? '<img class="comment-avatar" src="' + (fp.startsWith('/') ? '' : '/') + fp + '" alt="">'
+                    : '<div class="comment-avatar-fallback">' + iniciais + '</div>';
+                var hora = c.data_criacao ? c.data_criacao.slice(11, 16) : '';
+                var dataComp = c.data_criacao ? c.data_criacao.slice(0, 10) : '';
+                return '<div class="comment-item">' +
+                    avatarHtml +
+                    '<div class="comment-body">' +
+                        '<div class="comment-header"><span class="comment-author">' + c.nome + '</span><span class="comment-time">' + dataComp + ' ' + hora + '</span></div>' +
+                        '<div class="comment-text">' + escapeHtml(c.texto) + '</div>' +
+                    '</div></div>';
+            }).join('');
+        } else {
+            list.innerHTML = '<div class="empty-comments">Nenhum comentário ainda. Seja o primeiro!</div>';
+        }
+    })
+    .catch(function() {
+        list.innerHTML = '<div class="empty-comments">Erro ao carregar comentários.</div>';
+    });
+}
+
+function enviarComentario(postId, input) {
+    var texto = input.value.trim();
+    if (!texto) return;
+    var btn = input.parentElement.querySelector('.comment-send-btn');
+    if (btn) btn.disabled = true;
+    fetch('/api/comentar/' + postId, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({texto: texto})
+    })
+    .then(function(r) { return r.json(); })
+    .then(function(data) {
+        if (data.status === 'ok') {
+            input.value = '';
+            var list = document.getElementById('comments-list-' + postId);
+            var c = data.comentario;
+            var fp = c.foto_perfil || '';
+            var iniciais = c.nome ? c.nome.split(' ').map(function(w){return w[0]}).join('').slice(0,2) : '??';
+            var avatarHtml = (fp && fp.length > 1)
+                ? '<img class="comment-avatar" src="' + (fp.startsWith('/') ? '' : '/') + fp + '" alt="">'
+                : '<div class="comment-avatar-fallback">' + iniciais + '</div>';
+            var hora = c.data_criacao ? c.data_criacao.slice(11, 16) : '';
+            var dataComp = c.data_criacao ? c.data_criacao.slice(0, 10) : '';
+            var el = document.createElement('div');
+            el.className = 'comment-item';
+            el.innerHTML = avatarHtml +
+                '<div class="comment-body">' +
+                    '<div class="comment-header"><span class="comment-author">' + c.nome + '</span><span class="comment-time">' + dataComp + ' ' + hora + '</span></div>' +
+                    '<div class="comment-text">' + escapeHtml(c.texto) + '</div>' +
+                '</div>';
+            if (list.querySelector('.empty-comments')) {
+                list.innerHTML = '';
+            }
+            list.appendChild(el);
+            // Atualizar contador no toggle
+            var toggle = document.querySelector('#comments-' + postId).previousElementSibling;
+            var badge = toggle.querySelector('.count-badge');
+            if (badge) {
+                var m = badge.textContent.match(/\d+/);
+                if (m) badge.textContent = '(' + (parseInt(m[0]) + 1) + ')';
+            }
+        }
+    })
+    .catch(function() { alert('Erro ao enviar comentário.'); })
+    .finally(function() { if (btn) btn.disabled = false; });
+}
+
+function escapeHtml(t) {
+    var div = document.createElement('div');
+    div.appendChild(document.createTextNode(t));
+    return div.innerHTML;
+}
+</script>
+</body>
+</html>

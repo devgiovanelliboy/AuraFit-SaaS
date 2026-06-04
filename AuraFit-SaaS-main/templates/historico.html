@@ -6,35 +6,35 @@
     <title>Minha Evolução - Personal IA</title>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
-        body { font-family: 'Segoe UI', Arial, sans-serif; background-color: #050505; color: #E0E0E0; max-width: 650px; margin: 40px auto; padding: 20px; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background-color: #0E1111; color: #E4E7EB; max-width: 650px; margin: 40px auto; padding: 20px; }
         body::before {
             content: '';
             position: fixed;
             top: 0; left: 0;
             width: 100%; height: 100%;
             background:
-                radial-gradient(ellipse at 20% 50%, rgba(158, 133, 103, 0.06) 0%, transparent 50%),
-                radial-gradient(ellipse at 80% 20%, rgba(158, 133, 103, 0.04) 0%, transparent 50%);
+                radial-gradient(ellipse at 20% 50%, rgba(204, 255, 0, 0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(204, 255, 0, 0.04) 0%, transparent 50%);
             pointer-events: none;
             z-index: -1;
         }
-        h1, h2 { color: #F5F5F5; text-align: center; }
-        .box { background: #151515; backdrop-filter: blur(20px); padding: 20px; border-radius: 8px; margin-bottom: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); border: 1px solid rgba(255, 255, 255, 0.06); }
-        .item-historico { background: #1a1a1a; padding: 15px; border-radius: 6px; margin-bottom: 15px; border-left: 4px solid #9E8567; }
-        .data-badge { font-size: 13px; color: #A0A0A0; font-weight: bold; }
-        .treino-badge { font-size: 16px; color: #9E8567; font-weight: bold; margin-bottom: 5px; }
-        select { width: 100%; padding: 12px; background: #1a1a1a; border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 4px; color: #E0E0E0; font-size: 16px; font-weight: bold; }
-        select:focus { border-color: #9E8567; outline: none; }
-        pre { white-space: pre-wrap; margin: 5px 0 0 0; color: #E0E0E0; font-size: 14px; background: #1a1a1a; padding: 10px; border-radius: 4px; }
+        h1, h2 { color: #E4E7EB; text-align: center; text-transform: uppercase; letter-spacing: 2px; }
+        .box { background: rgba(17, 18, 24, 0.85); backdrop-filter: blur(15px); padding: 20px; border-radius: 10px; margin-bottom: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); border: 1px solid rgba(204, 255, 0, 0.25); }
+        .item-historico { background: rgba(17, 18, 24, 0.85); padding: 15px; border-radius: 10px; margin-bottom: 15px; border: 1px solid rgba(204, 255, 0, 0.25); border-left: 4px solid #CCFF00; }
+        .data-badge { font-size: 13px; color: #8B949E; font-weight: bold; }
+        .treino-badge { font-size: 16px; color: #CCFF00; font-weight: bold; margin-bottom: 5px; }
+        select { width: 100%; padding: 12px; background: #0a0b14; border: 1px solid rgba(204, 255, 0, 0.25); border-radius: 4px; color: #E4E7EB; font-size: 16px; font-weight: bold; }
+        select:focus { border-color: #CCFF00; outline: none; }
+        pre { white-space: pre-wrap; margin: 5px 0 0 0; color: #E4E7EB; font-size: 14px; background: #0a0b14; padding: 10px; border-radius: 4px; }
         .links { text-align: center; margin-top: 30px; }
-        .links a { color: #9E8567; text-decoration: none; font-weight: bold; margin: 0 10px; }
-        .canvas-container { background: #1a1a1a; padding: 15px; border-radius: 6px; margin-top: 15px; }
+        .links a { color: #CCFF00; text-decoration: none; font-weight: bold; margin: 0 10px; }
+        .canvas-container { background: rgba(17, 18, 24, 0.85); padding: 15px; border-radius: 10px; margin-top: 15px; border: 1px solid rgba(204, 255, 0, 0.25); }
         .top-logo {
             text-align: center;
             padding: 20px 0 12px;
-            background: #151515;
-            backdrop-filter: blur(20px);
-            border-bottom: 1px solid rgba(158, 133, 103, 0.1);
+            background: rgba(17, 18, 24, 0.85);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(204, 255, 0, 0.1);
             position: relative;
             z-index: 1;
         }
@@ -44,19 +44,37 @@
             width: auto;
             display: inline-block;
         }
+
+        /* --- Responsivo --- */
+        @media (max-width: 768px) {
+            body { margin: 20px auto; padding: 10px; }
+            .card { padding: 18px; }
+            h2 { font-size: 18px; }
+            .btn-voltar { font-size: 12px; padding: 8px 14px; }
+            table { display: block; width: 100%; overflow-x: auto; font-size: 12px; }
+            th, td { padding: 8px 6px; white-space: nowrap; }
+        }
+        @media (max-width: 480px) {
+            body { margin: 10px auto; padding: 6px; }
+            .card { padding: 12px; }
+            h2 { font-size: 15px; }
+            .btn-voltar { font-size: 11px; padding: 6px 10px; margin-bottom: 12px; }
+            th, td { font-size: 11px; padding: 6px 4px; }
+        }
+        body, .card { transition: all 0.3s ease; }
     </style>
     <link rel="stylesheet" href="/static/global.css">
 </head>
 <body>
 
     <div class="top-logo">
-        <img src="/static/logo.svg" alt="AuraFit">
+        <img src="/static/logo.svg" alt="IRONIQ">
     </div>
 
     <h1>📊 Evolução de Carga</h1>
 
     <div class="box">
-        <h2 style="font-size: 18px; margin-bottom: 10px; text-align: left; color: #A0A0A0;">🔍 Selecionar Gráfico do Treino:</h2>
+        <h2 style="font-size: 18px; margin-bottom: 10px; text-align: left; color: #8B949E;">🔍 Selecionar Gráfico do Treino:</h2>
         <form method="GET" id="formFiltro">
             <select name="treino_filtro" onchange="document.getElementById('formFiltro').submit()">
                 <option value="TREINO A" {% if treino_atual == 'TREINO A' %}selected{% endif %}>Treino A (Peito / Superiores)</option>
@@ -86,7 +104,7 @@
                 </div>
             {% endfor %}
         {% else %}
-            <p style="text-align: center; color: #A0A0A0; font-style: italic; padding: 20px;">Nenhum registro encontrado.</p>
+            <p style="text-align: center; color: #8B949E; font-style: italic; padding: 20px;">Nenhum registro encontrado.</p>
         {% endif %}
     </div>
 
@@ -107,11 +125,11 @@
                 datasets: [{
                     label: 'Peso do Exercício Principal (kg)',
                     data: cargasY,
-                    backgroundColor: 'rgba(158, 133, 103, 0.1)',
-                    borderColor: '#9E8567',
+                    backgroundColor: 'rgba(204, 255, 0, 0.1)',
+                    borderColor: '#CCFF00',
                     borderWidth: 3,
                     pointBackgroundColor: '#fff',
-                    pointBorderColor: '#9E8567',
+                    pointBorderColor: '#CCFF00',
                     pointRadius: 6,
                     tension: 0.2
                 }]
@@ -121,11 +139,11 @@
                 scales: {
                     y: {
                         beginAtZero: true,
-                        ticks: { color: '#A0A0A0', stepSize: 5 },
+                        ticks: { color: '#8B949E', stepSize: 5 },
                         grid: { color: 'rgba(255, 255, 255, 0.06)' }
                     },
                     x: {
-                        ticks: { color: '#A0A0A0' },
+                        ticks: { color: '#8B949E' },
                         grid: { display: false }
                     }
                 }

@@ -3,52 +3,52 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Composição Corporal & Antropometria - AuraFit</title>
+    <title>Composição Corporal & Antropometria - IRONIQ</title>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
-        body { font-family: 'Segoe UI', sans-serif; background: #050505; color: #E0E0E0; max-width: 1050px; margin: 40px auto; padding: 20px; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', sans-serif; background: #0E1111; color: #E4E7EB; max-width: 1050px; margin: 40px auto; padding: 20px; box-sizing: border-box; }
         body::before {
             content: '';
             position: fixed;
             top: 0; left: 0;
             width: 100%; height: 100%;
             background:
-                radial-gradient(ellipse at 20% 50%, rgba(158, 133, 103, 0.06) 0%, transparent 50%),
-                radial-gradient(ellipse at 80% 20%, rgba(158, 133, 103, 0.04) 0%, transparent 50%);
+                radial-gradient(ellipse at 20% 50%, rgba(204, 255, 0, 0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(204, 255, 0, 0.04) 0%, transparent 50%);
             pointer-events: none;
             z-index: 0;
         }
         
-        .header-area { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; position: relative; z-index: 1; }
-        .btn-voltar { display: inline-block; background: #222222; color: #E0E0E0; padding: 10px 20px; text-decoration: none; border-radius: 6px; font-weight: bold; font-size: 14px; border: 1px solid transparent; transition: all 0.2s; }
-        .btn-voltar:hover { background: transparent; color: #9E8567; border-color: #9E8567; }
+        .header-area { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; position: relative; z-index: 1; backdrop-filter: blur(15px); }
+        .btn-voltar { display: inline-block; background: rgba(204, 255, 0, 0.1); color: #CCFF00; padding: 10px 20px; text-decoration: none; border: 1px solid #CCFF00; border-radius: 4px; font-weight: bold; font-size: 14px; box-shadow: 0 0 8px rgba(204, 255, 0, 0.3); transition: all 0.2s; }
+        .btn-voltar:hover { background: rgba(204, 255, 0, 0.25); border-color: #CCFF00; color: #CCFF00; box-shadow: 0 0 15px rgba(204, 255, 0, 0.5); }
         
-        .card { background: #151515; padding: 30px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.06); box-shadow: 0 4px 10px rgba(0,0,0,0.3); backdrop-filter: blur(20px); margin-bottom: 25px; position: relative; z-index: 1; }
-        h2, h3 { color: #F5F5F5; margin-top: 0; }
+        .card { border: 1px solid rgba(204, 255, 0, 0.25); background: rgba(17, 18, 24, 0.85); border-radius: 10px; padding: 30px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); backdrop-filter: blur(20px); margin-bottom: 25px; position: relative; z-index: 1; }
+        h2, h3, h4, h5, h6 { color: #E4E7EB; margin-top: 0; text-transform: uppercase; letter-spacing: 2px; }
         
         .grid-master { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; }
-        .secao-bloco { background: #1a1a1a; padding: 20px; border-radius: 6px; border: 1px solid rgba(255, 255, 255, 0.06); }
-        .secao-titulo { color: #9E8567; font-size: 14px; font-weight: bold; text-transform: uppercase; margin-bottom: 15px; border-bottom: 1px solid rgba(255, 255, 255, 0.06); padding-bottom: 5px; }
+        .secao-bloco { background: #0a0b14; padding: 20px; border-radius: 6px; border: 1px solid rgba(204, 255, 0, 0.06); }
+        .secao-titulo { color: #CCFF00; font-size: 14px; font-weight: bold; text-transform: uppercase; margin-bottom: 15px; border-bottom: 1px solid rgba(204, 255, 0, 0.06); padding-bottom: 5px; }
         
         .grid-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-        label { display: block; color: #A0A0A0; font-weight: bold; font-size: 13px; margin-bottom: 4px; }
-        input { width: 100%; padding: 10px; background: #1a1a1a; color: #E0E0E0; border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 6px; box-sizing: border-box; font-size: 14px; }
-        input:focus { border-color: #9E8567; outline: none; }
+        label { display: block; color: #8B949E; font-weight: bold; font-size: 13px; margin-bottom: 4px; }
+        input { width: 100%; padding: 10px; background: #0a0b14; color: #E4E7EB; border: 1px solid rgba(204, 255, 0, 0.06); border-radius: 6px; box-sizing: border-box; font-size: 14px; }
+        input:focus { border-color: #CCFF00; outline: none; }
         
-        .btn { width: 100%; padding: 14px; background: linear-gradient(135deg, #9E8567, #7A6A4F); color: #000000; font-weight: bold; border: none; border-radius: 6px; font-size: 15px; cursor: pointer; margin-top: 20px; box-shadow: 0 8px 25px rgba(158, 133, 103, 0.3); transition: all 0.2s; }
-        .btn:hover { transform: translateY(-2px); box-shadow: 0 12px 35px rgba(158, 133, 103, 0.4); }
+        .btn { width: 100%; padding: 14px; background: rgba(204, 255, 0, 0.15); border: 1px solid #CCFF00; color: #CCFF00; font-weight: bold; border-radius: 4px; font-size: 15px; cursor: pointer; margin-top: 20px; box-shadow: 0 0 10px rgba(204, 255, 0, 0.3); transition: all 0.2s; }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 0 15px rgba(204, 255, 0, 0.5); }
         
         table { width: 100%; border-collapse: collapse; margin-top: 15px; font-size: 13px; }
-        th, td { padding: 14px 10px; text-align: center; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
-        th { background: #151515; color: #9E8567; }
+        th, td { padding: 14px 10px; text-align: center; border-bottom: 1px solid rgba(204, 255, 0, 0.06); }
+        th { background: rgba(17, 18, 24, 0.85); color: #CCFF00; }
         tr:hover { background: #252529; }
-        .chart-container { position: relative; height: 340px; width: 100%; margin-top: 10px; background: #1a1a1a; padding: 15px; border-radius: 6px; border: 1px solid rgba(255, 255, 255, 0.06); box-sizing: border-box; }
+        .chart-container { position: relative; height: 340px; width: 100%; margin-top: 10px; background: #0a0b14; padding: 15px; border-radius: 6px; border: 1px solid rgba(204, 255, 0, 0.06); box-sizing: border-box; }
         .top-logo {
             text-align: center;
             padding: 20px 0 12px;
-            background: #151515;
-            backdrop-filter: blur(20px);
-            border-bottom: 1px solid rgba(158, 133, 103, 0.1);
+            background: rgba(17, 18, 24, 0.85);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(204, 255, 0, 0.2);
             position: relative;
             z-index: 1;
         }
@@ -58,13 +58,39 @@
             width: auto;
             display: inline-block;
         }
+
+        /* --- Responsivo --- */
+        @media (max-width: 768px) {
+            body { margin: 10px auto; padding: 10px; }
+            .header-area { flex-direction: column; gap: 10px; text-align: center; }
+            .header-area h2 { font-size: 18px; }
+            .card { padding: 18px; }
+            .grid-master { grid-template-columns: 1fr; gap: 16px; }
+            .grid-inputs { grid-template-columns: 1fr; gap: 8px; }
+            table { display: block; width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; font-size: 12px; }
+            th, td { padding: 8px 6px; white-space: nowrap; }
+            .btn-voltar { font-size: 12px; padding: 8px 14px; }
+            .chart-container { height: 260px; padding: 10px; }
+        }
+        @media (max-width: 480px) {
+            body { padding: 6px; }
+            .card { padding: 12px; }
+            .header-area h2 { font-size: 15px; }
+            .secao-bloco { padding: 14px; }
+            .grid-inputs label { font-size: 12px; }
+            .grid-inputs input { font-size: 13px; padding: 8px; }
+            .btn { font-size: 14px; padding: 12px; }
+            th, td { font-size: 11px; padding: 6px 4px; }
+            .chart-container { height: 220px; }
+        }
+        body, .card, .header-area { transition: all 0.3s ease; }
     </style>
     <link rel="stylesheet" href="/static/global.css">
 </head>
 <body>
 
     <div class="top-logo">
-        <img src="/static/logo.svg" alt="AuraFit">
+        <img src="/static/logo.svg" alt="IRONIQ">
     </div>
 
     <div class="header-area">
@@ -73,12 +99,19 @@
             <a href="/meus_treinos" class="btn-voltar">⬅️ Meus Treinos</a>
         {% else %}
             <a href="/personal" class="btn-voltar">⬅️ Painel do Professor</a>
+            <a href="/meu_plano" class="btn" style="font-size:12px;padding:6px 12px;border-color:rgba(255,154,0,0.3);color:#FFD700;">&#128081; Meu Plano</a>
         {% endif %}
     </div>
 
+    {% if not plano_tem_imc %}
+    <div class="card" style="border-left: 4px solid #8B3A3A; text-align: center;">
+        <p style="color: #8B949E; margin: 0;">🔒 Cálculo de IMC e % de Gordura disponíveis no plano <strong style="color: #CCFF00;">Pro</strong> ou superior.</p>
+    </div>
+    {% endif %}
+
     {% if session['usuario_tipo'] != 'aluno' %}
     <div class="card">
-        <p style="color: #A0A0A0; margin-top:-5px;">Aluno Avaliado: <strong>{{ aluno.nome }} {{ aluno.sobrenome }}</strong> ({{ aluno.email }})</p>
+        <p style="color: #8B949E; margin-top:-5px;">Aluno Avaliado: <strong>{{ aluno.nome }} {{ aluno.sobrenome }}</strong> ({{ aluno.email }})</p>
         
         <form method="POST">
             <div class="grid-master">
@@ -120,12 +153,12 @@
                     <div class="secao-titulo">🔬 Pregas Cutâneas (mm)</div>
                     <div class="grid-inputs">
                         <div style="grid-column: span 2; margin-bottom: 5px;">
-                            <label style="color:#9E8567;">Idade Atual do Aluno nesta Avaliação (Anos):</label>
+                            <label style="color:#CCFF00;">Idade Atual do Aluno nesta Avaliação (Anos):</label>
                             <input type="number" name="idade_avaliacao" required min="1" max="120" placeholder="Ex: 27" style="border-color: rgba(255,144,0,0.4);">
                         </div>
                         <div style="grid-column: span 2; margin-bottom: 5px;">
-                            <label style="color:#9E8567;">Sexo do Aluno:</label>
-                            <select name="sexo" required style="background: #1a1a1a; color: #E0E0E0; border:1px solid #9E8567; border-radius:6px; padding:10px; width:100%;">
+                            <label style="color:#CCFF00;">Sexo do Aluno:</label>
+                            <select name="sexo" required style="background: #0a0b14; color: #E4E7EB; border:1px solid #CCFF00; border-radius:6px; padding:10px; width:100%;">
                                 <option value="masculino">Masculino</option>
                                 <option value="feminino">Feminino</option>
                             </select>
@@ -159,9 +192,10 @@
     </div>
     {% endif %}
 
+    {% if plano_tem_imc %}
     <div class="card">
         <h3>📈 Análise de Evolução Corporal Combinada</h3>
-        <p style="color: #A0A0A0; margin-top:-5px; font-size:14px;">Acompanhe o comportamento do seu IMC em paralelo com a taxa de Gordura Corporal (%G) obtida por antropometria.</p>
+        <p style="color: #8B949E; margin-top:-5px; font-size:14px;">Acompanhe o comportamento do seu IMC em paralelo com a taxa de Gordura Corporal (%G) obtida por antropometria.</p>
         <div class="chart-container">
             <canvas id="graficoEvolucaoCorporal"></canvas>
         </div>
@@ -169,15 +203,21 @@
 
     <div class="card">
         <h3>📋 Histórico Completo das Avaliações Oficiais</h3>
+    {% else %}
+    <div class="card">
+        <h3>📋 Histórico de Medidas</h3>
+    {% endif %}
         <div style="overflow-x: auto;">
             <table>
                 <thead>
                     <tr>
                         <th>Data</th>
                         <th>Peso Total</th>
+                        {% if plano_tem_imc %}
                         <th>Classificação IMC</th>
-                        <th style="color: #9E8567;">Gordura Corporal (%G)</th>
-                        <th style="color: #9E8567;">Massa Magra Ativa</th>
+                        <th style="color: #CCFF00;">Gordura Corporal (%G)</th>
+                        <th style="color: #CCFF00;">Massa Magra Ativa</th>
+                        {% endif %}
                         <th>Linha de Cintura</th>
                         <th>Braços (D/E)</th>
                         <th>Tronco (Tórax/Quadril)</th>
@@ -187,10 +227,12 @@
                     {% for r in historico %}
                     <tr>
                         <td><strong>{{ r.data_registro }}</strong></td>
-                        <td>{{ r.peso }} kg<br><small style="color: #A0A0A0; font-weight:500;">Alt: {{ r.altura }}m</small></td>
-                        <td><strong>{{ r.imc }}</strong><br><small style="color: #A0A0A0;">{{ r.status_imc.split(' ')[0] }}</small></td>
-                        <td style="color: #9E8567; font-weight: bold; font-size:14px;">{{ r.percentual_gordura }} %</td>
-                        <td style="color: #9E8567; font-weight: bold; font-size:14px;">{{ r.massa_magra }} kg</td>
+                        <td>{{ r.peso }} kg<br><small style="color: #8B949E; font-weight:500;">Alt: {{ r.altura }}m</small></td>
+                        {% if plano_tem_imc %}
+                        <td><strong>{{ r.imc }}</strong><br><small style="color: #8B949E;">{{ r.status_imc.split(' ')[0] }}</small></td>
+                        <td style="color: #CCFF00; font-weight: bold; font-size:14px;">{{ r.percentual_gordura }} %</td>
+                        <td style="color: #CCFF00; font-weight: bold; font-size:14px;">{{ r.massa_magra }} kg</td>
+                        {% endif %}
                         <td>{{ r.cintura or '-' }} cm</td>
                         <td>{{ r.braco_dir or '-' }} / {{ r.braco_esq or '-' }} cm</td>
                         <td>{{ r.torax or '-' }} / {{ r.quadril or '-' }} cm</td>
@@ -198,7 +240,7 @@
                     {% endfor %}
                     {% if not historico %}
                     <tr>
-                        <td colspan="8" style="color: #A0A0A0; font-style:italic; padding:30px;">Nenhum laudo clínico de bioimpedância ou dobras registrado para este perfil ainda.</td>
+                        <td colspan="{% if plano_tem_imc %}8{% else %}5{% endif %}" style="color: #8B949E; font-style:italic; padding:30px;">Nenhum laudo clínico de bioimpedância ou dobras registrado para este perfil ainda.</td>
                     </tr>
                     {% endif %}
                 </tbody>
@@ -206,6 +248,7 @@
         </div>
     </div>
 
+    {% if plano_tem_imc %}
     <script>
         document.addEventListener("DOMContentLoaded", function() {
             const datas = [{% for r in historico|reverse %}"{{ r.data_registro }}",{% endfor %}];
@@ -221,7 +264,7 @@
                         {
                             label: 'Evolução do IMC',
                             data: imcs,
-                            borderColor: '#9E8567',
+                            borderColor: '#CCFF00',
                             backgroundColor: 'transparent',
                             borderWidth: 3,
                             tension: 0.25,
@@ -231,7 +274,7 @@
                         {
                             label: 'Percentual de Gordura (%G)',
                             data: gordura,
-                            borderColor: '#9E8567',
+                            borderColor: '#CCFF00',
                             backgroundColor: 'transparent',
                             borderWidth: 3,
                             tension: 0.25,
@@ -244,14 +287,15 @@
                     responsive: true,
                     maintainAspectRatio: false,
                     scales: {
-                        y: { type: 'linear', display: true, position: 'left', grid: { color: '#333333' }, ticks: { color: '#9E8567', font: { weight: 'bold' } } },
-                        y1: { type: 'linear', display: true, position: 'right', grid: { drawOnChartArea: false }, ticks: { color: '#9E8567', font: { weight: 'bold' } } },
-                        x: { ticks: { color: '#A0A0A0' }, grid: { display: false } }
+                        y: { type: 'linear', display: true, position: 'left', grid: { color: '#333333' }, ticks: { color: '#CCFF00', font: { weight: 'bold' } } },
+                        y1: { type: 'linear', display: true, position: 'right', grid: { drawOnChartArea: false }, ticks: { color: '#CCFF00', font: { weight: 'bold' } } },
+                        x: { ticks: { color: '#8B949E' }, grid: { display: false } }
                     },
                     plugins: { legend: { labels: { color: '#fff', font: { weight: 'bold', size: 12 } } } }
                 }
             });
         });
     </script>
+    {% endif %}
 </body>
 </html>

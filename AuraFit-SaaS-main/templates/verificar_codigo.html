@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verificar Código - IRONIQ</title>
+    <link rel="stylesheet" href="/static/css/auth.css">
+</head>
+<body>
+<div class="auth-card">
+    <div class="auth-logo"><img src="/static/logo.svg" alt="IRONIQ"></div>
+    <div class="auth-title">Digite o Código</div>
+    <p class="auth-subtitle">Enviamos um código de 4 dígitos para seu e-mail</p>
+
+    {% if erro %}<div class="alert alert-erro">{{ erro }}</div>{% endif %}
+    {% if sucesso %}<div class="alert alert-sucesso">{{ sucesso }}</div>{% endif %}
+
+    <form method="POST" action="/verificar_codigo" id="otpForm">
+        <div class="otp-row">
+            <input type="text" maxlength="1" inputmode="numeric" pattern="[0-9]" class="otp-input" id="otp1" name="d1" required autofocus oninput="otpMove(this, 'otp2')">
+            <input type="text" maxlength="1" inputmode="numeric" pattern="[0-9]" class="otp-input" id="otp2" name="d2" required oninput="otpMove(this, 'otp3')">
+            <input type="text" maxlength="1" inputmode="numeric" pattern="[0-9]" class="otp-input" id="otp3" name="d3" required oninput="otpMove(this, 'otp4')">
+            <input type="text" maxlength="1" inputmode="numeric" pattern="[0-9]" class="otp-input" id="otp4" name="d4" required oninput="otpMove(this, null)">
+        </div>
+
+        <button type="submit" class="btn-auth btn-auth-blue" id="btnContinue">Continuar</button>
+    </form>
+
+    <div class="resend-link">
+        Não recebeu o código? <a href="/esqueceu_senha">Reenviar Código</a>
+    </div>
+
+    <div class="auth-footer">
+        <a href="/login">⬅ Voltar ao Login</a>
+    </div>
+</div>
+
+<script>
+function otpMove(atual, proxId) {
+    if (atual.value.length === 1 && proxId) {
+        document.getElementById(proxId).focus();
+    }
+}
+document.getElementById('otpForm').addEventListener('submit', function(e) {
+    var completo = '';
+    document.querySelectorAll('.otp-input').forEach(function(inp){ completo += inp.value; });
+    if (completo.length !== 4) { e.preventDefault(); alert('Digite o código completo de 4 dígitos.'); }
+});
+</script>
+</body>
+</html>

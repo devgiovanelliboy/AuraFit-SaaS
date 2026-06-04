@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Esqueceu a Senha - IRONIQ</title>
+    <link rel="stylesheet" href="/static/css/auth.css">
+</head>
+<body>
+<div class="auth-card">
+    <div class="auth-logo"><img src="/static/logo.svg" alt="IRONIQ"></div>
+    <div class="auth-title">Esqueceu a Senha?</div>
+    <p class="auth-subtitle">Sem problemas, enviaremos instruções de redefinição</p>
+
+    {% if erro %}<div class="alert alert-erro">{{ erro }}</div>{% endif %}
+    {% if sucesso %}<div class="alert alert-sucesso">{{ sucesso }}</div>{% endif %}
+
+    <form method="POST" action="/esqueceu_senha">
+        <div class="auth-input-group">
+            <label class="auth-label" for="email">E-mail</label>
+            <input type="email" name="email" id="email" placeholder="seu@email.com" required>
+        </div>
+        <button type="submit" class="btn-auth">Enviar E-mail</button>
+    </form>
+
+    <div class="auth-footer">
+        <a href="/login">⬅ Voltar ao Login</a>
+    </div>
+</div>
+</body>
+</html>

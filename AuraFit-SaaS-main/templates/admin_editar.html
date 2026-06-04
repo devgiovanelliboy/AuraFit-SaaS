@@ -3,31 +3,31 @@
 <head>
     <meta charset="UTF-8"><title>Painel Admin - Editar Conta</title>
     <style>
-        body { font-family: 'Segoe UI', sans-serif; background: #050505; color: #E0E0E0; max-width: 450px; margin: 40px auto; padding: 20px; }
+        body { font-family: 'Segoe UI', sans-serif; background: #0E1111; color: #E4E7EB; max-width: 450px; margin: 40px auto; padding: 20px; }
         body::before {
             content: '';
             position: fixed;
             top: 0; left: 0;
             width: 100%; height: 100%;
             background:
-                radial-gradient(ellipse at 20% 50%, rgba(158, 133, 103, 0.06) 0%, transparent 50%),
-                radial-gradient(ellipse at 80% 20%, rgba(158, 133, 103, 0.04) 0%, transparent 50%);
+                radial-gradient(ellipse at 20% 50%, rgba(204, 255, 0, 0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(204, 255, 0, 0.04) 0%, transparent 50%);
             pointer-events: none;
             z-index: -1;
         }
-        h1 { color: #F5F5F5; text-align: center; }
-        .box { background: #151515; backdrop-filter: blur(20px); padding: 25px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.06); }
-        label { display: block; font-weight: bold; color: #A0A0A0; margin-top: 10px; font-size: 14px; }
-        input { width: 100%; padding: 12px; background: #1a1a1a; border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 4px; color: #E0E0E0; box-sizing: border-box; }
-        input:focus { border-color: #9E8567; outline: none; }
-        button { width: 100%; padding: 14px; background: linear-gradient(135deg, #9E8567, #7A6A4F); border: none; border-radius: 4px; color: #000000; font-weight: bold; font-size: 16px; cursor: pointer; margin-top: 15px; transition: all 0.3s ease; }
-        button:hover { transform: translateY(-2px); box-shadow: 0 4px 15px rgba(158, 133, 103, 0.4); }
+        h1 { color: #E4E7EB; text-align: center; text-transform: uppercase; letter-spacing: 2px; }
+        .box { background: rgba(17, 18, 24, 0.85); backdrop-filter: blur(20px); padding: 25px; border: 1px solid rgba(204, 255, 0, 0.25); border-radius: 10px; }
+        label { display: block; font-weight: bold; color: #8B949E; margin-top: 10px; font-size: 14px; }
+        input { width: 100%; padding: 12px; background: #0a0b14; border: 1px solid rgba(204, 255, 0, 0.06); border-radius: 4px; color: #E4E7EB; box-sizing: border-box; }
+        input:focus { border-color: #CCFF00; outline: none; }
+        button { width: 100%; padding: 14px; background: rgba(204, 255, 0, 0.15); border: 1px solid #CCFF00; color: #CCFF00; box-shadow: 0 0 10px rgba(204, 255, 0, 0.3); border-radius: 4px; font-weight: bold; font-size: 16px; cursor: pointer; margin-top: 15px; transition: all 0.3s ease; }
+        button:hover { transform: translateY(-2px); box-shadow: 0 4px 15px rgba(204, 255, 0, 0.4); }
         .top-logo {
             text-align: center;
             padding: 20px 0 12px;
-            background: #151515;
+            background: rgba(17, 18, 24, 0.85);
             backdrop-filter: blur(20px);
-            border-bottom: 1px solid rgba(158, 133, 103, 0.1);
+            border-bottom: 1px solid rgba(204, 255, 0, 0.1);
             position: relative;
             z-index: 1;
         }
@@ -37,12 +37,28 @@
             width: auto;
             display: inline-block;
         }
+
+        @media (max-width: 768px) {
+            body { margin: 20px auto; padding: 10px; }
+            .card { padding: 18px; }
+            h2 { font-size: 18px; }
+            .btn-voltar { font-size: 12px; padding: 8px 14px; }
+        }
+        @media (max-width: 480px) {
+            body { margin: 10px auto; padding: 6px; }
+            .card { padding: 12px; }
+            h2 { font-size: 15px; }
+            .btn-voltar { font-size: 11px; padding: 6px 10px; }
+            select, input { font-size: 14px; padding: 10px; }
+            .btn { font-size: 14px; padding: 12px; width: 100%; }
+        }
+        body, .card { transition: all 0.3s ease; }
     </style>
     <link rel="stylesheet" href="/static/global.css">
 </head>
 <body>
     <div class="top-logo">
-        <img src="/static/logo.svg" alt="AuraFit">
+        <img src="/static/logo.svg" alt="IRONIQ">
     </div>
     <h1>🛠️ Modificar Cadastro Master</h1>
     <div class="box">
@@ -53,13 +69,22 @@
             <label>Senha:</label><input type="text" name="senha" value="{{ usuario.senha }}" required>
             <label>CPF:</label><input type="text" name="cpf" value="{{ usuario.cpf }}" required>
             <label>Telefone:</label><input type="text" name="telefone" value="{{ usuario.telefone }}" required>
+            {% if usuario.tipo == 'personal' %}
+                <label style="color: #FFD700;">Plano de Assinatura:</label>
+                <select name="plano_assinatura" style="width:100%;padding:12px;background:#0a0b14;border:1px solid rgba(0,243,255,0.06);border-radius:4px;color:#E0E5EC;box-sizing:border-box;">
+                    <option value="start" {% if usuario.plano_assinatura == 'start' %}selected{% endif %}>Start</option>
+                    <option value="pro" {% if usuario.plano_assinatura == 'pro' %}selected{% endif %}>Pro</option>
+                    <option value="elite" {% if usuario.plano_assinatura == 'elite' %}selected{% endif %}>Elite</option>
+                    <option value="VIP" {% if usuario.plano_assinatura == 'VIP' %}selected{% endif %}>VIP / Cortesia</option>
+                </select>
+            {% endif %}
             {% if usuario.tipo == 'aluno' %}
-                <label style="color: #9E8567;">E-mail do Personal Responsável:</label>
+                <label style="color: #CCFF00;">E-mail do Personal Responsável:</label>
                 <input type="email" name="personal_vinculado" value="{{ usuario.personal_vinculado if usuario.personal_vinculado else '' }}">
             {% endif %}
-            <button type="submit">💾 Gravar Alterações</button>
+            <button type="submit">💾 Salvar Alterações</button>
         </form>
-        <p style="text-align: center;"><a href="/admin" style="color: #A0A0A0; text-decoration:none; font-size:14px;">Voltar</a></p>
+        <p style="text-align: center;"><a href="/admin" style="color: #8B949E; text-decoration:none; font-size:14px;">Voltar</a></p>
     </div>
 </body>
 </html>

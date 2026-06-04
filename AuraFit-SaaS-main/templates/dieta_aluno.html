@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Plano Alimentar - IRONIQ</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #0E1111; color: #E4E7EB; max-width: 800px; margin: 30px auto; padding: 20px; }
+        body::before { content: ''; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(ellipse at 20% 50%, rgba(204, 255, 0, 0.06) 0%, transparent 50%), radial-gradient(ellipse at 80% 20%, rgba(204, 255, 0, 0.04) 0%, transparent 50%); pointer-events: none; z-index: -1; }
+        .top-logo { text-align: center; padding: 20px 0 12px; background: rgba(17, 18, 24, 0.85); backdrop-filter: blur(15px); border-bottom: 1px solid rgba(204, 255, 0, 0.1); position: relative; z-index: 1; }
+        .top-logo img { max-width: 100%; max-height: 40px; width: auto; display: inline-block; }
+        .navbar { position: sticky; top: 0; z-index: 100; background: rgba(17, 18, 24, 0.85); backdrop-filter: blur(15px); border-bottom: 1px solid rgba(204, 255, 0, 0.1); padding: 0 24px; }
+        .navbar-inner { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; height: 64px; }
+        .brand-logo { display: flex; align-items: center; gap: 10px; color: #CCFF00; font-weight: 800; font-size: 20px; text-decoration: none; letter-spacing: 1px; }
+        .brand-logo .logo-icon { width: 36px; height: 36px; background: linear-gradient(135deg, #CCFF00, #0099CC); clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); display: flex; align-items: center; justify-content: center; font-size: 18px; }
+        .nav-items { display: flex; gap: 8px; align-items: center; }
+        .nav-items a { color: #8B949E; text-decoration: none; font-weight: 600; font-size: 14px; padding: 8px 14px; clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); transition: all 0.3s; }
+        .nav-items a:hover, .nav-items a.active { background: rgba(204, 255, 0, 0.12); color: #CCFF00; }
+        .card { background: rgba(17, 18, 24, 0.85); backdrop-filter: blur(15px); padding: 25px; clip-path: polygon(15px 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%, 0 15px); margin-bottom: 20px; border: 1px solid rgba(204, 255, 0, 0.08); }
+        .card h2 { color: #CCFF00; text-transform: uppercase; letter-spacing: 2px; font-size: 18px; text-shadow: 0 0 10px rgba(204, 255, 0, 0.4); margin: 0 0 10px; }
+        .page { max-width: 1100px; margin: 0 auto; padding: 30px 24px; }
+
+        .btn { display: inline-block; padding: 8px 16px; border: 1px solid rgba(204, 255, 0, 0.3); clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); cursor: pointer; font-weight: bold; font-size: 13px; text-decoration: none; background: linear-gradient(135deg, #0a0b14, #111218); color: #E4E7EB; box-shadow: 0 0 8px rgba(204, 255, 0, 0.3), inset 0 0 4px rgba(204, 255, 0, 0.1); transition: all 0.2s; }
+        .btn-primary { background: linear-gradient(135deg, #CCFF00, #0099CC); color: #000; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(204, 255, 0, 0.3); }
+        .btn-solicitar { background: linear-gradient(135deg, #b44aff, #CCFF00); color: #000; border: none; box-shadow: 0 0 20px rgba(180, 74, 255, 0.5), 0 0 40px rgba(204, 255, 0, 0.2); font-size: 16px; padding: 14px 32px; animation: neonPulse 2s infinite; }
+        .btn-solicitar:hover { transform: translateY(-3px); box-shadow: 0 0 40px rgba(180, 74, 255, 0.8); }
+        @keyframes neonPulse { 0%, 100% { box-shadow: 0 0 15px rgba(180, 74, 255, 0.4); } 50% { box-shadow: 0 0 30px rgba(180, 74, 255, 0.7), 0 0 60px rgba(204, 255, 0, 0.3); } }
+
+        .empty-state { text-align: center; padding: 60px 20px; }
+        .empty-state .icon { font-size: 56px; margin-bottom: 16px; opacity: 0.3; }
+        .empty-state h3 { color: #8B949E; font-size: 18px; margin-bottom: 8px; }
+        .empty-state p { color: #555; font-size: 14px; }
+
+        .pending-banner { background: rgba(255, 154, 0, 0.1); border: 1px solid rgba(255, 154, 0, 0.3); padding: 20px 24px; clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px); text-align: center; margin-bottom: 20px; box-shadow: 0 0 20px rgba(255, 154, 0, 0.1); }
+        .pending-banner .icon { font-size: 40px; margin-bottom: 8px; }
+        .pending-banner h3 { color: #FF9A00; text-transform: uppercase; letter-spacing: 1px; font-size: 16px; margin: 0 0 6px; text-shadow: 0 0 10px rgba(255, 154, 0, 0.3); }
+        .pending-banner p { color: #8B949E; font-size: 13px; margin: 0; }
+
+        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); backdrop-filter: blur(6px); z-index: 1000; justify-content: center; align-items: center; }
+        .modal-overlay.active { display: flex; }
+        .modal { background: rgba(17, 18, 24, 0.96); border: 1px solid rgba(204, 255, 0, 0.25); padding: 32px; max-width: 440px; width: 90%; clip-path: polygon(15px 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%, 0 15px); box-shadow: 0 0 40px rgba(204, 255, 0, 0.15); }
+        .modal h3 { color: #CCFF00; text-transform: uppercase; letter-spacing: 1px; font-size: 18px; margin: 0 0 20px; text-align: center; }
+        .modal label { display: block; font-size: 11px; color: #8B949E; text-transform: uppercase; letter-spacing: 0.5px; margin: 14px 0 4px; }
+        .modal input, .modal select { width: 100%; box-sizing: border-box; padding: 10px; background: #0a0b14; color: #E4E7EB; border: 1px solid rgba(204, 255, 0, 0.15); clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px); font-size: 14px; }
+        .modal input:focus, .modal select:focus { border-color: #CCFF00; outline: none; }
+        .modal .btn { width: 100%; text-align: center; margin-top: 18px; padding: 12px; font-size: 14px; }
+
+        .macro-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 15px 0 25px; }
+        .macro-card { background: rgba(0,0,0,0.4); padding: 15px; text-align: center; border: 1px solid rgba(204, 255, 0, 0.1); clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); }
+        .macro-card .valor { font-size: 28px; font-weight: bold; color: #CCFF00; }
+        .macro-card .rotulo { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #8B949E; margin-top: 4px; }
+        .macro-card.kcal .valor { color: #FF6B6B; }
+        .macro-card.proteina .valor { color: #4ECDC4; }
+        .macro-card.carb .valor { color: #FFE66D; }
+        .macro-card.gordura .valor { color: #CCFF00; }
+        .refeicao-card { border-left: 3px solid #CCFF00; padding: 18px; margin-bottom: 15px; background: rgba(0,0,0,0.3); clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); }
+        .refeicao-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px; }
+        .refeicao-nome { color: #CCFF00; font-weight: bold; font-size: 16px; }
+        .refeicao-horario { color: #8B949E; font-size: 13px; }
+        table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 14px; }
+        th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid rgba(204, 255, 0, 0.06); }
+        th { color: #CCFF00; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; background: rgba(0,0,0,0.2); }
+        td:last-child { color: #8B949E; font-size: 13px; }
+        .sub-row { background: rgba(0,243,255,0.03); }
+        .sub-row td { padding: 4px 10px 8px 12px; }
+        .sub-label { font-size: 11px; color: #8B949E; text-transform: uppercase; letter-spacing: 0.5px; margin-right: 8px; }
+        .sub-badge { display: inline-block; background: rgba(167, 139, 250, 0.12); color: #CCFF00; padding: 2px 8px; margin: 2px 4px; font-size: 11px; border-radius: 3px; border: 1px solid rgba(167, 139, 250, 0.2); }
+        .info-row { display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 15px; }
+        .info-badge { background: rgba(204, 255, 0, 0.1); padding: 6px 14px; clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px); font-size: 12px; color: #8B949E; }
+        .info-badge strong { color: #CCFF00; }
+
+        @media (max-width: 768px) {
+            .navbar { padding: 0 16px; }
+            .navbar-inner { height: 56px; }
+            .nav-items a { font-size: 12px; padding: 6px 10px; }
+            .page { padding: 20px 16px; }
+            .card { padding: 18px; }
+            .card h2 { font-size: 15px; }
+            .refeicao-card { padding: 12px; }
+            table { font-size: 12px; display: block; overflow-x: auto; }
+            th, td { padding: 8px 8px; white-space: nowrap; }
+            .macro-grid { grid-template-columns: repeat(2, 1fr); }
+            .modal { padding: 24px 18px; }
+        }
+        @media (max-width: 480px) {
+            .navbar-inner { flex-direction: column; height: auto; padding: 10px 0; gap: 6px; }
+            .nav-items { flex-wrap: wrap; justify-content: center; gap: 4px; }
+            .nav-items a { font-size: 11px; padding: 5px 8px; }
+            .brand-logo { font-size: 16px; }
+            .page { padding: 14px 12px; }
+            .card { padding: 12px; }
+            .card h2 { font-size: 13px; }
+            .refeicao-card { padding: 10px; }
+            th, td { font-size: 11px; padding: 6px 6px; }
+            .macro-grid { grid-template-columns: 1fr 1fr; }
+            .macro-card .valor { font-size: 22px; }
+            .modal { padding: 18px 14px; }
+            .modal h3 { font-size: 15px; }
+            .btn-solicitar { font-size: 14px; padding: 12px 24px; }
+        }
+        body, .navbar, .card, .refeicao-card, .macro-card, .pending-banner, .modal { transition: all 0.3s ease; }
+
+        .flash { text-align: center; padding: 12px 16px; margin-bottom: 20px; clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); font-weight: 600; }
+        .flash.sucesso { background: rgba(78, 205, 196, 0.15); border: 1px solid rgba(78, 205, 196, 0.3); color: #4ECDC4; }
+        .flash.erro { background: rgba(139, 58, 58, 0.3); border: 1px solid rgba(139, 58, 58, 0.5); color: #FF6B6B; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-inner">
+            <a href="/meus_treinos" class="brand-logo">
+                <div class="logo-icon">&#128170;</div>
+                IRONIQ
+            </a>
+            <div class="nav-items">
+                <a href="/meus_treinos">&#127943; Treinos</a>
+                {% if plano_tem_imc %}<a href="/progresso">&#128202; Medidas</a>{% endif %}
+                <a href="/aluno/agenda">&#128197; Agenda</a>
+                {% if plano_tem_dieta %}<a href="/solicitar_dieta" class="active">&#127858; Dieta</a>{% endif %}
+                <a href="/logout" style="color: #8B3A3A;">Sair</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="page">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        {% for cat, msg in messages %}
+        <div class="flash {{ cat }}">{{ msg }}</div>
+        {% endfor %}
+        {% endif %}
+        {% endwith %}
+
+        {% if not dieta %}
+        <!-- NOVO: NENHUMA DIETA => REDIRECIONA -->
+        <div class="card">
+            <div class="empty-state">
+                <div class="icon">&#127858;</div>
+                <h3>Você ainda não tem um plano alimentar</h3>
+                <p style="margin-bottom: 24px;">Solicite ao seu personal trainer um plano alimentar personalizado.</p>
+                <a href="/solicitar_dieta" class="btn btn-solicitar">&#9889; SOLICITAR PLANO ALIMENTAR</a>
+            </div>
+        </div>
+
+        {% elif dieta.status == 'pendente' %}
+        <!-- PENDENTE: AGUARDANDO APROVACAO -->
+        <div class="pending-banner">
+            <div class="icon">&#9200;</div>
+            <h3>Aguardando aprovação do Personal</h3>
+            <p>Sua solicitação foi enviada em {{ dieta.data_criacao }}. Seu personal trainer está revisando seus dados e em breve liberará o plano.</p>
+        </div>
+        <div class="card">
+            <h2>&#128220; Resumo da Solicitação</h2>
+            <div class="info-row">
+                <span class="info-badge"><strong>Objetivo:</strong> {{ dieta.objetivo }}</span>
+                <span class="info-badge"><strong>Meta calórica:</strong> {{ dieta.calorias_alvo or '--' }} kcal</span>
+                <span class="info-badge"><strong>Peso:</strong> {{ dieta.peso or '--' }} kg</span>
+                <span class="info-badge"><strong>Atividade:</strong> {{ dieta.nivel_atividade or '--' }}</span>
+                <span class="info-badge"><strong>Restrições:</strong> {{ dieta.restricoes or 'Nenhuma' }}</span>
+            </div>
+            <p style="color: #8B949E; font-size: 12px; margin-top: 12px; text-align: center;">Status: <strong style="color: #FF9A00;">&#9200; Pendente</strong></p>
+        </div>
+
+        {% elif dieta.status == 'aprovado' and dados_dieta and dados_dieta.refeicoes %}
+        <!-- APROVADO: EXIBE CONTEUDO -->
+        <div class="card">
+            <h2>&#127858; Meu Plano Alimentar</h2>
+            <p style="color: #8B949E; font-size: 13px; margin-bottom: 5px;">Siga as refeições e quantidades recomendadas pelo seu professor.</p>
+
+            <div class="info-row">
+                {% if dados_dieta.objetivo %}
+                <span class="info-badge"><strong>Objetivo:</strong> {{ dados_dieta.objetivo }}</span>
+                {% endif %}
+                {% if dados_dieta.calorias_alvo %}
+                <span class="info-badge"><strong>Meta calórica:</strong> {{ dados_dieta.calorias_alvo }} kcal/dia</span>
+                {% endif %}
+                {% if dados_dieta.restricoes %}
+                <span class="info-badge"><strong>Restrições:</strong> {{ dados_dieta.restricoes }}</span>
+                {% endif %}
+            </div>
+
+            <div class="macro-grid">
+                <div class="macro-card kcal">
+                    <div class="valor">{{ dados_dieta.macros.kcal if dados_dieta.macros else '--' }}</div>
+                    <div class="rotulo">Kcal</div>
+                </div>
+                <div class="macro-card proteina">
+                    <div class="valor">{{ dados_dieta.macros.proteina if dados_dieta.macros else '--' }}</div>
+                    <div class="rotulo">Proteína (g)</div>
+                </div>
+                <div class="macro-card carb">
+                    <div class="valor">{{ dados_dieta.macros.carboidrato if dados_dieta.macros else '--' }}</div>
+                    <div class="rotulo">Carboidrato (g)</div>
+                </div>
+                <div class="macro-card gordura">
+                    <div class="valor">{{ dados_dieta.macros.gordura if dados_dieta.macros else '--' }}</div>
+                    <div class="rotulo">Gordura (g)</div>
+                </div>
+            </div>
+
+            {% for ref in dados_dieta.refeicoes %}
+            <div class="refeicao-card">
+                <div class="refeicao-header">
+                    <span class="refeicao-nome">{{ ref.nome }}</span>
+                    <span class="refeicao-horario">&#128338; {{ ref.horario }}</span>
+                </div>
+                {% if ref.alimentos and ref.alimentos|length > 0 %}
+                <table>
+                    <thead><tr><th>Alimento</th><th>Quantidade</th><th>Observação</th></tr></thead>
+                    <tbody>
+                        {% for a in ref.alimentos %}
+                        <tr>
+                            <td>{{ a.alimento }}</td>
+                            <td>{{ a.quantidade }}</td>
+                            <td>{{ a.observacao if a.observacao else '-' }}</td>
+                        </tr>
+                        {% if a.substitutos and a.substitutos|length > 0 %}
+                        <tr class="sub-row">
+                            <td colspan="3">
+                                <span class="sub-label">Opções de substituição:</span>
+                                {% for s in a.substitutos %}
+                                <span class="sub-badge">{{ s.item }} ({{ s.quantidade }})</span>
+                                {% endfor %}
+                            </td>
+                        </tr>
+                        {% endif %}
+                        {% endfor %}
+                    </tbody>
+                </table>
+                {% else %}
+                <p style="color: #8B949E; font-size: 13px; font-style: italic;">Nenhum alimento cadastrado nesta refeição.</p>
+                {% endif %}
+            </div>
+            {% endfor %}
+
+            <p style="text-align: center; color: #555; font-size: 12px; margin-top: 20px;">
+                &#169; IRONIQ &mdash; Plano aprovado em {{ dieta.data_atualizacao if dieta else '' }}
+            </p>
+        </div>
+
+        {% else %}
+        <!-- APROVADO SEM CONTEUDO AINDA -->
+        <div class="card">
+            <div class="empty-state">
+                <div class="icon">&#127858;</div>
+                <h3>Plano em desenvolvimento</h3>
+                <p>Seu personal trainer já aprovou sua solicitação e está montando as refeições. Volte em breve.</p>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feed da Consultoria - IRONIQ</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', sans-serif; background: #0E1111; color: #E4E7EB; min-height: 100vh; }
+        body::before { content: ''; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(ellipse at 20% 50%, rgba(204, 255, 0, 0.06) 0%, transparent 50%), radial-gradient(ellipse at 80% 20%, rgba(204, 255, 0, 0.04) 0%, transparent 50%); pointer-events: none; z-index: -1; }
+        .top-logo { text-align: center; padding: 20px 0 12px; background: rgba(17, 18, 24, 0.85); backdrop-filter: blur(15px); border-bottom: 1px solid rgba(204, 255, 0, 0.1); position: relative; z-index: 1; }
+        .top-logo img { max-width: 100%; max-height: 40px; width: auto; display: inline-block; }
+        .page { max-width: 800px; margin: 0 auto; padding: 24px 20px 40px; }
+        .header-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 12px; }
+        .header-bar h1 { color: #E4E7EB; text-transform: uppercase; letter-spacing: 2px; text-shadow: 0 0 10px rgba(204, 255, 0, 0.4); font-size: 20px; }
+        .header-bar .btn-voltar { display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; color: #8B949E; text-decoration: none; font-weight: 600; font-size: 13px; clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); border: 1px solid rgba(204, 255, 0, 0.3); background: linear-gradient(135deg, #0a0b14, #111218); box-shadow: 0 0 8px rgba(204, 255, 0, 0.3); transition: all 0.3s; }
+        .header-bar .btn-voltar:hover { color: #CCFF00; }
+        .post-form-card { background: rgba(17, 18, 24, 0.85); backdrop-filter: blur(15px); border: 1px solid rgba(204, 255, 0, 0.08); clip-path: polygon(15px 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%, 0 15px); padding: 24px; margin-bottom: 24px; box-shadow: 0 4px 20px rgba(0,0,0,0.3); }
+        .post-form-card textarea { width: 100%; min-height: 90px; padding: 14px; background: #0a0b14; border: 1px solid rgba(204, 255, 0, 0.12); color: #E4E7EB; font-size: 14px; font-family: inherit; clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px); outline: none; resize: vertical; transition: border 0.3s; margin-bottom: 12px; }
+        .post-form-card textarea:focus { border-color: rgba(204, 255, 0, 0.35); box-shadow: 0 0 12px rgba(204, 255, 0, 0.1); }
+        .post-form-card textarea::placeholder { color: #555; }
+        .post-form-actions { display: flex; align-items: center; gap: 12px; }
+        .post-form-actions .file-label { padding: 8px 14px; background: rgba(255,255,255,0.03); border: 1px solid rgba(204, 255, 0, 0.15); color: #8B949E; font-size: 12px; cursor: pointer; clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px); transition: all 0.2s; display: inline-flex; align-items: center; gap: 6px; }
+        .post-form-actions .file-label:hover { border-color: #CCFF00; color: #CCFF00; }
+        .post-form-actions input[type="file"] { display: none; }
+        .btn-postar { padding: 10px 28px; background: linear-gradient(135deg, #0a0b14, #111218); border: 1px solid rgba(204, 255, 0, 0.35); color: #CCFF00; font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: 1.5px; clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px); cursor: pointer; box-shadow: 0 0 10px rgba(204, 255, 0, 0.2); transition: all 0.3s; margin-left: auto; }
+        .btn-postar:hover { box-shadow: 0 0 25px rgba(204, 255, 0, 0.4); transform: translateY(-2px); }
+        .feed-layout { display: flex; gap: 24px; align-items: flex-start; }
+        .feed-main { flex: 1; min-width: 0; }
+        .feed-side { width: 220px; min-width: 220px; }
+        .stats-card { background: rgba(17, 18, 24, 0.85); backdrop-filter: blur(15px); border: 1px solid rgba(204, 255, 0, 0.08); clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px); padding: 20px; text-align: center; position: sticky; top: 20px; }
+        .stats-card .numero { font-size: 36px; font-weight: 800; color: #CCFF00; line-height: 1.2; }
+        .stats-card .rotulo { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #8B949E; margin-top: 4px; }
+        .post-card { background: rgba(17, 18, 24, 0.85); backdrop-filter: blur(15px); border: 1px solid rgba(204, 255, 0, 0.06); clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px); padding: 20px; margin-bottom: 16px; box-shadow: 0 2px 12px rgba(0,0,0,0.2); transition: border-color 0.3s; }
+        .post-card:hover { border-color: rgba(204, 255, 0, 0.15); }
+        .post-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+        .post-data { font-size: 11px; color: #666; text-transform: uppercase; letter-spacing: 0.5px; }
+        .post-conteudo { font-size: 14px; line-height: 1.6; color: #D0D5E0; white-space: pre-wrap; }
+        .post-imagem { margin-top: 12px; }
+        .post-imagem img { max-width: 100%; max-height: 400px; border-radius: 8px; border: 1px solid rgba(204, 255, 0, 0.08); }
+        .btn-excluir-post { background: none; border: 1px solid rgba(139,58,58,0.3); color: #8B3A3A; font-size: 11px; padding: 4px 10px; cursor: pointer; clip-path: polygon(4px 0, 100% 0, 100% calc(100% - 4px), calc(100% - 4px) 100%, 0 100%, 0 4px); transition: all 0.2s; }
+        .btn-excluir-post:hover { background: rgba(139,58,58,0.15); border-color: #FF6B6B; color: #FF6B6B; }
+        .empty-feed { text-align: center; padding: 40px 20px; color: #444; }
+        .empty-feed .icon { font-size: 48px; margin-bottom: 10px; opacity: 0.3; }
+        .empty-feed p { font-size: 13px; }
+        @media (max-width: 700px) { .feed-layout { flex-direction: column-reverse; } .feed-side { width: 100%; min-width: 0; } .stats-card { position: static; } .post-form-card { padding: 16px; } .header-bar h1 { font-size: 16px; } }
+    </style>
+    <link rel="stylesheet" href="/static/global.css">
+</head>
+<body>
+<div class="top-logo"><img src="/static/logo.svg" alt="IRONIQ"></div>
+<div class="page">
+    <div class="header-bar">
+        <h1>📢 Feed da Consultoria</h1>
+        <a href="{{ url_for('painel_personal') }}" class="btn-voltar">⬅ Voltar</a>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    {% for cat, msg in messages %}
+    <div style="padding:12px 16px;margin-bottom:16px;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);{% if cat=='sucesso' %}background:rgba(0,243,255,0.15);border:1px solid rgba(0,243,255,0.3);color:#CCFF00;{% else %}background:rgba(139,58,58,0.3);border:1px solid rgba(139,58,58,0.5);color:#FF6B6B;{% endif %}">{{ msg }}</div>
+    {% endfor %}
+    {% endif %}
+    {% endwith %}
+
+    <div class="feed-layout">
+        <div class="feed-main">
+            <div class="post-form-card">
+                <form method="POST" action="{{ url_for('criar_post') }}" enctype="multipart/form-data">
+                    <textarea name="conteudo" placeholder="O que quer compartilhar com seus alunos hoje, Coach?" required></textarea>
+                    <div class="post-form-actions">
+                        <label class="file-label">
+                            📎 <span id="file-name">Anexar imagem</span>
+                            <input type="file" name="imagem_post" accept="image/*" onchange="document.getElementById('file-name').textContent=this.files[0]?this.files[0].name:'Anexar imagem'">
+                        </label>
+                        <button type="submit" class="btn-postar">Postar</button>
+                    </div>
+                </form>
+            </div>
+
+            {% if posts %}
+            {% for p in posts %}
+            <div class="post-card">
+                <div class="post-header">
+                    <span class="post-data">{{ p.data_criacao }}</span>
+                    <form method="POST" action="{{ url_for('excluir_post', post_id=p.id) }}" onsubmit="return confirm('Excluir este post?')">
+                        <button type="submit" class="btn-excluir-post">✕ Excluir</button>
+                    </form>
+                </div>
+                <div class="post-conteudo">{{ p.conteudo }}</div>
+                {% if p.imagem_post %}
+                {% set img = '/' + p.imagem_post if not p.imagem_post.startswith('/') else p.imagem_post %}
+                <div class="post-imagem"><img src="{{ img }}" alt="Post image"></div>
+                {% endif %}
+            </div>
+            {% endfor %}
+            {% else %}
+            <div class="empty-feed">
+                <div class="icon">📢</div>
+                <p>Nenhum post ainda. Publique o primeiro aviso para seus alunos!</p>
+            </div>
+            {% endif %}
+        </div>
+
+        <aside class="feed-side">
+            <div class="stats-card">
+                <div class="numero">{{ qtd_alunos }}</div>
+                <div class="rotulo">Alunos Ativos</div>
+                <p style="color:#555;font-size:11px;margin-top:8px;">vão receber suas mensagens</p>
+            </div>
+        </aside>
+    </div>
+</div>
+</body>
+</html>

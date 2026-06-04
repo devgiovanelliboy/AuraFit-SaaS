@@ -3,17 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chat - AuraFit</title>
+    <title>Chat - IRONIQ</title>
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: #050505;
-            color: #E0E0E0;
+            background: #0E1111;
+            color: #E4E7EB;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
+            overflow: hidden;
+            height: 100vh;
         }
 
         body::before {
@@ -22,50 +25,46 @@
             top: 0; left: 0;
             width: 100%; height: 100%;
             background:
-                radial-gradient(ellipse at 20% 50%, rgba(158, 133, 103, 0.06) 0%, transparent 50%),
-                radial-gradient(ellipse at 80% 20%, rgba(158, 133, 103, 0.04) 0%, transparent 50%);
+                radial-gradient(ellipse at 20% 50%, rgba(204, 255, 0, 0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(204, 255, 0, 0.04) 0%, transparent 50%);
             pointer-events: none;
             z-index: 0;
         }
 
-        .navbar {
-            position: sticky;
-            top: 0;
+        .top-logo {
+            text-align: center;
+            padding: 12px 0;
+            background: rgba(17, 18, 24, 0.85);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(204, 255, 0, 0.1);
+            position: relative;
             z-index: 100;
-            background: #151515;
+            flex-shrink: 0;
+        }
+        .top-logo img {
+            max-width: 100%;
+            max-height: 32px;
+            width: auto;
+            display: inline-block;
+        }
+
+        .navbar {
+            position: relative;
+            z-index: 100;
+            background: rgba(17, 18, 24, 0.85);
             backdrop-filter: blur(20px);
-            border-bottom: 1px solid rgba(158, 133, 103, 0.1);
+            border-bottom: 1px solid rgba(204, 255, 0, 0.1);
             padding: 0 24px;
+            flex-shrink: 0;
         }
 
         .navbar-inner {
-            max-width: 800px;
+            max-width: 100%;
             margin: 0 auto;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            height: 64px;
-        }
-
-        .brand-logo {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            color: #9E8567;
-            font-weight: 800;
-            font-size: 20px;
-            text-decoration: none;
-            letter-spacing: 1px;
-        }
-
-        .brand-logo .logo-icon {
-            width: 36px; height: 36px;
-            background: linear-gradient(135deg, #9E8567, #7A6A4F);
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 18px;
+            height: 56px;
         }
 
         .btn-voltar {
@@ -73,143 +72,344 @@
             align-items: center;
             gap: 6px;
             padding: 8px 16px;
-            background: #1a1a1a;
-            color: #A0A0A0;
+            color: #8B949E;
             text-decoration: none;
             font-weight: 600;
             font-size: 13px;
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            border-radius: 8px;
+            clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+            border: 1px solid rgba(204, 255, 0, 0.3);
+            background: linear-gradient(135deg, #0a0b14, #111218);
+            box-shadow: 0 0 8px rgba(204, 255, 0, 0.3), inset 0 0 4px rgba(204, 255, 0, 0.1);
             transition: all 0.3s;
         }
+        .btn-voltar:hover { color: #CCFF00; }
 
-        .btn-voltar:hover {
-            border-color: rgba(158, 133, 103, 0.3);
-            color: #9E8567;
-        }
-
-        .page {
+        .chat-app {
             position: relative;
             z-index: 1;
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 24px;
             flex: 1;
             display: flex;
-            flex-direction: column;
-            width: 100%;
+            overflow: hidden;
+            min-height: 0;
         }
 
-        .chat-header {
-            margin-bottom: 16px;
-        }
-
-        .chat-header h1 {
-            font-size: 20px;
-            font-weight: 800;
-            color: #F5F5F5;
-        }
-
-        .chat-header h1 span { color: #9E8567; }
-        .chat-header p { color: #A0A0A0; font-size: 13px; margin-top: 2px; }
-
-        .chat-card {
-            background: #151515;
-            backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            border-radius: 16px;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
-            flex: 1;
+        /* ============ SIDEBAR ============ */
+        .sidebar {
+            width: 300px;
+            min-width: 300px;
+            background: rgba(13, 14, 20, 0.95);
+            border-right: 1px solid rgba(204, 255, 0, 0.08);
             display: flex;
             flex-direction: column;
             overflow: hidden;
         }
 
-        .messages-area {
+        .sidebar-header {
+            padding: 16px 18px 12px;
+            border-bottom: 1px solid rgba(204, 255, 0, 0.06);
+            flex-shrink: 0;
+        }
+        .sidebar-header h3 {
+            font-size: 15px;
+            font-weight: 700;
+            color: #E4E7EB;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+        .sidebar-header h3 span { color: #CCFF00; }
+
+        .sidebar-search {
+            padding: 10px 18px;
+            flex-shrink: 0;
+        }
+        .sidebar-search input {
+            width: 100%;
+            padding: 10px 14px;
+            background: #0a0b14;
+            border: 1px solid rgba(204, 255, 0, 0.12);
+            color: #E4E7EB;
+            font-size: 13px;
+            outline: none;
+            clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+            transition: all 0.3s;
+        }
+        .sidebar-search input:focus {
+            border-color: rgba(204, 255, 0, 0.4);
+            box-shadow: 0 0 10px rgba(204, 255, 0, 0.15);
+        }
+        .sidebar-search input::placeholder { color: #555; }
+
+        .contacts-list {
             flex: 1;
-            padding: 20px;
             overflow-y: auto;
+            padding: 6px 0;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 18px;
+            cursor: pointer;
+            transition: all 0.25s;
+            border-left: 3px solid transparent;
+        }
+        .contact-item:hover {
+            background: rgba(204, 255, 0, 0.04);
+            border-left-color: rgba(204, 255, 0, 0.2);
+        }
+        .contact-item.active {
+            background: rgba(204, 255, 0, 0.08);
+            border-left-color: #CCFF00;
+        }
+
+        .contact-avatar {
+            width: 42px;
+            height: 42px;
+            min-width: 42px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #0a0b14, #1a1a2e);
+            border: 2px solid rgba(204, 255, 0, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+            color: #CCFF00;
+            text-transform: uppercase;
+            position: relative;
+            box-shadow: 0 0 8px rgba(204, 255, 0, 0.1);
+            overflow: hidden;
+        }
+        .contact-avatar-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .contact-item.active .contact-avatar {
+            border-color: #CCFF00;
+            box-shadow: 0 0 12px rgba(204, 255, 0, 0.25);
+        }
+
+        .status-dot {
+            position: absolute;
+            bottom: -1px;
+            right: -1px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            border: 2px solid #0d0e14;
+        }
+        .status-dot.online { background: #CCFF00; box-shadow: 0 0 6px rgba(204, 255, 0, 0.6); }
+        .status-dot.offline { background: #555; }
+
+        .contact-info {
+            flex: 1;
+            min-width: 0;
+        }
+        .contact-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: #E4E7EB;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .contact-item.active .contact-name { color: #CCFF00; }
+        .contact-preview {
+            font-size: 12px;
+            color: #666;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-top: 1px;
+        }
+
+        /* ============ MAIN CHAT ============ */
+        .chat-main {
+            flex: 1;
             display: flex;
             flex-direction: column;
-            gap: 6px;
-            min-height: 300px;
-            max-height: 60vh;
-            background: #0a0a0a;
+            background: rgba(10, 11, 16, 0.9);
+            min-width: 0;
+        }
+
+        .chat-main-header {
+            padding: 14px 20px;
+            background: rgba(17, 18, 24, 0.85);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(204, 255, 0, 0.06);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-shrink: 0;
+        }
+
+        .chat-contact-avatar {
+            width: 40px;
+            height: 40px;
+            min-width: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #0a0b14, #1a1a2e);
+            border: 2px solid rgba(204, 255, 0, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 13px;
+            color: #CCFF00;
+            text-transform: uppercase;
+            box-shadow: 0 0 8px rgba(204, 255, 0, 0.1);
+        }
+
+        .chat-contact-info {
+            flex: 1;
+            min-width: 0;
+        }
+        .chat-contact-name {
+            font-size: 15px;
+            font-weight: 700;
+            color: #E4E7EB;
+        }
+        .chat-contact-status {
+            font-size: 12px;
+            color: #666;
+            margin-top: 1px;
+        }
+        .chat-contact-status.online { color: #CCFF00; }
+
+        .btn-perfil-header {
+            width: 36px;
+            height: 36px;
+            min-width: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #0a0b14, #111218);
+            border: 1px solid rgba(204, 255, 0, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            text-decoration: none;
+            color: #8B949E;
+            transition: all 0.3s;
+            margin-left: 8px;
+        }
+        .btn-perfil-header:hover {
+            border-color: #CCFF00;
+            color: #CCFF00;
+            box-shadow: 0 0 12px rgba(204, 255, 0, 0.25);
+        }
+
+        .messages-area {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            scroll-behavior: smooth;
         }
 
         .messages-area:empty::after {
             content: 'Nenhuma mensagem ainda. Envie uma mensagem para iniciar o chat!';
-            color: #555;
+            color: #444;
             font-style: italic;
             text-align: center;
-            padding: 40px 20px;
+            padding: 60px 20px;
+            font-size: 13px;
         }
 
         .msg {
             max-width: 80%;
-            padding: 8px 14px;
-            border-radius: 12px;
             font-size: 14px;
             line-height: 1.5;
-            word-wrap: break-word;
-            animation: fadeIn 0.2s ease;
+            animation: msgFadeIn 0.2s ease;
             display: flex;
-            flex-wrap: wrap;
-            align-items: baseline;
-            gap: 4px;
-            position: relative;
+            align-items: flex-end;
+            gap: 8px;
         }
 
         .msg.mine {
             align-self: flex-end;
-            background: #9E8567;
-            color: #000000;
-            border-bottom-right-radius: 4px;
+            flex-direction: row-reverse;
         }
 
         .msg.theirs {
             align-self: flex-start;
-            background: #2a2a2a;
-            color: #E0E0E0;
-            border-bottom-left-radius: 4px;
+            flex-direction: row;
         }
 
-        .msg .timestamp {
-            font-size: 0.7rem;
-            opacity: 0.7;
-            margin-left: auto;
-            white-space: nowrap;
-            align-self: flex-end;
+        .msg-bubble {
+            padding: 12px 16px 10px;
+            word-wrap: break-word;
+            position: relative;
+            max-width: 100%;
+        }
+        .msg-avatar {
+            flex-shrink: 0;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        .msg-avatar.initials {
+            flex-shrink: 0;
+        }
+        .msg.mine .msg-bubble {
+            background: #1F2323;
+            color: #E8EAED;
+            border-radius: 16px 16px 4px 16px;
+            border: 1px solid #2A2E2E;
+        }
+        .msg.theirs .msg-bubble {
+            background: #1A1D1D;
+            color: #E8EAED;
+            border-radius: 16px 16px 16px 4px;
+            border: 1px solid #2A2E2E;
+        }
+
+        .msg .msg-text {
+            font-size: 14px;
+            line-height: 1.5;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .msg .msg-time {
+            font-size: 10px;
+            opacity: 0.55;
+            margin-top: 6px;
+            text-align: right;
+            letter-spacing: 0.3px;
             line-height: 1;
+            clear: both;
         }
 
-        .msg.mine .timestamp {
-            color: #000000;
-        }
+        .msg.mine .msg-time { color: #9AA0A6; }
+        .msg.theirs .msg-time { color: #6B7280; }
 
-        .msg.theirs .timestamp {
-            color: #A0A0A0;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(4px); }
+        @keyframes msgFadeIn {
+            from { opacity: 0; transform: translateY(6px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
+        /* Input Area */
         .input-area {
-            background: #151515;
-            padding: 15px 20px;
+            padding: 14px 20px;
+            background: rgba(17, 18, 24, 0.9);
+            backdrop-filter: blur(15px);
+            border-top: 1px solid rgba(204, 255, 0, 0.06);
             display: flex;
             gap: 10px;
             align-items: flex-end;
-            border-top: 1px solid rgba(255, 255, 255, 0.04);
+            flex-shrink: 0;
         }
 
         #msg-input {
             flex: 1;
-            background: #050505;
-            color: #E0E0E0;
-            border: none;
+            background: #0a0b14;
+            color: #E4E7EB;
+            border: 1px solid rgba(204, 255, 0, 0.12);
             border-radius: 20px;
             padding: 12px 18px;
             font-size: 14px;
@@ -217,73 +417,90 @@
             resize: none;
             outline: none;
             line-height: 1.4;
-            max-height: 120px;
+            max-height: 100px;
+            transition: all 0.3s;
         }
-
-        #msg-input::placeholder {
-            color: #666;
-        }
-
+        #msg-input::placeholder { color: #555; }
         #msg-input:focus {
-            box-shadow: inset 0 0 0 1px rgba(158, 133, 103, 0.3);
+            border-color: rgba(204, 255, 0, 0.35);
+            box-shadow: 0 0 12px rgba(204, 255, 0, 0.12);
         }
 
         #btn-send {
-            background: #9E8567;
-            color: #000000;
-            border: none;
-            border-radius: 20px;
-            padding: 12px 24px;
-            font-weight: 700;
-            font-size: 14px;
+            width: 44px;
+            height: 44px;
+            min-width: 44px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #0a0b14, #111218);
+            border: 1px solid rgba(204, 255, 0, 0.3);
+            color: #CCFF00;
+            font-size: 18px;
             cursor: pointer;
-            transition: all 0.2s;
-            white-space: nowrap;
-            font-family: inherit;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 8px rgba(204, 255, 0, 0.3), inset 0 0 4px rgba(204, 255, 0, 0.1);
+            transition: all 0.3s;
+            flex-shrink: 0;
         }
-
         #btn-send:hover {
-            background: #B09878;
-            transform: translateY(-1px);
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(204, 255, 0, 0.4);
         }
-
         #btn-send:disabled {
-            background: #555;
-            color: #888;
+            opacity: 0.4;
             cursor: not-allowed;
             transform: none;
         }
 
-        .typing {
-            padding: 4px 20px 8px;
-            font-size: 12px;
-            color: #666;
-            font-style: italic;
-            min-height: 20px;
-            background: #0a0a0a;
+        /* Empty state quando não há contato selecionado */
+        .empty-chat {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            color: #444;
+            text-align: center;
+            padding: 40px;
+        }
+        .empty-chat .icon { font-size: 56px; opacity: 0.3; }
+        .empty-chat h3 { font-size: 18px; color: #555; text-transform: uppercase; letter-spacing: 1.5px; }
+        .empty-chat p { font-size: 13px; color: #444; }
+
+        /* Scrollbar */
+        .messages-area::-webkit-scrollbar,
+        .contacts-list::-webkit-scrollbar { width: 4px; }
+        .messages-area::-webkit-scrollbar-track,
+        .contacts-list::-webkit-scrollbar-track { background: transparent; }
+        .messages-area::-webkit-scrollbar-thumb,
+        .contacts-list::-webkit-scrollbar-thumb { background: rgba(204, 255, 0, 0.2); border-radius: 2px; }
+
+        @media (max-width: 768px) {
+            .sidebar { width: 220px; min-width: 220px; }
+            .msg { max-width: 85%; }
+            .navbar { padding: 0 16px; }
+            .navbar-inner { height: 50px; }
+            .contact-avatar { width: 36px; height: 36px; min-width: 36px; font-size: 12px; }
+            .contact-name { font-size: 13px; }
+            .input-area { padding: 10px 14px; }
+            #msg-input { font-size: 13px; padding: 10px 14px; }
+            .messages-area { padding: 14px; }
         }
 
-        @media (max-width: 600px) {
-            .page { padding: 12px; }
-            .navbar-inner { height: 56px; }
-            .msg { max-width: 90%; }
-            .input-area { padding: 12px; }
-            #btn-send { padding: 12px 16px; font-size: 13px; }
-        }
-        .top-logo {
-            text-align: center;
-            padding: 20px 0 12px;
-            background: #151515;
-            backdrop-filter: blur(20px);
-            border-bottom: 1px solid rgba(158, 133, 103, 0.1);
-            position: relative;
-            z-index: 1;
-        }
-        .top-logo img {
-            max-width: 100%;
-            max-height: 40px;
-            width: auto;
-            display: inline-block;
+        @media (max-width: 480px) {
+            .sidebar { width: 60px; min-width: 60px; }
+            .sidebar-header h3, .sidebar-search, .contact-info { display: none; }
+            .contact-item { justify-content: center; padding: 12px 8px; }
+            .contact-avatar { width: 32px; height: 32px; min-width: 32px; font-size: 11px; }
+            .status-dot { width: 10px; height: 10px; }
+            .msg { max-width: 90%; padding: 8px 12px; font-size: 13px; }
+            .chat-contact-name { font-size: 13px; }
+            .chat-contact-avatar { width: 32px; height: 32px; min-width: 32px; font-size: 11px; }
+            .chat-main-header { padding: 10px 14px; }
+            .input-area { padding: 8px 10px; gap: 6px; }
+            #btn-send { width: 38px; height: 38px; min-width: 38px; font-size: 15px; }
         }
     </style>
     <link rel="stylesheet" href="/static/global.css">
@@ -291,123 +508,440 @@
 <body>
 
     <div class="top-logo">
-        <img src="/static/logo.svg" alt="AuraFit">
+        <img src="/static/logo.svg" alt="IRONIQ">
     </div>
 
     <nav class="navbar">
         <div class="navbar-inner">
-            <a href="/" class="brand-logo">
-                <div class="logo-icon">💪</div>
-                AuraFit
-            </a>
             <a href="javascript:history.back()" class="btn-voltar">⬅ Voltar</a>
+            {% if current_user and current_user.foto_perfil %}
+            {% set user_foto = '/' + current_user.foto_perfil if not current_user.foto_perfil.startswith('/') else current_user.foto_perfil %}
+            <img src="{{ user_foto }}" style="width:28px;height:28px;border-radius:50%;object-fit:cover;border:1px solid rgba(0,243,255,0.2);margin-left:auto;">
+            {% endif %}
         </div>
     </nav>
 
-    <div class="page">
-        <div class="chat-header">
-            <h1>💬 <span>{{ outro.nome }} {{ outro.sobrenome }}</span></h1>
-            <p>{{ outro.email }}</p>
-        </div>
-
-        <div class="chat-card">
-            <div class="messages-area" id="messages-area"></div>
-            <div class="typing" id="typing-indicator"></div>
-            <div class="input-area">
-                <textarea id="msg-input" rows="1" placeholder="Digite sua mensagem..." maxlength="1000"></textarea>
-                <button class="btn-send" id="btn-send">Enviar</button>
+    <div class="chat-app">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h3>💬 <span>Conversas</span></h3>
             </div>
-        </div>
+            <div class="sidebar-search">
+                <input type="text" id="search-contacts" placeholder="Pesquisar contato..." oninput="filterContacts(this.value)">
+            </div>
+            <div class="contacts-list" id="contacts-list">
+                {% for contato in contatos %}
+                {% set contato_foto = '/' + contato.foto_perfil if contato.foto_perfil and not contato.foto_perfil.startswith('/') else contato.foto_perfil %}
+                <div class="contact-item {% if contato.email == outro.email %}active{% endif %}"
+                     data-email="{{ contato.email }}"
+                     data-nome="{{ contato.nome }} {{ contato.sobrenome }}"
+                     onclick="selectContact('{{ contato.email }}', '{{ contato.nome }} {{ contato.sobrenome }}')">
+                    <div class="contact-avatar">
+                        {% if contato.foto_perfil %}
+                        <img src="{{ contato_foto }}" class="contact-avatar-img" alt="">
+                        {% else %}
+                        {{ contato.nome[:1] }}{{ contato.sobrenome[:1] }}
+                        {% endif %}
+                        <span class="status-dot {% if contato.email in online_users %}online{% else %}offline{% endif %}" id="dot-{{ contato.email }}"></span>
+                    </div>
+                    <div class="contact-info">
+                        <div class="contact-name">{{ contato.nome }} {{ contato.sobrenome }}</div>
+                        <div class="contact-preview" id="preview-{{ contato.email }}"></div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </aside>
+
+        <!-- Main -->
+        <main class="chat-main" id="chat-main">
+            {% if outro %}
+            <div class="chat-main-header" id="chat-header">
+                <div class="chat-contact-avatar" id="chat-contact-avatar">{{ outro.nome[:1] }}{{ outro.sobrenome[:1] }}</div>
+                <div class="chat-contact-info">
+                    <div class="chat-contact-name" id="chat-contact-name">{{ outro.nome }} {{ outro.sobrenome }}</div>
+                    <div class="chat-contact-status {% if outro.email in online_users %}online{% endif %}" id="chat-contact-status">
+                        {% if outro.email in online_users %}🟢 Online{% else %}⚫ Offline{% endif %}
+                    </div>
+                </div>
+                <a href="{{ url_for('ver_perfil', email=outro.email) }}" class="btn-perfil-header" title="Ver Perfil">👤</a>
+            </div>
+            <div class="messages-area" id="messages-area">
+                {% for m in mensagens_historico %}
+                {% set is_mine = m.remetente_email == session['usuario_logado'] %}
+                <div class="msg {{ 'mine' if is_mine else 'theirs' }}">
+                    {% if is_mine %}
+                        {% if current_user and current_user.foto_perfil %}
+                        {% set uf = '/' + current_user.foto_perfil if not current_user.foto_perfil.startswith('/') else current_user.foto_perfil %}
+                        <img src="{{ uf }}" class="msg-avatar" style="width:30px;height:30px;min-width:30px;border-radius:50%;object-fit:cover;">
+                        {% else %}
+                        <div class="msg-avatar initials" style="width:30px;height:30px;min-width:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0a0b14,#1a1a2e);border:1px solid rgba(0,243,255,0.15);font-size:11px;font-weight:700;color:#CCFF00;text-transform:uppercase;">{{ session['usuario_nome'][:1] }}{{ session['usuario_sobrenome'][:1] }}</div>
+                        {% endif %}
+                    {% else %}
+                        {% if outro.foto_perfil %}
+                        {% set of = '/' + outro.foto_perfil if not outro.foto_perfil.startswith('/') else outro.foto_perfil %}
+                        <img src="{{ of }}" class="msg-avatar" style="width:30px;height:30px;min-width:30px;border-radius:50%;object-fit:cover;">
+                        {% else %}
+                        <div class="msg-avatar initials" style="width:30px;height:30px;min-width:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0a0b14,#1a1a2e);border:1px solid rgba(0,243,255,0.15);font-size:11px;font-weight:700;color:#CCFF00;text-transform:uppercase;">{{ outro.nome[:1] }}{{ outro.sobrenome[:1] }}</div>
+                        {% endif %}
+                    {% endif %}
+                    <div class="msg-bubble">
+                        <div class="msg-text">{{ m.conteudo | replace('\n', '<br>') | safe }}</div>
+                        <div class="msg-time">{{ m.data_envio.split(' ')[1][:5] if m.data_envio else '' }}</div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            <div class="input-area">
+                <textarea id="msg-input" rows="1" placeholder="Digite sua mensagem..." maxlength="2000" oninput="autoResize(this)"></textarea>
+                <button id="btn-send" onclick="sendMessage()" title="Enviar">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                </button>
+            </div>
+            {% else %}
+            <div class="empty-chat">
+                <div class="icon">💬</div>
+                <h3>Selecione um contato</h3>
+                <p>Escolha uma conversa na lista ao lado para começar.</p>
+            </div>
+            {% endif %}
+        </main>
     </div>
 
     <script>
-        const emailOutro = '{{ outro.email }}';
-        const emailEu = '{{ session["usuario_logado"] }}';
+        // ====== SOCKET.IO CLIENT ======
+        const socket = io({ transports: ['websocket', 'polling'] });
+        const currentUserEmail = '{{ session["usuario_logado"] }}';
+        const currentUserName = '{{ session["usuario_nome"] }} {{ session["usuario_sobrenome"] }}';
+        let currentContactEmail = '{{ outro.email if outro else "" }}';
+        let currentContactName = '{{ (outro.nome + " " + outro.sobrenome) if outro else "" }}';
+        let ultimoId = {{ mensagens_historico[-1].id if mensagens_historico else 0 }};
+        let loadingHistory = false;
+
         const messagesArea = document.getElementById('messages-area');
         const msgInput = document.getElementById('msg-input');
         const btnSend = document.getElementById('btn-send');
-        let ultimoId = 0;
 
-        function scrollToBottom() {
-            messagesArea.scrollTop = messagesArea.scrollHeight;
+        // ====== AUTO-RESIZE TEXTAREA ======
+        function autoResize(el) {
+            el.style.height = 'auto';
+            el.style.height = Math.min(el.scrollHeight, 100) + 'px';
         }
 
-        function formatTime(dataStr) {
-            try {
-                const partes = dataStr.split(' ');
-                if (partes.length >= 2) return partes[1].slice(0, 5);
-                return dataStr;
-            } catch { return dataStr; }
+        // ====== SCROLL TO BOTTOM ======
+        function scrollToBottom(smooth) {
+            if (!messagesArea) return;
+            if (smooth) {
+                messagesArea.scrollTo({ top: messagesArea.scrollHeight, behavior: 'smooth' });
+            } else {
+                messagesArea.scrollTop = messagesArea.scrollHeight;
+            }
         }
 
-        function renderMessages(mensagens) {
+        // ====== FORMAT TIMESTAMP ======
+        function formatTime(timestamp) {
+            if (!timestamp) return '';
+            const partes = timestamp.split(' ');
+            if (partes.length >= 2) return partes[1].slice(0, 5);
+            return timestamp;
+        }
+
+        function formatDate(timestamp) {
+            if (!timestamp) return '';
+            const partes = timestamp.split(' ');
+            if (partes.length >= 2) {
+                const data = partes[0];
+                const hora = partes[1].slice(0, 5);
+                const hoje = new Date().toISOString().split('T')[0];
+                if (data === hoje) return hora;
+                const partesData = data.split('-');
+                if (partesData.length === 3) return `${partesData[2]}/${partesData[1]} ${hora}`;
+                return `${data} ${hora}`;
+            }
+            return timestamp;
+        }
+
+        // ====== RENDER MESSAGES ======
+        function getAvatarHtml(email, foto_perfil, nome, size) {
+            size = size || 32;
+            if (foto_perfil) {
+                return '<img src="' + foto_perfil + '" class="msg-avatar" style="width:' + size + 'px;height:' + size + 'px;min-width:' + size + 'px;border-radius:50%;object-fit:cover;">';
+            }
+            const iniciais = nome ? nome.split(' ').map(s => s[0]).join('').slice(0, 2).toUpperCase() : '??';
+            return '<div class="msg-avatar initials" style="width:' + size + 'px;height:' + size + 'px;min-width:' + size + 'px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0a0b14,#1a1a2e);border:1px solid rgba(0,243,255,0.15);font-size:11px;font-weight:700;color:#CCFF00;text-transform:uppercase;">' + iniciais + '</div>';
+        }
+
+        function renderMessages(mensagens, append) {
+            if (!messagesArea) return;
+            if (!append) messagesArea.innerHTML = '';
+
             let novoUltimoId = ultimoId;
             for (const m of mensagens) {
                 if (m.id > ultimoId) {
                     if (m.id > novoUltimoId) novoUltimoId = m.id;
                     const div = document.createElement('div');
-                    div.className = 'msg ' + (m.remetente_email === emailEu ? 'mine' : 'theirs');
-                    div.innerHTML = m.mensagem.replace(/\n/g, '<br>') + '<span class="timestamp">' + formatTime(m.data_envio) + '</span>';
+                    const isMine = m.remetente_email === currentUserEmail;
+                    div.className = 'msg ' + (isMine ? 'mine' : 'theirs');
+                    const senderNome = isMine ? currentUserName : currentContactName;
+                    div.innerHTML = getAvatarHtml(m.remetente_email, m.foto_perfil, senderNome, 30) +
+                        '<div class="msg-bubble">' +
+                        '<div class="msg-text">' + (m.conteudo || m.mensagem || '').replace(/\n/g, '<br>') + '</div>' +
+                        '<div class="msg-time">' + formatDate(m.data_envio) + '</div>' +
+                        '</div>';
                     messagesArea.appendChild(div);
                 }
             }
             if (novoUltimoId > ultimoId) {
                 ultimoId = novoUltimoId;
-                scrollToBottom();
+                scrollToBottom(true);
             }
         }
 
-        function buscarMensagens() {
-            fetch('/api/mensagens/' + emailOutro)
+        // ====== LOAD HISTORY ======
+        function loadHistory(email, append) {
+            if (!email) return;
+            loadingHistory = true;
+
+            fetch('/api/mensagens_chat/' + encodeURIComponent(email))
                 .then(r => r.json())
                 .then(data => {
-                    if (Array.isArray(data)) renderMessages(data);
+                    renderMessages(data, append);
                 })
-                .catch(() => {});
+                .catch(() => {})
+                .finally(() => {
+                    loadingHistory = false;
+                    scrollToBottom(false);
+                });
         }
 
-        function enviarMensagem() {
-            const texto = msgInput.value.trim();
+        // ====== SELECT CONTACT ======
+        function selectContact(email, nome) {
+            if (email === currentContactEmail) return;
+
+            // Update URL
+            const url = '/chat/' + encodeURIComponent(email);
+            history.pushState({ email: email, nome: nome }, '', url);
+
+            // Update current
+            currentContactEmail = email;
+            currentContactName = nome;
+            ultimoId = 0;
+
+            // Update sidebar
+            document.querySelectorAll('.contact-item').forEach(el => {
+                el.classList.toggle('active', el.dataset.email === email);
+            });
+
+            // Update header
+            const header = document.getElementById('chat-header');
+            const emptyChat = document.querySelector('.empty-chat');
+            if (header) {
+                const avatar = document.getElementById('chat-contact-avatar');
+                const nameEl = document.getElementById('chat-contact-name');
+                const statusEl = document.getElementById('chat-contact-status');
+                if (avatar) {
+                    const iniciais = nome.split(' ').map(s => s[0]).join('').slice(0, 2).toUpperCase();
+                    avatar.textContent = iniciais;
+                }
+                if (nameEl) nameEl.textContent = nome;
+
+                // Update status
+                const dot = document.getElementById('dot-' + email);
+                if (statusEl) {
+                    const isOnline = dot && dot.classList.contains('online');
+                    statusEl.textContent = isOnline ? '🟢 Online' : '⚫ Offline';
+                    statusEl.className = 'chat-contact-status' + (isOnline ? ' online' : '');
+                }
+            }
+            if (emptyChat) emptyChat.remove();
+
+            // Ensure main area has messages-area
+            const main = document.getElementById('chat-main');
+            let ma = document.getElementById('messages-area');
+            if (!ma) {
+                main.innerHTML = `
+                    <div class="chat-main-header" id="chat-header">
+                        <div class="chat-contact-avatar" id="chat-contact-avatar">${nome.split(' ').map(s => s[0]).join('').slice(0, 2).toUpperCase()}</div>
+                        <div class="chat-contact-info">
+                            <div class="chat-contact-name" id="chat-contact-name">${nome}</div>
+                            <div class="chat-contact-status" id="chat-contact-status">⚫ Offline</div>
+                        </div>
+                    </div>
+            <div class="messages-area" id="messages-area">
+                {% for m in mensagens_historico %}
+                {% set is_mine = m.remetente_email == session['usuario_logado'] %}
+                <div class="msg {{ 'mine' if is_mine else 'theirs' }}">
+                    {% if is_mine %}
+                        {% if current_user and current_user.foto_perfil %}
+                        {% set uf = '/' + current_user.foto_perfil if not current_user.foto_perfil.startswith('/') else current_user.foto_perfil %}
+                        <img src="{{ uf }}" class="msg-avatar" style="width:30px;height:30px;min-width:30px;border-radius:50%;object-fit:cover;">
+                        {% else %}
+                        <div class="msg-avatar initials" style="width:30px;height:30px;min-width:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0a0b14,#1a1a2e);border:1px solid rgba(0,243,255,0.15);font-size:11px;font-weight:700;color:#CCFF00;text-transform:uppercase;">{{ session['usuario_nome'][:1] }}{{ session['usuario_sobrenome'][:1] }}</div>
+                        {% endif %}
+                    {% else %}
+                        {% if outro.foto_perfil %}
+                        {% set of = '/' + outro.foto_perfil if not outro.foto_perfil.startswith('/') else outro.foto_perfil %}
+                        <img src="{{ of }}" class="msg-avatar" style="width:30px;height:30px;min-width:30px;border-radius:50%;object-fit:cover;">
+                        {% else %}
+                        <div class="msg-avatar initials" style="width:30px;height:30px;min-width:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0a0b14,#1a1a2e);border:1px solid rgba(0,243,255,0.15);font-size:11px;font-weight:700;color:#CCFF00;text-transform:uppercase;">{{ outro.nome[:1] }}{{ outro.sobrenome[:1] }}</div>
+                        {% endif %}
+                    {% endif %}
+                    <div class="msg-bubble">
+                        <div class="msg-text">{{ m.conteudo | replace('\n', '<br>') | safe }}</div>
+                        <div class="msg-time">{{ m.data_envio.split(' ')[1][:5] if m.data_envio else '' }}</div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+                    <div class="input-area">
+                        <textarea id="msg-input" rows="1" placeholder="Digite sua mensagem..." maxlength="2000" oninput="autoResize(this)"></textarea>
+                        <button id="btn-send" onclick="sendMessage()" title="Enviar">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                        </button>
+                    </div>
+                `;
+                // Re-bind references
+                window.messagesArea = document.getElementById('messages-area');
+                window.msgInput = document.getElementById('msg-input');
+                window.btnSend = document.getElementById('btn-send');
+            }
+
+            // Re-bind references
+            window.messagesArea = document.getElementById('messages-area') || window.messagesArea;
+            window.msgInput = document.getElementById('msg-input') || window.msgInput;
+            window.btnSend = document.getElementById('btn-send') || window.btnSend;
+
+            // Load history
+            loadHistory(email);
+        }
+
+        // ====== SEND MESSAGE ======
+        function sendMessage() {
+            const input = document.getElementById('msg-input') || msgInput;
+            const sendBtn = document.getElementById('btn-send') || btnSend;
+            if (!input || !currentContactEmail) return;
+
+            const texto = input.value.trim();
             if (!texto) return;
 
-            btnSend.disabled = true;
-            btnSend.textContent = '...';
+            sendBtn.disabled = true;
 
-            fetch('/api/enviar_mensagem', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ destinatario: emailOutro, mensagem: texto })
-            })
-            .then(r => r.json())
-            .then(data => {
-                if (data.ok) {
-                    msgInput.value = '';
-                    msgInput.style.height = 'auto';
-                    buscarMensagens();
+            socket.emit('send_message', {
+                destinatario: currentContactEmail,
+                mensagem: texto
+            });
+
+            input.value = '';
+            input.style.height = 'auto';
+            sendBtn.disabled = false;
+        }
+
+        // ====== SOCKETIO EVENTS ======
+        socket.on('connect', function() {
+            console.log('Socket conectado');
+        });
+
+        socket.on('new_message', function(data) {
+            // Only render if it's for the current conversation
+            if (data.remetente_email === currentContactEmail || data.remetente_email === currentUserEmail) {
+                const ma = document.getElementById('messages-area');
+                if (!ma) return;
+
+                if (data.id > ultimoId) {
+                    ultimoId = data.id;
+                    const div = document.createElement('div');
+                    const isMine = data.remetente_email === currentUserEmail;
+                    div.className = 'msg ' + (isMine ? 'mine' : 'theirs');
+                    const senderNome = isMine ? currentUserName : currentContactName;
+                    div.innerHTML = getAvatarHtml(data.remetente_email, data.foto_perfil, senderNome, 30) +
+                        '<div class="msg-bubble">' +
+                        '<div class="msg-text">' + (data.conteudo || '').replace(/\n/g, '<br>') + '</div>' +
+                        '<div class="msg-time">' + formatDate(data.data_envio) + '</div>' +
+                        '</div>';
+                    ma.appendChild(div);
+                    scrollToBottom(true);
                 }
-            })
-            .finally(() => {
-                btnSend.disabled = false;
-                btnSend.textContent = 'Enviar';
+            }
+
+            // Update sidebar preview
+            const preview = document.getElementById('preview-' + data.remetente_email);
+            if (preview) {
+                preview.textContent = (data.conteudo || '').length > 40 ? (data.conteudo || '').slice(0, 40) + '...' : (data.conteudo || '');
+            }
+        });
+
+        socket.on('message_error', function(data) {
+            console.error('Erro ao enviar mensagem:', data.erro);
+        });
+
+        // ====== ONLINE / OFFLINE STATUS ======
+        function updateContactStatus(email, online) {
+            // Sidebar status dot
+            const dot = document.getElementById('dot-' + email);
+            if (dot) {
+                dot.className = 'status-dot ' + (online ? 'online' : 'offline');
+            }
+            // Chat header status
+            if (email === currentContactEmail) {
+                const statusEl = document.getElementById('chat-contact-status');
+                if (statusEl) {
+                    statusEl.textContent = online ? '🟢 Online' : '⚫ Offline';
+                    statusEl.className = 'chat-contact-status' + (online ? ' online' : '');
+                }
+            }
+        }
+
+        socket.on('user_online', function(data) {
+            updateContactStatus(data.email, true);
+        });
+
+        socket.on('user_offline', function(data) {
+            updateContactStatus(data.email, false);
+        });
+
+        socket.on('disconnect', function() {
+            console.log('Socket desconectado');
+        });
+
+        // ====== KEYBOARD SHORTCUTS ======
+        document.addEventListener('keydown', function(e) {
+            const input = document.getElementById('msg-input');
+            if (input && document.activeElement === input) {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    sendMessage();
+                }
+            }
+        });
+
+        // ====== CONTACT SEARCH ======
+        function filterContacts(query) {
+            const items = document.querySelectorAll('.contact-item');
+            const q = query.toLowerCase().trim();
+            items.forEach(item => {
+                const nome = (item.dataset.nome || '').toLowerCase();
+                const email = (item.dataset.email || '').toLowerCase();
+                const match = !q || nome.includes(q) || email.includes(q);
+                item.style.display = match ? 'flex' : 'none';
             });
         }
 
-        msgInput.addEventListener('input', function() {
-            this.style.height = 'auto';
-            this.style.height = Math.min(this.scrollHeight, 120) + 'px';
-        });
-
-        msgInput.addEventListener('keydown', function(e) {
-            if (e.key === 'Enter' && !e.shiftKey) {
-                e.preventDefault();
-                enviarMensagem();
+        // ====== INIT ======
+        // Only fetch new history if no server-rendered messages exist
+        if (currentContactEmail) {
+            const hasMessages = document.getElementById('messages-area') && document.getElementById('messages-area').children.length > 0;
+            if (!hasMessages) {
+                loadHistory(currentContactEmail);
+            } else {
+                scrollToBottom(false);
             }
-        });
+        }
 
-        btnSend.addEventListener('click', enviarMensagem);
-
-        buscarMensagens();
-        setInterval(buscarMensagens, 3000);
+        // Re-bind references after possible DOM rebuild
+        window.messagesArea = document.getElementById('messages-area');
+        window.msgInput = document.getElementById('msg-input');
+        window.btnSend = document.getElementById('btn-send');
     </script>
 </body>
 </html>

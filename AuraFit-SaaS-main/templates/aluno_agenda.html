@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Check-in de Aulas — AuraFit</title>
+    <title>Check-in de Aulas — IRONIQ</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: #050505;
-            color: #E0E0E0;
+            background: #0E1111;
+            color: #E4E7EB;
             min-height: 100vh;
             margin: 0;
             position: relative;
@@ -22,19 +22,24 @@
             top: 0; left: 0;
             width: 100%; height: 100%;
             background:
-                radial-gradient(ellipse at 20% 50%, rgba(158, 133, 103, 0.06) 0%, transparent 50%),
-                radial-gradient(ellipse at 80% 20%, rgba(158, 133, 103, 0.04) 0%, transparent 50%);
+                radial-gradient(ellipse at 20% 50%, rgba(204, 255, 0, 0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(204, 255, 0, 0.04) 0%, transparent 50%);
             pointer-events: none;
             z-index: 0;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            text-transform: uppercase;
+            letter-spacing: 2px;
         }
 
         .navbar {
             position: sticky;
             top: 0;
             z-index: 100;
-            background: #151515;
+            background: rgba(17, 18, 24, 0.85);
             backdrop-filter: blur(20px);
-            border-bottom: 1px solid rgba(158, 133, 103, 0.1);
+            border-bottom: 1px solid rgba(204, 255, 0, 0.1);
             padding: 0 24px;
         }
 
@@ -51,16 +56,17 @@
             display: flex;
             align-items: center;
             gap: 10px;
-            color: #9E8567;
+            color: #CCFF00;
             font-weight: 800;
             font-size: 20px;
             text-decoration: none;
             letter-spacing: 1px;
+            backdrop-filter: blur(15px);
         }
 
         .brand-logo .logo-icon {
             width: 36px; height: 36px;
-            background: linear-gradient(135deg, #9E8567, #7A6A4F);
+            background: linear-gradient(135deg, #CCFF00, #0099CC);
             border-radius: 10px;
             display: flex;
             align-items: center;
@@ -73,19 +79,19 @@
             align-items: center;
             gap: 6px;
             padding: 8px 16px;
-            background: #1a1a1a;
-            color: #A0A0A0;
+            background: #0a0b14;
+            color: #8B949E;
             text-decoration: none;
             font-weight: 600;
             font-size: 13px;
-            border: 1px solid rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(204, 255, 0, 0.06);
             border-radius: 8px;
             transition: all 0.3s;
         }
 
         .nav-back:hover {
-            border-color: rgba(158, 133, 103, 0.3);
-            color: #9E8567;
+            border-color: rgba(204, 255, 0, 0.3);
+            color: #CCFF00;
         }
 
         .page {
@@ -103,22 +109,21 @@
         .hero h1 {
             font-size: 26px;
             font-weight: 800;
-            color: #F5F5F5;
+            color: #E4E7EB;
         }
 
-        .hero h1 span { color: #9E8567; }
+        .hero h1 span { color: #CCFF00; }
 
         .hero p {
-            color: #A0A0A0;
+            color: #8B949E;
             font-size: 14px;
             margin-top: 6px;
         }
 
         .card {
-            background: #151515;
-            backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            border-radius: 16px;
+            border: 1px solid rgba(204, 255, 0, 0.25);
+            background: rgba(17, 18, 24, 0.85);
+            border-radius: 10px;
             padding: 28px;
             box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
             margin-bottom: 24px;
@@ -130,12 +135,12 @@
             gap: 10px;
             margin-bottom: 20px;
             padding-bottom: 16px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            border-bottom: 1px solid rgba(204, 255, 0, 0.04);
         }
 
         .card-header .card-icon {
             width: 36px; height: 36px;
-            background: rgba(158, 133, 103, 0.1);
+            background: rgba(204, 255, 0, 0.1);
             border-radius: 10px;
             display: flex;
             align-items: center;
@@ -147,23 +152,23 @@
         .card-header h2 {
             font-size: 16px;
             font-weight: 700;
-            color: #F5F5F5;
+            color: #E4E7EB;
         }
 
         .card-header .card-count {
             margin-left: auto;
             font-size: 12px;
-            color: #A0A0A0;
-            background: rgba(255, 255, 255, 0.04);
+            color: #8B949E;
+            background: rgba(204, 255, 0, 0.04);
             padding: 4px 10px;
             border-radius: 6px;
             font-weight: 600;
         }
 
         .item-aula {
-            background: #1a1a1a;
-            border: 1px solid rgba(255, 255, 255, 0.04);
-            border-radius: 12px;
+            background: rgba(17, 18, 24, 0.85);
+            border: 1px solid rgba(204, 255, 0, 0.25);
+            border-radius: 10px;
             padding: 16px 20px;
             margin-bottom: 10px;
             display: flex;
@@ -171,11 +176,10 @@
             align-items: center;
             gap: 16px;
             transition: all 0.3s;
-            border-left: 3px solid #9E8567;
         }
 
         .item-aula:hover {
-            border-color: rgba(158, 133, 103, 0.15);
+            border-color: rgba(204, 255, 0, 0.15);
             background: #1e1e1e;
         }
 
@@ -187,7 +191,7 @@
         .item-aula .item-info .item-title {
             font-size: 14px;
             font-weight: 700;
-            color: #E0E0E0;
+            color: #E4E7EB;
             display: flex;
             align-items: center;
             gap: 8px;
@@ -196,7 +200,7 @@
 
         .item-aula .item-info .item-meta {
             font-size: 12px;
-            color: #A0A0A0;
+            color: #8B949E;
             margin-top: 4px;
         }
 
@@ -205,8 +209,8 @@
             align-items: center;
             gap: 4px;
             padding: 2px 8px;
-            background: rgba(158, 133, 103, 0.08);
-            color: #9E8567;
+            background: rgba(204, 255, 0, 0.08);
+            color: #CCFF00;
             border-radius: 4px;
             font-size: 11px;
             font-weight: 600;
@@ -214,9 +218,11 @@
 
         .btn-checkin {
             padding: 10px 20px;
-            background: linear-gradient(135deg, #9E8567, #7A6A4F);
-            color: #000;
-            border: none;
+            background: rgba(204, 255, 0, 0.15);
+            border: 1px solid #CCFF00;
+            color: #CCFF00;
+            box-shadow: 0 0 10px rgba(204, 255, 0, 0.3);
+            border-radius: 4px;
             font-weight: 700;
             font-size: 13px;
             cursor: pointer;
@@ -226,7 +232,7 @@
 
         .btn-checkin:hover {
             transform: scale(1.03);
-            box-shadow: 0 0 20px rgba(158, 133, 103, 0.35);
+            box-shadow: 0 0 20px rgba(204, 255, 0, 0.35);
         }
 
         .btn-cancelar {
@@ -256,9 +262,9 @@
             align-items: center;
             gap: 6px;
             padding: 10px 16px;
-            background: rgba(255, 255, 255, 0.03);
+            background: rgba(204, 255, 0, 0.03);
             color: #555;
-            border: 1px solid rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(204, 255, 0, 0.06);
             font-size: 12px;
             font-style: italic;
             white-space: nowrap;
@@ -279,7 +285,7 @@
 
         .empty-state h3 {
             font-size: 18px;
-            color: #A0A0A0;
+            color: #8B949E;
             margin-bottom: 8px;
         }
 
@@ -299,28 +305,49 @@
         }
 
         .status-badge.confirmed {
-            background: rgba(158, 133, 103, 0.12);
-            color: #9E8567;
+            background: rgba(204, 255, 0, 0.12);
+            color: #CCFF00;
         }
 
         .status-badge.locked {
             background: rgba(255, 144, 0, 0.08);
-            color: #A0A0A0;
+            color: #8B949E;
         }
 
         ::-webkit-scrollbar { width: 6px; }
-        ::-webkit-scrollbar-track { background: #0d0d0d; }
-        ::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+        ::-webkit-scrollbar-track { background: #0a0a0f; }
+        ::-webkit-scrollbar-thumb { background: #CCFF00; border-radius: 3px; }
 
-        @media (max-width: 600px) {
+        @media (max-width: 768px) {
             .navbar { padding: 0 16px; }
             .navbar-inner { height: 56px; }
+            .nav-items a { font-size: 12px; padding: 6px 10px; }
             .page { padding: 20px 16px; }
-            .card { padding: 20px; }
-            .item-aula { flex-direction: column; align-items: stretch; }
+            .card { padding: 18px; }
+            .header-area h2 { font-size: 18px; }
+            .item-aula { flex-direction: column; align-items: stretch; padding: 14px; }
             .item-aula .item-info { text-align: left; }
-            .btn-checkin, .btn-cancelar, .btn-bloqueado { width: 100%; justify-content: center; text-align: center; }
+            .item-aula .item-info strong { font-size: 14px; }
+            .item-aula .item-info span { font-size: 12px; }
+            .btn-checkin, .btn-cancelar, .btn-bloqueado { width: 100%; justify-content: center; }
         }
+        @media (max-width: 480px) {
+            .navbar { padding: 0 12px; }
+            .navbar-inner { flex-direction: column; height: auto; padding: 10px 0; gap: 6px; }
+            .brand-logo { font-size: 16px; }
+            .nav-items { flex-wrap: wrap; justify-content: center; gap: 4px; }
+            .nav-items a { font-size: 11px; padding: 5px 8px; }
+            .page { padding: 14px 12px; }
+            .card { padding: 12px; }
+            .header-area h2 { font-size: 15px; }
+            .header-area { flex-direction: column; gap: 8px; }
+            .item-aula { padding: 10px; gap: 8px; }
+            .item-aula .item-info strong { font-size: 13px; }
+            .item-aula .item-info span { font-size: 11px; }
+            .btn-checkin, .btn-cancelar, .btn-bloqueado { font-size: 13px; padding: 10px; }
+            .btn-voltar { font-size: 11px; padding: 6px 10px; }
+        }
+        body, .navbar, .card, .item-aula { transition: all 0.3s ease; }
     </style>
     <link rel="stylesheet" href="/static/global.css">
 </head>
@@ -330,7 +357,7 @@
         <div class="navbar-inner">
             <a href="/meus_treinos" class="brand-logo">
                 <div class="logo-icon">💪</div>
-                AuraFit
+                IRONIQ
             </a>
             <a href="/meus_treinos" class="nav-back">⬅ Voltar</a>
         </div>
@@ -351,7 +378,7 @@
 
             {% if meus_agendamentos %}
                 {% for ag in meus_agendamentos %}
-                <div class="item-aula" style="border-left-color: #9E8567;">
+                <div class="item-aula">
                     <div class="item-info">
                         <div class="item-title">
                             🗓️ {{ ag.data }}

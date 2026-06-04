@@ -3,14 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Iniciar Treino - AuraFit</title>
+    <title>Iniciar Treino - IRONIQ</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
+        h1, h2, h3, h4, h5, h6 {
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: #050505;
-            color: #E0E0E0;
+            background: #0E1111;
+            color: #E4E7EB;
             min-height: 100vh;
             margin: 0;
             position: relative;
@@ -24,8 +29,8 @@
             width: 100%;
             height: 100%;
             background:
-                radial-gradient(ellipse at 20% 50%, rgba(158, 133, 103, 0.06) 0%, transparent 50%),
-                radial-gradient(ellipse at 80% 20%, rgba(158, 133, 103, 0.04) 0%, transparent 50%);
+                radial-gradient(ellipse at 20% 50%, rgba(204, 255, 0, 0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(204, 255, 0, 0.04) 0%, transparent 50%);
             pointer-events: none;
             z-index: 0;
         }
@@ -34,9 +39,9 @@
             position: sticky;
             top: 0;
             z-index: 100;
-            background: #151515;
-            backdrop-filter: blur(20px);
-            border-bottom: 1px solid rgba(158, 133, 103, 0.1);
+            background: rgba(17, 18, 24, 0.85);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(204, 255, 0, 0.1);
             padding: 0 24px;
         }
 
@@ -53,7 +58,7 @@
             display: flex;
             align-items: center;
             gap: 10px;
-            color: #9E8567;
+            color: #CCFF00;
             font-weight: 800;
             font-size: 20px;
             text-decoration: none;
@@ -63,7 +68,7 @@
         .brand-logo .logo-icon {
             width: 36px;
             height: 36px;
-            background: linear-gradient(135deg, #9E8567, #7A6A4F);
+            background: linear-gradient(135deg, #CCFF00, #0099CC);
             border-radius: 10px;
             display: flex;
             align-items: center;
@@ -76,19 +81,19 @@
             align-items: center;
             gap: 6px;
             padding: 8px 16px;
-            background: #1a1a1a;
-            color: #A0A0A0;
+            background: #0a0b14;
+            color: #8B949E;
             text-decoration: none;
             font-weight: 600;
             font-size: 13px;
-            border: 1px solid rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(204, 255, 0, 0.06);
             border-radius: 8px;
             transition: all 0.3s;
         }
 
         .btn-voltar:hover {
-            border-color: rgba(158, 133, 103, 0.3);
-            color: #9E8567;
+            border-color: rgba(204, 255, 0, 0.3);
+            color: #CCFF00;
         }
 
         .nav-items {
@@ -97,7 +102,7 @@
         }
 
         .nav-items a {
-            color: #A0A0A0;
+            color: #8B949E;
             text-decoration: none;
             font-weight: 600;
             font-size: 13px;
@@ -107,14 +112,14 @@
         }
 
         .nav-items a:hover {
-            color: #9E8567;
-            background: rgba(158, 133, 103, 0.08);
+            color: #CCFF00;
+            background: rgba(204, 255, 0, 0.08);
         }
 
         .unread-badge {
             display: none;
             background: #8B3A3A;
-            color: #E0E0E0;
+            color: #E4E7EB;
             font-size: 10px;
             font-weight: 700;
             padding: 2px 6px;
@@ -138,22 +143,21 @@
         .hero h1 {
             font-size: 24px;
             font-weight: 800;
-            color: #F5F5F5;
+            color: #E4E7EB;
         }
 
-        .hero h1 span { color: #9E8567; }
+        .hero h1 span { color: #CCFF00; }
 
         .hero p {
-            color: #A0A0A0;
+            color: #8B949E;
             font-size: 14px;
             margin-top: 4px;
         }
 
         .card {
-            background: #151515;
-            backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            border-radius: 16px;
+            border: 1px solid rgba(204, 255, 0, 0.25);
+            background: rgba(17, 18, 24, 0.85);
+            border-radius: 10px;
             padding: 28px;
             box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
             transition: border-color 0.3s;
@@ -168,9 +172,9 @@
 
         .tab-btn {
             padding: 10px 20px;
-            background: #151515;
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            color: #A0A0A0;
+            background: rgba(17, 18, 24, 0.85);
+            border: 1px solid rgba(204, 255, 0, 0.06);
+            color: #8B949E;
             font-weight: 700;
             font-size: 13px;
             border-radius: 10px;
@@ -179,15 +183,15 @@
         }
 
         .tab-btn:hover {
-            border-color: rgba(158, 133, 103, 0.2);
-            color: #A0A0A0;
+            border-color: rgba(204, 255, 0, 0.2);
+            color: #8B949E;
         }
 
         .tab-btn.active {
-            background: rgba(158, 133, 103, 0.12);
-            border-color: #9E8567;
-            color: #9E8567;
-            box-shadow: 0 0 20px rgba(158, 133, 103, 0.1);
+            background: rgba(204, 255, 0, 0.12);
+            border-color: #CCFF00;
+            color: #CCFF00;
+            box-shadow: 0 0 20px rgba(204, 255, 0, 0.1);
         }
 
         .bloco-treino { display: none; }
@@ -205,24 +209,24 @@
             align-items: center;
             gap: 12px;
             padding: 12px 16px;
-            background: #1a1a1a;
-            border: 1px solid rgba(255, 255, 255, 0.04);
+            background: #0a0b14;
+            border: 1px solid rgba(204, 255, 0, 0.04);
             border-radius: 10px;
             transition: all 0.3s;
         }
 
         .exercise-row:hover {
-            background: #1a1a1a;
-            border-color: rgba(158, 133, 103, 0.1);
+            background: #0a0b14;
+            border-color: rgba(204, 255, 0, 0.1);
         }
 
         .exercise-row.ex-cardio {
-            border-color: rgba(158, 133, 103, 0.08);
-            background: rgba(158, 133, 103, 0.03);
+            border-color: rgba(204, 255, 0, 0.08);
+            background: rgba(204, 255, 0, 0.03);
         }
 
         .exercise-row.ex-cardio .exercise-name {
-            color: #9E8567;
+            color: #CCFF00;
         }
 
         .exercise-number {
@@ -230,8 +234,8 @@
             width: 28px;
             height: 28px;
             border-radius: 6px;
-            background: rgba(158, 133, 103, 0.1);
-            color: #9E8567;
+            background: rgba(204, 255, 0, 0.1);
+            color: #CCFF00;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -242,7 +246,7 @@
         .exercise-name {
             flex: 1;
             font-size: 14px;
-            color: #E0E0E0;
+            color: #E4E7EB;
             min-width: 0;
         }
 
@@ -250,8 +254,8 @@
             display: flex;
             align-items: center;
             gap: 4px;
-            background: #1a1a1a;
-            border: 1px solid rgba(255, 255, 255, 0.06);
+            background: #0a0b14;
+            border: 1px solid rgba(204, 255, 0, 0.06);
             border-radius: 8px;
             padding: 6px 10px;
             flex-shrink: 0;
@@ -259,14 +263,14 @@
         }
 
         .load-input-group:focus-within {
-            border-color: #9E8567;
+            border-color: #CCFF00;
         }
 
         .load-input-group input {
             width: 56px;
             background: transparent;
             border: none;
-            color: #9E8567;
+            color: #CCFF00;
             font-weight: 700;
             font-size: 15px;
             text-align: right;
@@ -274,7 +278,7 @@
             outline: none;
         }
 
-        .load-input-group input::placeholder { color: #A0A0A0;
+        .load-input-group input::placeholder { color: #8B949E;
             font-weight: 400;
         }
 
@@ -291,7 +295,7 @@
         .obs-area label {
             display: block;
             font-size: 12px;
-            color: #A0A0A0;
+            color: #8B949E;
             font-weight: 600;
             margin-bottom: 6px;
             text-transform: uppercase;
@@ -301,9 +305,9 @@
         .obs-area textarea {
             width: 100%;
             padding: 12px 14px;
-            background: #151515;
-            color: #E0E0E0;
-            border: 1px solid rgba(255, 255, 255, 0.06);
+            background: rgba(17, 18, 24, 0.85);
+            color: #E4E7EB;
+            border: 1px solid rgba(204, 255, 0, 0.06);
             border-radius: 10px;
             font-size: 14px;
             font-family: inherit;
@@ -313,17 +317,18 @@
         }
 
         .obs-area textarea:focus {
-            border-color: #9E8567;
+            border-color: #CCFF00;
         }
 
         .btn-submit {
             width: 100%;
             padding: 15px;
-            background: linear-gradient(135deg, #9E8567, #7A6A4F);
-            color: #E0E0E0;
+            background: rgba(204, 255, 0, 0.15);
+            border: 1px solid #CCFF00;
+            color: #CCFF00;
+            box-shadow: 0 0 10px rgba(204, 255, 0, 0.3);
+            border-radius: 4px;
             font-weight: 700;
-            border: none;
-            border-radius: 10px;
             font-size: 16px;
             cursor: pointer;
             transition: all 0.3s;
@@ -332,7 +337,7 @@
 
         .btn-submit:hover {
             transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(158, 133, 103, 0.3);
+            box-shadow: 0 0 15px rgba(204, 255, 0, 0.5);
         }
 
         .btn-submit:active {
@@ -345,25 +350,16 @@
         }
 
         .empty-state .icon { font-size: 48px; margin-bottom: 16px; opacity: 0.3; }
-        .empty-state h3 { color: #A0A0A0; font-size: 18px; margin-bottom: 8px; }
+        .empty-state h3 { color: #8B949E; font-size: 18px; margin-bottom: 8px; }
         .empty-state p { color: #555; font-size: 14px; }
-
-        @media (max-width: 600px) {
-            .page { padding: 20px 16px; }
-            .card { padding: 20px; }
-            .exercise-row { flex-wrap: wrap; }
-            .load-input-group { width: 100%; }
-            .load-input-group input { width: 100%; }
-            .navbar-inner { height: 56px; padding: 0; }
-        }
 
         .rest-timer-area {
             display: flex;
             align-items: center;
             gap: 12px;
             padding: 14px 20px;
-            background: #1a1a1a;
-            border: 1px solid rgba(255, 255, 255, 0.04);
+            background: #0a0b14;
+            border: 1px solid rgba(204, 255, 0, 0.04);
             border-radius: 12px;
             margin-bottom: 20px;
             flex-wrap: wrap;
@@ -373,13 +369,13 @@
             font-size: 28px;
             font-weight: 800;
             font-variant-numeric: tabular-nums;
-            color: #9E8567;
+            color: #CCFF00;
             min-width: 80px;
             text-align: center;
         }
 
         .rest-timer-display.running {
-            color: #9E8567;
+            color: #CCFF00;
             animation: pulse 1s ease infinite;
         }
 
@@ -400,9 +396,9 @@
 
         .timer-btn {
             padding: 8px 14px;
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            background: #151515;
-            color: #A0A0A0;
+            border: 1px solid rgba(204, 255, 0, 0.06);
+            background: rgba(17, 18, 24, 0.85);
+            color: #8B949E;
             border-radius: 8px;
             font-size: 12px;
             font-weight: 600;
@@ -411,14 +407,14 @@
         }
 
         .timer-btn:hover {
-            border-color: rgba(158, 133, 103, 0.3);
-            color: #9E8567;
+            border-color: rgba(204, 255, 0, 0.3);
+            color: #CCFF00;
         }
 
         .timer-btn.active {
-            background: rgba(158, 133, 103, 0.12);
-            border-color: #9E8567;
-            color: #9E8567;
+            background: rgba(204, 255, 0, 0.12);
+            border-color: #CCFF00;
+            color: #CCFF00;
         }
 
         .timer-btn.danger {
@@ -438,9 +434,9 @@
         .top-logo {
             text-align: center;
             padding: 20px 0 12px;
-            background: #151515;
-            backdrop-filter: blur(20px);
-            border-bottom: 1px solid rgba(158, 133, 103, 0.1);
+            background: rgba(17, 18, 24, 0.85);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(204, 255, 0, 0.1);
             position: relative;
             z-index: 1;
         }
@@ -450,20 +446,53 @@
             width: auto;
             display: inline-block;
         }
+
+        /* --- Responsivo --- */
+        @media (max-width: 768px) {
+            .navbar { padding: 0 16px; }
+            .navbar-inner { height: 56px; }
+            .page { padding: 20px 16px; }
+            .card { padding: 20px; }
+            .exercise-row { flex-direction: column; gap: 8px; }
+            .load-input-group { width: 100%; }
+            .load-input-group input { width: 100%; }
+            .exercise-check-label { flex-wrap: wrap; }
+            .btn-submit { font-size: 14px; padding: 14px 20px; }
+            .rest-timer-area { flex-direction: column; text-align: center; padding: 12px 16px; }
+            .rest-timer-display { font-size: 24px; }
+            .nav-items a { font-size: 12px; padding: 6px 10px; }
+        }
+        @media (max-width: 480px) {
+            .navbar { padding: 0 12px; }
+            .navbar-inner { flex-direction: column; height: auto; padding: 10px 0; gap: 6px; }
+            .page { padding: 14px 12px; }
+            .card { padding: 14px; }
+            .nav-items { flex-wrap: wrap; justify-content: center; gap: 4px; }
+            .nav-items a { font-size: 11px; padding: 5px 8px; }
+            .hero h1 { font-size: 18px; }
+            .btn-submit { font-size: 13px; padding: 12px 16px; }
+            .exercise-card { padding: 10px 12px; }
+            .exercise-name { font-size: 13px; }
+            .exercise-detail { font-size: 11px; }
+            .rest-timer-display { font-size: 20px; }
+            .rest-timer-area { padding: 10px 12px; }
+            .brand-logo { font-size: 16px; }
+        }
+        body, .navbar, .card, .btn, .exercise-card { transition: all 0.3s ease; }
     </style>
     <link rel="stylesheet" href="/static/global.css">
 </head>
 <body>
 
     <div class="top-logo">
-        <img src="/static/logo.svg" alt="AuraFit">
+        <img src="/static/logo.svg" alt="IRONIQ">
     </div>
 
     <nav class="navbar">
         <div class="navbar-inner">
             <a href="/meus_treinos" class="brand-logo">
                 <div class="logo-icon">💪</div>
-                AuraFit
+                IRONIQ
             </a>
             <div class="nav-items">
                 <a href="/meus_treinos">🏋️ Treinos</a>

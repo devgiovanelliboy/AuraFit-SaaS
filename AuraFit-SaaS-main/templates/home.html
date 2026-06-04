@@ -3,24 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Athademos — Transformação Física Premium</title>
+    <title>IRONIQ — Transformação Física Premium</title>
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-
         html { scroll-behavior: smooth; }
 
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: #050505;
-            color: #E0E0E0;
+            background: #0E1111;
+            color: #E4E7EB;
         }
-
-        ::-webkit-scrollbar { width: 6px; }
-        ::-webkit-scrollbar-track { background: #0d0d0d; }
-        ::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
-
-        a { text-decoration: none; }
-        img { max-width: 100%; height: auto; }
 
         .container {
             max-width: 1100px;
@@ -35,10 +26,10 @@
             left: 0;
             right: 0;
             z-index: 1000;
-            background: rgba(5, 5, 5, 0.92);
-            backdrop-filter: blur(20px);
-            border-bottom: 1px solid rgba(158, 133, 103, 0.1);
             padding: 0 24px;
+            background: rgba(17, 18, 24, 0.7);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(204, 255, 0, 0.15);
         }
 
         .header-inner {
@@ -60,38 +51,22 @@
             height: 36px;
             width: auto;
             display: block;
+            filter: drop-shadow(0 0 10px rgba(204, 255, 0, 0.3));
         }
 
         .header-logo span {
             font-size: 18px;
             font-weight: 800;
-            color: #F5F5F5;
-            letter-spacing: 2px;
+            color: #E4E7EB;
             text-transform: uppercase;
-        }
-
-        .header-btn {
-            padding: 10px 24px;
-            background: linear-gradient(135deg, #9E8567, #7A6A4F);
-            color: #000;
-            font-weight: 700;
-            font-size: 13px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            border-radius: 8px;
-            transition: all 0.3s;
-            border: none;
-            cursor: pointer;
-        }
-
-        .header-btn:hover {
-            transform: translateY(-1px);
-            box-shadow: 0 4px 20px rgba(158, 133, 103, 0.3);
+            letter-spacing: 3px;
+            text-shadow: 0 0 10px rgba(204, 255, 0, 0.3);
         }
 
         /* ===== HERO ===== */
         .hero {
             min-height: 100vh;
+            width: 100%;
             display: flex;
             align-items: center;
             position: relative;
@@ -103,9 +78,12 @@
             content: '';
             position: absolute;
             inset: 0;
-            background:
+            background-image:
                 linear-gradient(135deg, rgba(5,5,5,0.92) 0%, rgba(5,5,5,0.7) 50%, rgba(5,5,5,0.92) 100%),
-                url("{{ url_for('static', filename='bg-hero.png') }}") center/cover no-repeat;
+                url("{{ url_for('static', filename='bg-hero.png') }}");
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
             z-index: 0;
         }
 
@@ -130,34 +108,34 @@
         .hero-tag {
             display: inline-block;
             padding: 6px 16px;
-            border: 1px solid rgba(158, 133, 103, 0.3);
-            border-radius: 20px;
+            border: 1px solid rgba(204, 255, 0, 0.3);
             font-size: 11px;
-            color: #9E8567;
+            color: #CCFF00;
             text-transform: uppercase;
             letter-spacing: 3px;
             margin-bottom: 24px;
+            clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
         }
 
         .hero h1 {
             font-size: 56px;
             font-weight: 900;
-            color: #F5F5F5;
+            color: #E4E7EB;
             line-height: 1.1;
             margin-bottom: 20px;
-            letter-spacing: -1px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 20px rgba(204, 255, 0, 0.3);
         }
 
         .hero h1 span {
-            background: linear-gradient(135deg, #9E8567, #C4A882);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+            color: #CCFF00;
+            text-shadow: 0 0 30px rgba(204, 255, 0, 0.5);
         }
 
         .hero p {
             font-size: 18px;
-            color: #A0A0A0;
+            color: #8B949E;
             line-height: 1.7;
             margin-bottom: 36px;
             max-width: 560px;
@@ -168,25 +146,25 @@
             align-items: center;
             gap: 12px;
             padding: 16px 40px;
-            background: linear-gradient(135deg, #9E8567, #7A6A4F);
-            color: #000;
+            background: linear-gradient(135deg, #0a0b14, #111218);
+            color: #CCFF00;
             font-weight: 800;
             font-size: 16px;
             text-transform: uppercase;
             letter-spacing: 1.5px;
-            border-radius: 12px;
-            transition: all 0.3s;
-            border: none;
+            border: 1px solid rgba(204, 255, 0, 0.4);
+            box-shadow: 0 0 10px rgba(204, 255, 0, 0.3), inset 0 0 5px rgba(204, 255, 0, 0.1);
             cursor: pointer;
+            clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
         }
 
         .hero-cta:hover {
             transform: translateY(-2px);
-            box-shadow: 0 8px 30px rgba(158, 133, 103, 0.35);
+            box-shadow: 0 0 30px rgba(204, 255, 0, 0.5), inset 0 0 10px rgba(204, 255, 0, 0.2);
         }
 
         .hero-cta .arrow {
-            transition: transform 0.3s;
+            transition: transform 0.4s ease;
         }
 
         .hero-cta:hover .arrow {
@@ -203,7 +181,7 @@
             flex-direction: column;
             align-items: center;
             gap: 8px;
-            color: #555;
+            color: #8B949E;
             font-size: 11px;
             text-transform: uppercase;
             letter-spacing: 2px;
@@ -213,7 +191,7 @@
         .hero-scroll .line {
             width: 1px;
             height: 30px;
-            background: linear-gradient(to bottom, #9E8567, transparent);
+            background: linear-gradient(to bottom, #CCFF00, transparent);
         }
 
         @keyframes bounceDown {
@@ -234,17 +212,20 @@
         .section-header h2 {
             font-size: 38px;
             font-weight: 800;
-            color: #F5F5F5;
+            color: #E4E7EB;
             margin-bottom: 12px;
-            letter-spacing: -0.5px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-shadow: 0 0 15px rgba(204, 255, 0, 0.2);
         }
 
         .section-header h2 span {
-            color: #9E8567;
+            color: #CCFF00;
+            text-shadow: 0 0 20px rgba(204, 255, 0, 0.4);
         }
 
         .section-header p {
-            color: #A0A0A0;
+            color: #8B949E;
             font-size: 16px;
             max-width: 500px;
             margin: 0 auto;
@@ -254,13 +235,14 @@
         .section-divider {
             width: 60px;
             height: 2px;
-            background: linear-gradient(90deg, transparent, #9E8567, transparent);
+            background: linear-gradient(90deg, transparent, #CCFF00, transparent);
             margin: 16px auto 0;
+            box-shadow: 0 0 10px rgba(204, 255, 0, 0.25);
         }
 
         /* ===== PHILOSOPHY ===== */
         .philosophy {
-            background: #0a0a0a;
+            background: #0E1111;
         }
 
         .grid-3 {
@@ -269,59 +251,28 @@
             gap: 24px;
         }
 
-        .phil-card {
-            background: #151515;
-            border: 1px solid rgba(255, 255, 255, 0.04);
-            border-radius: 16px;
-            padding: 40px 32px;
-            transition: all 0.4s;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .phil-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 2px;
-            background: linear-gradient(90deg, transparent, #9E8567, transparent);
-            opacity: 0;
-            transition: opacity 0.4s;
-        }
-
-        .phil-card:hover::before {
-            opacity: 1;
-        }
-
-        .phil-card:hover {
-            border-color: rgba(158, 133, 103, 0.15);
-            transform: translateY(-4px);
-        }
-
         .phil-icon {
             width: 56px;
             height: 56px;
-            background: rgba(158, 133, 103, 0.1);
-            border-radius: 14px;
+            background: rgba(204, 255, 0, 0.08);
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 24px;
             margin-bottom: 20px;
+            border: 1px solid rgba(204, 255, 0, 0.2);
         }
 
         .phil-card h3 {
             font-size: 20px;
             font-weight: 700;
-            color: #F5F5F5;
+            color: #E4E7EB;
             margin-bottom: 10px;
         }
 
         .phil-card p {
             font-size: 14px;
-            color: #A0A0A0;
+            color: #8B949E;
             line-height: 1.7;
         }
 
@@ -332,18 +283,8 @@
             gap: 24px;
         }
 
-        .plan-card {
-            background: #151515;
-            border: 1px solid rgba(255, 255, 255, 0.04);
-            border-radius: 16px;
-            padding: 40px 32px;
-            transition: all 0.4s;
-            display: flex;
-            flex-direction: column;
-        }
-
         .plan-card.featured {
-            border-color: rgba(158, 133, 103, 0.3);
+            border-color: rgba(204, 255, 0, 0.4);
             position: relative;
         }
 
@@ -353,24 +294,19 @@
             top: -1px;
             left: 50%;
             transform: translateX(-50%);
-            background: linear-gradient(135deg, #9E8567, #7A6A4F);
-            color: #000;
+            background: linear-gradient(135deg, #CCFF00, #0099CC);
+            color: #0E1111;
             font-size: 10px;
             font-weight: 800;
             letter-spacing: 2px;
             padding: 6px 20px;
-            border-radius: 0 0 10px 10px;
-        }
-
-        .plan-card:hover {
-            border-color: rgba(158, 133, 103, 0.2);
-            transform: translateY(-4px);
+            box-shadow: 0 0 15px rgba(204, 255, 0, 0.4);
         }
 
         .plan-name {
             font-size: 12px;
             font-weight: 700;
-            color: #9E8567;
+            color: #CCFF00;
             text-transform: uppercase;
             letter-spacing: 2px;
             margin-bottom: 12px;
@@ -379,13 +315,15 @@
         .plan-title {
             font-size: 24px;
             font-weight: 800;
-            color: #F5F5F5;
+            color: #E4E7EB;
             margin-bottom: 16px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
         }
 
         .plan-desc {
             font-size: 14px;
-            color: #A0A0A0;
+            color: #8B949E;
             line-height: 1.6;
             margin-bottom: 24px;
             flex: 1;
@@ -398,56 +336,57 @@
 
         .plan-features li {
             font-size: 13px;
-            color: #E0E0E0;
+            color: #E4E7EB;
             padding: 8px 0;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            border-bottom: 1px solid rgba(204, 255, 0, 0.08);
             display: flex;
             align-items: center;
             gap: 10px;
         }
 
         .plan-features li::before {
-            content: '✓';
-            color: #9E8567;
+            content: '►';
+            color: #CCFF00;
             font-weight: 700;
-            font-size: 14px;
+            font-size: 12px;
         }
 
         .plan-btn {
             padding: 14px 24px;
             background: transparent;
-            border: 1px solid rgba(158, 133, 103, 0.3);
-            color: #9E8567;
+            border: 1px solid rgba(204, 255, 0, 0.3);
+            color: #CCFF00;
             font-weight: 700;
             font-size: 13px;
             text-transform: uppercase;
             letter-spacing: 1px;
-            border-radius: 10px;
             text-align: center;
-            transition: all 0.3s;
             cursor: pointer;
+            clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
         }
 
         .plan-btn:hover {
-            background: rgba(158, 133, 103, 0.1);
-            border-color: #9E8567;
+            background: rgba(204, 255, 0, 0.08);
+            border-color: #CCFF00;
+            box-shadow: 0 0 20px rgba(204, 255, 0, 0.25);
         }
 
         .plan-card.featured .plan-btn {
-            background: linear-gradient(135deg, #9E8567, #7A6A4F);
-            color: #000;
-            border: none;
+            background: linear-gradient(135deg, #0a0b14, #111218);
+            border-color: rgba(204, 255, 0, 0.5);
+            color: #CCFF00;
+            box-shadow: 0 0 10px rgba(204, 255, 0, 0.3), inset 0 0 5px rgba(204, 255, 0, 0.1);
         }
 
         .plan-card.featured .plan-btn:hover {
-            box-shadow: 0 4px 20px rgba(158, 133, 103, 0.3);
+            box-shadow: 0 0 25px rgba(204, 255, 0, 0.5);
         }
 
         /* ===== STUDENT AREA ===== */
         .student-area {
-            background: linear-gradient(180deg, #050505 0%, #0a0806 50%, #050505 100%);
-            border-top: 1px solid rgba(158, 133, 103, 0.08);
-            border-bottom: 1px solid rgba(158, 133, 103, 0.08);
+            background: linear-gradient(180deg, #0E1111 0%, #0a0b14 50%, #0E1111 100%);
+            border-top: 1px solid rgba(204, 255, 0, 0.1);
+            border-bottom: 1px solid rgba(204, 255, 0, 0.1);
         }
 
         .student-content {
@@ -459,17 +398,21 @@
         .student-content h2 {
             font-size: 38px;
             font-weight: 800;
-            color: #F5F5F5;
+            color: #E4E7EB;
             margin-bottom: 16px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-shadow: 0 0 15px rgba(204, 255, 0, 0.2);
         }
 
         .student-content h2 span {
-            color: #9E8567;
+            color: #CCFF00;
+            text-shadow: 0 0 20px rgba(204, 255, 0, 0.4);
         }
 
         .student-content p {
             font-size: 16px;
-            color: #A0A0A0;
+            color: #8B949E;
             line-height: 1.7;
             margin-bottom: 40px;
         }
@@ -479,34 +422,12 @@
             align-items: center;
             gap: 8px;
             padding: 8px 20px;
-            background: rgba(158, 133, 103, 0.08);
-            border: 1px solid rgba(158, 133, 103, 0.15);
-            border-radius: 20px;
+            background: rgba(204, 255, 0, 0.06);
+            border: 1px solid rgba(204, 255, 0, 0.2);
             font-size: 12px;
-            color: #9E8567;
+            color: #CCFF00;
             margin-bottom: 32px;
-        }
-
-        .student-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 14px;
-            padding: 20px 48px;
-            background: linear-gradient(135deg, #9E8567, #7A6A4F);
-            color: #000;
-            font-weight: 800;
-            font-size: 15px;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            border-radius: 14px;
-            transition: all 0.3s;
-            border: none;
-            cursor: pointer;
-        }
-
-        .student-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 40px rgba(158, 133, 103, 0.3);
+            clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
         }
 
         .student-btn .lock {
@@ -530,31 +451,34 @@
         .student-feat-icon {
             width: 40px;
             height: 40px;
-            background: rgba(158, 133, 103, 0.08);
-            border-radius: 10px;
+            background: rgba(204, 255, 0, 0.06);
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 18px;
             flex-shrink: 0;
+            border: 1px solid rgba(204, 255, 0, 0.2);
+            clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
         }
 
         .student-feat-text h4 {
             font-size: 14px;
             font-weight: 700;
-            color: #F5F5F5;
+            color: #E4E7EB;
             margin-bottom: 4px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
         }
 
         .student-feat-text p {
             font-size: 12px;
-            color: #777;
+            color: #8B949E;
             margin-bottom: 0;
         }
 
         /* ===== TESTIMONIALS ===== */
         .testimonials {
-            background: #0a0a0a;
+            background: #0E1111;
         }
 
         .testimonial-grid {
@@ -563,21 +487,9 @@
             gap: 24px;
         }
 
-        .testimonial-card {
-            background: #151515;
-            border: 1px solid rgba(255, 255, 255, 0.04);
-            border-radius: 16px;
-            padding: 32px;
-            transition: all 0.3s;
-        }
-
-        .testimonial-card:hover {
-            border-color: rgba(158, 133, 103, 0.12);
-        }
-
         .testimonial-quote {
             font-size: 32px;
-            color: #9E8567;
+            color: #CCFF00;
             opacity: 0.3;
             line-height: 1;
             margin-bottom: 12px;
@@ -585,7 +497,7 @@
 
         .testimonial-card p {
             font-size: 14px;
-            color: #C0C0C0;
+            color: #B0B8C4;
             line-height: 1.7;
             font-style: italic;
             margin-bottom: 20px;
@@ -600,25 +512,25 @@
         .testimonial-avatar {
             width: 44px;
             height: 44px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #9E8567, #7A6A4F);
+            background: linear-gradient(135deg, #CCFF00, #0099CC);
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 16px;
             font-weight: 700;
-            color: #000;
+            color: #0E1111;
+            clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
         }
 
         .testimonial-info h4 {
             font-size: 14px;
             font-weight: 700;
-            color: #F5F5F5;
+            color: #E4E7EB;
         }
 
         .testimonial-info span {
             font-size: 12px;
-            color: #777;
+            color: #8B949E;
         }
 
         .before-after {
@@ -628,44 +540,37 @@
             margin-top: 40px;
         }
 
-        .ba-card {
-            background: #151515;
-            border: 1px solid rgba(255, 255, 255, 0.04);
-            border-radius: 16px;
-            padding: 24px;
-            text-align: center;
-        }
-
         .ba-placeholder {
             width: 100%;
             aspect-ratio: 4/3;
-            background: linear-gradient(135deg, rgba(158, 133, 103, 0.05), rgba(158, 133, 103, 0.1));
-            border-radius: 10px;
+            background: linear-gradient(135deg, rgba(204, 255, 0, 0.04), rgba(204, 255, 0, 0.08));
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 14px;
-            color: #555;
-            border: 1px dashed rgba(158, 133, 103, 0.15);
+            color: #8B949E;
+            border: 1px dashed rgba(204, 255, 0, 0.2);
             margin-bottom: 12px;
         }
 
         .ba-card h4 {
             font-size: 14px;
-            color: #F5F5F5;
+            color: #E4E7EB;
             margin-bottom: 4px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
         }
 
         .ba-card span {
             font-size: 12px;
-            color: #9E8567;
+            color: #CCFF00;
             font-weight: 600;
         }
 
         /* ===== FOOTER ===== */
         .footer {
             padding: 60px 0 40px;
-            border-top: 1px solid rgba(255, 255, 255, 0.04);
+            border-top: 1px solid rgba(204, 255, 0, 0.1);
         }
 
         .footer-inner {
@@ -683,112 +588,53 @@
         .footer-logo img {
             height: 28px;
             width: auto;
+            filter: drop-shadow(0 0 8px rgba(204, 255, 0, 0.2));
         }
 
         .footer-logo span {
             font-size: 14px;
             font-weight: 700;
-            color: #555;
+            color: #8B949E;
             letter-spacing: 1px;
+            text-transform: uppercase;
         }
 
         .footer p {
             font-size: 12px;
-            color: #444;
+            color: #8B949E;
         }
 
         /* ===== RESPONSIVE ===== */
-        @media (max-width: 900px) {
+        @media (max-width: 768px) {
             .grid-3, .plans-grid, .student-features {
                 grid-template-columns: 1fr;
                 gap: 16px;
             }
-
-            .testimonial-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .before-after {
-                grid-template-columns: 1fr;
-            }
-
-            .hero h1 {
-                font-size: 36px;
-            }
-
-            .hero p {
-                font-size: 16px;
-            }
-
-            .section {
-                padding: 60px 0;
-            }
-
-            .section-header h2 {
-                font-size: 28px;
-            }
-
-            .student-content h2 {
-                font-size: 28px;
-            }
-
-            .student-btn {
-                padding: 16px 28px;
-                font-size: 13px;
-            }
-
-            .footer-inner {
-                flex-direction: column;
-                gap: 16px;
-                text-align: center;
-            }
+            .testimonial-grid { grid-template-columns: 1fr; }
+            .before-after { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 32px; }
+            .hero p { font-size: 15px; }
+            .section { padding: 50px 0; }
+            .section-header h2 { font-size: 26px; }
+            .student-content h2 { font-size: 26px; }
+            .student-btn { padding: 14px 24px; font-size: 13px; }
+            .footer-inner { flex-direction: column; gap: 16px; text-align: center; }
+            .header-inner { height: 60px; }
         }
 
         @media (max-width: 480px) {
-            .hero h1 {
-                font-size: 28px;
-            }
-
-            .hero-cta {
-                padding: 14px 28px;
-                font-size: 14px;
-                width: 100%;
-                justify-content: center;
-            }
-
-            .header-inner {
-                height: 56px;
-            }
-
-            .header-logo img {
-                height: 28px;
-            }
-
-            .header-logo span {
-                font-size: 14px;
-            }
-
-            .header-btn {
-                padding: 8px 16px;
-                font-size: 11px;
-            }
-
-            .section-header h2 {
-                font-size: 24px;
-            }
-
-            .phil-card {
-                padding: 28px 24px;
-            }
-
-            .plan-card {
-                padding: 28px 24px;
-            }
-
-            .student-features {
-                margin-top: 40px;
-            }
+            .hero h1 { font-size: 28px; }
+            .hero-cta { padding: 14px 28px; font-size: 14px; width: 100%; justify-content: center; }
+            .header-inner { height: 56px; }
+            .header-logo img { height: 28px; }
+            .header-logo span { font-size: 14px; }
+            .header-btn { padding: 8px 16px; font-size: 11px; }
+            .section-header h2 { font-size: 22px; }
+            .phil-card { padding: 24px 20px; }
+            .plan-card { padding: 24px 20px; }
+            .student-features { margin-top: 32px; }
         }
+        body, .hero, .card, .header-inner { transition: all 0.3s ease; }
     </style>
     <link rel="stylesheet" href="/static/global.css">
 </head>
@@ -798,8 +644,8 @@
     <header class="header">
         <div class="header-inner">
             <a href="/" class="header-logo">
-                <img src="{{ url_for('static', filename='logo.svg') }}" alt="Athademos">
-                <span>Athademos</span>
+                <img src="{{ url_for('static', filename='logo.svg') }}" alt="IRONIQ">
+                <span>IRONIQ</span>
             </a>
             <a href="/login" class="header-btn">Área do Aluno</a>
         </div>
@@ -878,7 +724,7 @@
                     <ul class="plan-features">
                         <li>Ficha personalizada por IA sênior</li>
                         <li>Ajustes semanais conforme evolução</li>
-                        <li>Acesso ao App AuraFit</li>
+                        <li>Acesso ao App IRONIQ</li>
                         <li>Chat direto com personal</li>
                         <li>Histórico completo de cargas</li>
                     </ul>
@@ -909,11 +755,11 @@
                     <span>🔒</span>
                     Ambiente Exclusivo
                 </div>
-                <h2>App <span>AuraFit</span> — Seu Portal de Resultados</h2>
-                <p>O grande diferencial Athademos é o aplicativo exclusivo AuraFit. Treinos inteligentes gerados por IA especialista, chat direto com seu personal, histórico de cargas com gráficos evolutivos, bioimpedância completa e agenda de check-ins — tudo na palma da sua mão.</p>
+                <h2>App <span>IRONIQ</span> — Seu Portal de Resultados</h2>
+                <p>O grande diferencial IRONIQ é o aplicativo exclusivo IRONIQ. Treinos inteligentes gerados por IA especialista, chat direto com seu personal, histórico de cargas com gráficos evolutivos, bioimpedância completa e agenda de check-ins — tudo na palma da sua mão.</p>
                 <a href="/login" class="student-btn">
                     <span class="lock">🔓</span>
-                    ACESSAR APP AURAFIT (PORTAL DO ALUNO)
+                    ACESSAR APP IRONIQ (PORTAL DO ALUNO)
                 </a>
                 <div class="student-features">
                     <div class="student-feat">
@@ -947,7 +793,7 @@
         <div class="container">
             <div class="section-header">
                 <h2>Resultados <span>Reais</span></h2>
-                <p>Quem vive o método Athademos não volta atrás.</p>
+                <p>Quem vive o método IRONIQ não volta atrás.</p>
                 <div class="section-divider"></div>
             </div>
             <div class="testimonial-grid">
@@ -986,7 +832,7 @@
                 </div>
                 <div class="testimonial-card">
                     <div class="testimonial-quote">"</div>
-                    <p>O app AuraFit é surreal. Poder ver meu histórico de carga de 6 meses atrás e comparar com hoje me motiva mais que qualquer discurso.</p>
+                    <p>O app IRONIQ é surreal. Poder ver meu histórico de carga de 6 meses atrás e comparar com hoje me motiva mais que qualquer discurso.</p>
                     <div class="testimonial-author">
                         <div class="testimonial-avatar">JS</div>
                         <div class="testimonial-info">
@@ -1016,10 +862,10 @@
         <div class="container">
             <div class="footer-inner">
                 <div class="footer-logo">
-                    <img src="{{ url_for('static', filename='logo.svg') }}" alt="Athademos">
-                    <span>Athademos</span>
+                    <img src="{{ url_for('static', filename='logo.svg') }}" alt="IRONIQ">
+                    <span>IRONIQ</span>
                 </div>
-                <p>© 2026 Athademos. Todos os direitos reservados.</p>
+                <p>© 2026 IRONIQ. Todos os direitos reservados.</p>
             </div>
         </div>
     </footer>

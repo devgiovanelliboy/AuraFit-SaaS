@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Montar Treino - Danilo Gym</title>
+    <title>Montar Treino - IRONIQ</title>
     <style>
         body { 
             font-family: 'Segoe UI', sans-serif; 
-            background: #050505; 
-            color: #E0E0E0; 
+            background: #0E1111; 
+            color: #E4E7EB; 
             max-width: 550px; 
             margin: 40px auto; 
             padding: 20px; 
@@ -20,8 +20,8 @@
             top: 0; left: 0;
             width: 100%; height: 100%;
             background:
-                radial-gradient(ellipse at 20% 50%, rgba(158, 133, 103, 0.06) 0%, transparent 50%),
-                radial-gradient(ellipse at 80% 20%, rgba(158, 133, 103, 0.04) 0%, transparent 50%);
+                radial-gradient(ellipse at 20% 50%, rgba(204, 255, 0, 0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(204, 255, 0, 0.04) 0%, transparent 50%);
             pointer-events: none;
             z-index: 0;
         }
@@ -30,16 +30,16 @@
             gap: 15px; 
             margin-bottom: 25px; 
             justify-content: space-between;
-            background: #151515;
+            background: rgba(17, 18, 24, 0.85);
             backdrop-filter: blur(20px);
-            border-bottom: 1px solid rgba(158, 133, 103, 0.1);
+            border-bottom: 1px solid rgba(204, 255, 0, 0.1);
             padding: 15px 20px;
-            border-radius: 12px;
+            clip-path: polygon(15px 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%, 0 15px);
             position: relative;
             z-index: 1;
         }
         .navbar-links div a { 
-            color: #9E8567; 
+            color: #CCFF00; 
             text-decoration: none; 
             font-weight: bold; 
             margin-right: 15px;
@@ -48,37 +48,37 @@
         .navbar-links div a:hover { text-decoration: underline; }
         
         .card { 
-            background: #151515; 
+            background: rgba(17, 18, 24, 0.85); 
             padding: 35px; 
-            border-radius: 12px; 
-            border: 1px solid rgba(255, 255, 255, 0.06); 
+            clip-path: polygon(15px 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%, 0 15px); 
+            border: 1px solid rgba(204, 255, 0, 0.06); 
             box-shadow: 0 6px 15px rgba(0,0,0,0.4);
             backdrop-filter: blur(20px);
             position: relative;
             z-index: 1;
         }
-        h2 { color: #F5F5F5; margin-top: 0; margin-bottom: 10px; font-size: 24px; text-align: center; }
-        p.subtitle { color: #A0A0A0; text-align: center; font-size: 14px; margin-top: 0; margin-bottom: 30px; }
+        h2 { color: #E4E7EB; margin-top: 0; margin-bottom: 10px; font-size: 24px; text-align: center; text-transform: uppercase; letter-spacing: 2px; }
+        p.subtitle { color: #8B949E; text-align: center; font-size: 14px; margin-top: 0; margin-bottom: 30px; }
         
-        label { display: block; margin: 20px 0 8px; color: #A0A0A0; font-weight: bold; font-size: 14px; }
+        label { display: block; margin: 20px 0 8px; color: #8B949E; font-weight: bold; font-size: 14px; }
         select, input, textarea { 
             width: 100%; 
             padding: 12px; 
-            background: #1a1a1a; 
-            color: #E0E0E0; 
-            border: 1px solid rgba(255, 255, 255, 0.06); 
-            border-radius: 6px; 
+            background: #0a0b14; 
+            color: #E4E7EB; 
+            border: 1px solid rgba(204, 255, 0, 0.06); 
+            clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px); 
             box-sizing: border-box; 
             font-size: 15px; 
             font-family: inherit;
         }
-        select:focus, input:focus, textarea:focus { border-color: #9E8567; outline: none; }
+        select:focus, input:focus, textarea:focus { border-color: #CCFF00; outline: none; }
         
         .alert-erro {
             background-color: #8B3A3A;
-            color: #E0E0E0;
+            color: #E4E7EB;
             padding: 12px;
-            border-radius: 6px;
+            clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
             margin-bottom: 20px;
             font-size: 14px;
             font-weight: bold;
@@ -88,18 +88,18 @@
         .btn-submit { 
             width: 100%; 
             padding: 16px; 
-            background: linear-gradient(135deg, #9E8567, #7A6A4F); 
-            color: #E0E0E0; 
+            background: linear-gradient(135deg, #CCFF00, #0099CC); 
+            color: #E4E7EB; 
             font-weight: bold; 
-            border: none; 
-            border-radius: 6px; 
+            border: 1px solid rgba(204, 255, 0, 0.3); 
+            clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); 
             font-size: 16px; 
             cursor: pointer; 
             margin-top: 25px; 
-            box-shadow: 0 8px 25px rgba(158, 133, 103, 0.3);
+            box-shadow: 0 0 8px rgba(204, 255, 0, 0.3), inset 0 0 4px rgba(204, 255, 0, 0.1);
             transition: all 0.2s;
         }
-        .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 12px 35px rgba(158, 133, 103, 0.4); }
+        .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 0 12px rgba(204, 255, 0, 0.4); }
 
         .sucesso-container {
             text-align: center;
@@ -111,12 +111,12 @@
             display: inline-block;
         }
         .sucesso-box {
-            background: #1a1a1a;
-            border: 1px dashed #9E8567;
-            border-radius: 8px;
+            background: #0a0b14;
+            border: 1px dashed #CCFF00;
+            clip-path: polygon(15px 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%, 0 15px);
             padding: 20px;
             margin: 25px 0;
-            color: #E0E0E0;
+            color: #E4E7EB;
             line-height: 1.6;
             font-size: 15px;
         }
@@ -124,9 +124,9 @@
         .top-logo {
             text-align: center;
             padding: 20px 0 12px;
-            background: #151515;
+            background: rgba(17, 18, 24, 0.85);
             backdrop-filter: blur(20px);
-            border-bottom: 1px solid rgba(158, 133, 103, 0.1);
+            border-bottom: 1px solid rgba(204, 255, 0, 0.1);
             position: relative;
             z-index: 1;
         }
@@ -136,20 +136,51 @@
             width: auto;
             display: inline-block;
         }
+
+        /* --- Responsivo --- */
+        @media (max-width: 768px) {
+            body { margin: 20px auto; padding: 10px; }
+            .card { padding: 24px; }
+            .navbar-links { flex-direction: column; gap: 10px; text-align: center; padding: 12px 16px; }
+            .navbar-links div a { font-size: 13px; margin-right: 10px; }
+            h2 { font-size: 20px; }
+            select, input, textarea { font-size: 14px; padding: 10px; }
+        }
+        @media (max-width: 480px) {
+            body { margin: 10px auto; padding: 6px; }
+            .card { padding: 18px; }
+            .navbar-links { padding: 10px 12px; gap: 8px; }
+            .navbar-links div a { font-size: 12px; margin-right: 6px; display: inline-block; margin-bottom: 4px; }
+            h2 { font-size: 17px; }
+            p.subtitle { font-size: 13px; }
+            label { font-size: 13px; margin: 14px 0 6px; }
+            select, input, textarea { font-size: 13px; padding: 8px; }
+            .btn-submit { font-size: 14px; padding: 14px; }
+            .alert-erro { font-size: 13px; padding: 10px; }
+        }
+        body, .card, .navbar-links { transition: all 0.3s ease; }
     </style>
     <link rel="stylesheet" href="/static/global.css">
 </head>
 <body>
     <div class="top-logo">
-        <img src="/static/logo.svg" alt="AuraFit">
+        <img src="/static/logo.svg" alt="IRONIQ">
     </div>
     
     <div class="navbar-links" id="nav-top-block">
         <div>
             <a href="/meus_treinos">🏋️ Meus Treinos</a>
             <a href="/progresso">📊 Evolução IMC</a>
+            {% if current_user and current_user.role == 'admin' %}
+            <a href="/admin" style="color: #CCFF00;">⚙️ Admin</a>
+            {% endif %}
         </div>
-        <a href="/logout" style="color: #8B3A3A; text-decoration: none; font-weight: bold; font-size: 14px;">Sair</a>
+        <div>
+            {% if current_user %}
+            <span style="color: #8B949E; font-size: 12px; margin-right: 10px;">{{ current_user.nome }} ({{ current_user.role }})</span>
+            {% endif %}
+            <a href="/logout" style="color: #8B3A3A; text-decoration: none; font-weight: bold; font-size: 14px;">Sair</a>
+        </div>
     </div>
 
     <div class="card" id="card-formulario">
@@ -165,7 +196,7 @@
             {% if aluno_sem_professor %}
                 <label>E-mail do seu Personal Trainer / Professor:</label>
                 <input type="email" name="novo_personal_email" placeholder="professor@academia.com" required>
-                <p style="color: #9E8567; font-size: 12px; margin-top: 5px; font-weight: bold;">⚠️ É obrigatório vincular um professor para que ele valide suas fichas.</p>
+                <p style="color: #CCFF00; font-size: 12px; margin-top: 5px; font-weight: bold;">⚠️ É obrigatório vincular um professor para que ele valide suas fichas.</p>
             {% endif %}
 
             <label>Qual o seu Objetivo Principal?</label>
@@ -221,7 +252,7 @@
             
             btn.disabled = true;
             btn.style.background = '#222222';
-            btn.style.color = '#A0A0A0';
+            btn.style.color = '#8B949E';
             btn.style.cursor = 'not-allowed';
             btn.style.boxShadow = 'none';
             btn.innerHTML = '⏳ Processando Dados e Enviando Anamnese...';
@@ -245,7 +276,7 @@
                     const mensagem = texto.startsWith('Erro:') ? texto : 'Erro ao processar o seu planejamento de treino. Tente novamente.';
                     alert(mensagem);
                     btn.disabled = false;
-                    btn.style.background = '#9E8567';
+                    btn.style.background = '#CCFF00';
                     btn.style.color = '#ffffff';
                     btn.style.cursor = 'pointer';
                     btn.innerHTML = '🏆 Solicitar Nova Ficha de Treino';

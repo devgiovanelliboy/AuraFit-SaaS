@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plano Alimentar - IRONIQ</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #0E1111; color: #E4E7EB; max-width: 960px; margin: 30px auto; padding: 20px; }
+        body::before { content: ''; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(ellipse at 20% 50%, rgba(204, 255, 0, 0.06) 0%, transparent 50%), radial-gradient(ellipse at 80% 20%, rgba(204, 255, 0, 0.04) 0%, transparent 50%); pointer-events: none; z-index: -1; }
+        .top-logo { text-align: center; padding: 20px 0 12px; background: rgba(17, 18, 24, 0.85); backdrop-filter: blur(15px); border-bottom: 1px solid rgba(204, 255, 0, 0.1); position: relative; z-index: 1; }
+        .top-logo img { max-width: 100%; max-height: 40px; width: auto; display: inline-block; }
+        h2 { color: #E4E7EB; text-transform: uppercase; letter-spacing: 2px; text-shadow: 0 0 10px rgba(204, 255, 0, 0.4); margin: 0; }
+        .card { background: rgba(17, 18, 24, 0.85); backdrop-filter: blur(15px); padding: 25px; clip-path: polygon(15px 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%, 0 15px); margin-bottom: 20px; border: 1px solid rgba(204, 255, 0, 0.08); }
+        .card h3 { color: #CCFF00; text-transform: uppercase; letter-spacing: 1px; font-size: 16px; margin: 0 0 15px; display: flex; align-items: center; gap: 10px; }
+        .btn { display: inline-block; padding: 8px 16px; border: 1px solid rgba(204, 255, 0, 0.3); clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); cursor: pointer; font-weight: bold; font-size: 13px; text-decoration: none; background: linear-gradient(135deg, #0a0b14, #111218); color: #E4E7EB; box-shadow: 0 0 8px rgba(204, 255, 0, 0.3), inset 0 0 4px rgba(204, 255, 0, 0.1); transition: all 0.2s; }
+        .btn-primary { background: linear-gradient(135deg, #CCFF00, #0099CC); color: #000; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(204, 255, 0, 0.3); }
+        .btn-danger { background: #8B3A3A; color: #E4E7EB; }
+        .btn-danger:hover { background: #6B2A2A; }
+        .btn-sm { font-size: 11px; padding: 4px 10px; }
+        .btn-voltar { display: inline-block; background: rgba(204, 255, 0, 0.1); color: #CCFF00; padding: 10px 20px; text-decoration: none; border: 1px solid #CCFF00; clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); font-weight: bold; font-size: 13px; margin-bottom: 20px; transition: all 0.2s; }
+        .btn-voltar:hover { background: rgba(204, 255, 0, 0.25); box-shadow: 0 0 15px rgba(204, 255, 0, 0.5); }
+        .btn-ia { background: linear-gradient(135deg, #b44aff, #CCFF00); color: #000; border: none; box-shadow: 0 0 20px rgba(180, 74, 255, 0.5); animation: neonPulse 2s infinite; }
+        .btn-ia:hover { transform: translateY(-2px); box-shadow: 0 0 40px rgba(180, 74, 255, 0.8); }
+        @keyframes neonPulse { 0%, 100% { box-shadow: 0 0 15px rgba(180, 74, 255, 0.4); } 50% { box-shadow: 0 0 30px rgba(180, 74, 255, 0.7), 0 0 60px rgba(204, 255, 0, 0.3); } }
+        .header-area { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px; }
+        .macro-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 15px 0; }
+        .macro-card { background: rgba(0,0,0,0.4); padding: 15px; text-align: center; border: 1px solid rgba(204, 255, 0, 0.1); clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); }
+        .macro-card .valor { font-size: 28px; font-weight: bold; color: #CCFF00; }
+        .macro-card .rotulo { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #8B949E; margin-top: 4px; }
+        .macro-card.kcal .valor { color: #FF6B6B; }
+        .macro-card.proteina .valor { color: #4ECDC4; }
+        .macro-card.carb .valor { color: #FFE66D; }
+        .macro-card.gordura .valor { color: #CCFF00; }
+        .refeicao-card { border-left: 3px solid #CCFF00; padding: 15px; margin-bottom: 15px; background: rgba(0,0,0,0.3); clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); }
+        .refeicao-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 8px; }
+        .refeicao-nome { color: #CCFF00; font-weight: bold; font-size: 15px; }
+        .refeicao-horario { color: #8B949E; font-size: 12px; }
+        .refeicao-toggle { cursor: pointer; user-select: none; }
+        .refeicao-conteudo { }
+        table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 13px; }
+        th, td { padding: 8px 10px; text-align: left; border-bottom: 1px solid rgba(204, 255, 0, 0.06); }
+        th { color: #CCFF00; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; background: rgba(0,0,0,0.2); }
+        tr:hover { background: rgba(0,243,255,0.04); }
+        [contenteditable="true"]:hover { background: rgba(0,243,255,0.06); cursor: text; }
+        [contenteditable="true"]:focus { background: rgba(0,243,255,0.1); outline: 1px solid rgba(204, 255, 0, 0.4); }
+        .sub-row { background: rgba(0,243,255,0.03); }
+        .sub-row td { padding: 4px 10px 8px; }
+        .sub-label { font-size: 11px; color: #8B949E; text-transform: uppercase; letter-spacing: 0.5px; margin-right: 8px; }
+        .sub-badge { display: inline-block; background: rgba(167, 139, 250, 0.12); color: #CCFF00; padding: 2px 8px; margin: 2px 4px; font-size: 11px; border-radius: 3px; border: 1px solid rgba(167, 139, 250, 0.2); }
+        .sub-badge:hover { background: rgba(167, 139, 250, 0.2); }
+        input, select { padding: 8px; background: #0a0b14; color: #E4E7EB; border: 1px solid rgba(204, 255, 0, 0.15); clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px); font-size: 13px; }
+        input:focus { border-color: #CCFF00; outline: none; }
+        .inline-form { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+        .empty-state { text-align: center; padding: 40px 20px; color: #8B949E; }
+        .empty-state .icon { font-size: 48px; margin-bottom: 16px; opacity: 0.3; }
+        .badge-plano { display: inline-block; background: rgba(204, 255, 0, 0.15); color: #CCFF00; padding: 3px 10px; font-size: 11px; font-weight: bold; clip-path: polygon(5px 0, 100% 0, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0 100%, 0 5px); }
+        .badge-ia { background: rgba(180, 74, 255, 0.2); color: #b44aff; margin-left: 6px; }
+        .config-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin: 15px 0; }
+        .config-row label { font-size: 12px; color: #8B949E; text-transform: uppercase; letter-spacing: 0.5px; }
+        .config-row input, .config-row select { flex: 1; min-width: 120px; }
+        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); backdrop-filter: blur(5px); z-index: 1000; justify-content: center; align-items: center; }
+        .modal-overlay.active { display: flex; }
+        .modal { background: rgba(17, 18, 24, 0.95); border: 1px solid rgba(204, 255, 0, 0.2); padding: 30px; max-width: 450px; width: 90%; clip-path: polygon(15px 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%, 0 15px); box-shadow: 0 0 40px rgba(204, 255, 0, 0.2); }
+        .modal h3 { color: #CCFF00; text-transform: uppercase; letter-spacing: 1px; margin: 0 0 20px; }
+        .modal label { display: block; font-size: 12px; color: #8B949E; text-transform: uppercase; letter-spacing: 0.5px; margin: 12px 0 4px; }
+        .modal input, .modal select { width: 100%; box-sizing: border-box; margin-bottom: 8px; }
+        .modal .btn { width: 100%; text-align: center; margin-top: 12px; }
+        .toast { position: fixed; bottom: 30px; right: 30px; background: rgba(204, 255, 0, 0.9); color: #000; padding: 12px 24px; font-weight: bold; clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); box-shadow: 0 0 20px rgba(204, 255, 0, 0.5); z-index: 2000; opacity: 0; transition: opacity 0.3s; }
+        .toast.show { opacity: 1; }
+        .spinner { display: inline-block; width: 16px; height: 16px; border: 2px solid rgba(255,255,255,0.3); border-top-color: #fff; border-radius: 50%; animation: spin 0.6s linear infinite; margin-right: 8px; vertical-align: middle; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        @media (max-width: 768px) {
+            body { margin: 15px auto; padding: 10px; }
+            .card { padding: 18px; }
+            .header-area { flex-direction: column; text-align: center; }
+            .header-area h2 { font-size: 16px; }
+            .macro-grid { grid-template-columns: repeat(2, 1fr); }
+            .refeicao-header { flex-direction: column; align-items: flex-start; }
+            .inline-form { flex-direction: column; align-items: stretch; }
+            .inline-form input { width: 100%; box-sizing: border-box; }
+            .btn { font-size: 12px; padding: 6px 12px; }
+            table { font-size: 12px; display: block; overflow-x: auto; }
+            th, td { padding: 6px 8px; white-space: nowrap; }
+            .config-row { flex-direction: column; align-items: stretch; }
+        }
+        @media (max-width: 480px) {
+            .card { padding: 12px; }
+            .header-area h2 { font-size: 14px; }
+            .macro-grid { grid-template-columns: 1fr 1fr; }
+            .macro-card { padding: 10px; }
+            .macro-card .valor { font-size: 22px; }
+            .refeicao-card { padding: 10px; }
+            .refeicao-nome { font-size: 13px; }
+            th, td { font-size: 11px; padding: 5px 6px; }
+            .btn { font-size: 11px; padding: 5px 10px; }
+            .btn-ia { font-size: 12px; }
+            input, select { font-size: 12px; padding: 6px; }
+            .btn-voltar { font-size: 11px; padding: 8px 14px; }
+            .modal { padding: 20px; }
+        }
+        body, .card, .refeicao-card, .macro-card { transition: all 0.3s ease; }
+    </style>
+    <link rel="stylesheet" href="/static/global.css">
+</head>
+<body>
+    <div class="top-logo">
+        <img src="/static/logo.svg" alt="IRONIQ">
+    </div>
+
+    <div style="max-width: 960px; margin: 20px auto; padding: 0 10px;">
+        <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:20px;">
+            <a href="{{ url_for('painel_personal') }}" class="btn-voltar" style="margin-bottom:0;">&#11013; Painel do Professor</a>
+            <a href="{{ url_for('meu_plano') }}" class="btn" style="margin-bottom:0;border-color:rgba(255,154,0,0.3);color:#FFD700;font-size:12px;padding:8px 14px;">&#128081; Meu Plano</a>
+        </div>
+
+        <div class="header-area">
+            <h2>&#127858; Plano Alimentar</h2>
+            <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+                <span style="color: #CCFF00; font-weight: bold;">&#128100; {{ aluno.nome }} {{ aluno.sobrenome }}</span>
+                <span class="badge-plano">ELITE</span>
+            </div>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        {% for cat, msg in messages %}
+        <div style="padding: 12px 16px; margin-bottom: 16px; clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+            {% if cat == 'sucesso' %}background: rgba(204, 255, 0, 0.15); border: 1px solid rgba(204, 255, 0, 0.3); color: #CCFF00;
+            {% else %}background: rgba(139, 58, 58, 0.3); border: 1px solid rgba(139, 58, 58, 0.5); color: #FF6B6B;
+            {% endif %}">
+            {{ msg }}
+        </div>
+        {% endfor %}
+        {% endif %}
+        {% endwith %}
+
+        <!-- MACROS CARDS (sempre visível) -->
+        <div class="macro-grid" id="macroGrid">
+            <div class="macro-card kcal">
+                <div class="valor" data-macro="kcal">{{ dados_dieta.macros.kcal if dados_dieta else '--' }}</div>
+                <div class="rotulo">Kcal</div>
+            </div>
+            <div class="macro-card proteina">
+                <div class="valor" data-macro="proteina">{{ dados_dieta.macros.proteina if dados_dieta else '--' }}</div>
+                <div class="rotulo">Proteína (g)</div>
+            </div>
+            <div class="macro-card carb">
+                <div class="valor" data-macro="carboidrato">{{ dados_dieta.macros.carboidrato if dados_dieta else '--' }}</div>
+                <div class="rotulo">Carboidrato (g)</div>
+            </div>
+            <div class="macro-card gordura">
+                <div class="valor" data-macro="gordura">{{ dados_dieta.macros.gordura if dados_dieta else '--' }}</div>
+                <div class="rotulo">Gordura (g)</div>
+            </div>
+        </div>
+
+        <!-- AI CONFIG BAR -->
+        <form method="POST" style="display: contents;">
+        <input type="hidden" name="acao" value="gerar_com_ia">
+        <div class="config-row">
+            <label>Objetivo:</label>
+            <select name="objetivo" id="iaObjetivo" style="flex: 1; min-width: 120px;">
+                <option value="Hipertrofia" {% if dados_dieta and dados_dieta.objetivo == 'Hipertrofia' %}selected{% endif %}>Hipertrofia</option>
+                <option value="Emagrecimento" {% if dados_dieta and dados_dieta.objetivo == 'Emagrecimento' %}selected{% endif %}>Emagrecimento</option>
+                <option value="Manutencao" {% if dados_dieta and dados_dieta.objetivo == 'Manutencao' %}selected{% endif %}>Manutenção</option>
+            </select>
+            <label>Restrições:</label>
+            <input type="text" name="restricoes" id="iaRestricoes" placeholder="Ex: Lactose, glúten" value="{{ dados_dieta.restricoes if dados_dieta and dados_dieta.restricoes else dieta.restricoes if dieta and dieta.restricoes else '' }}" style="flex: 1; min-width: 120px;">
+            <label>Kcal alvo:</label>
+            <input type="number" name="calorias_alvo" id="iaCalorias" placeholder="2500" value="{{ dados_dieta.calorias_alvo if dados_dieta else '' }}" style="width: 80px;">
+            <label>Peso (kg):</label>
+            <input type="number" name="peso" id="iaPeso" placeholder="0" value="{{ dieta.peso if dieta and dieta.peso else 0 }}" style="width: 70px;">
+            <button type="submit" class="btn btn-ia" id="btnGerarIA">&#9889; Gerar Base com IA</button>
+        </div>
+        </form>
+
+        <!-- REFEICOES (sempre visível; JS preenche o container) -->
+        <div class="card" id="refeicoesCard">
+            <h3>&#127858; Refeições do Dia</h3>
+            <div id="refeicoesContainer">
+                {% if dados_dieta and dados_dieta.refeicoes %}
+                {% for ref in dados_dieta.refeicoes %}
+                {% set ref_index = loop.index0 %}
+                <div class="refeicao-card" data-refeicao="{{ ref_index }}">
+                    <div class="refeicao-header">
+                        <div class="refeicao-toggle" onclick="toggleRefeicao(this)">
+                            <span class="refeicao-nome" contenteditable="true" data-field="nome">{{ ref.nome }}</span>
+                            <span class="refeicao-horario">&#128338; <span contenteditable="true" data-field="horario">{{ ref.horario }}</span></span>
+                        </div>
+                        <button class="btn btn-danger btn-sm" onclick="removerRefeicao({{ ref_index }})">&#128465; Excluir</button>
+                    </div>
+                    <div class="refeicao-conteudo">
+                        {% if ref.alimentos and ref.alimentos|length > 0 %}
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Alimento</th>
+                                    <th>Quantidade</th>
+                                    <th>Observação</th>
+                                    <th>Ação</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for a in ref.alimentos %}
+                                <tr data-alimento="{{ loop.index0 }}">
+                                    <td contenteditable="true" data-field="alimento">{{ a.alimento }}</td>
+                                    <td contenteditable="true" data-field="quantidade">{{ a.quantidade }}</td>
+                                    <td contenteditable="true" data-field="observacao" style="color: #8B949E;">{{ a.observacao if a.observacao else '' }}</td>
+                                    <td><button class="btn btn-danger btn-sm" onclick="removerAlimento({{ loop.index0 }}, {{ ref_index }})">&#10005;</button></td>
+                                </tr>
+                                {% if a.substitutos and a.substitutos|length > 0 %}
+                                <tr class="sub-row">
+                                    <td colspan="4">
+                                        <span class="sub-label">Opções de substituição:</span>
+                                        {% for s in a.substitutos %}
+                                        <span class="sub-badge">{{ s.item }} ({{ s.quantidade }})</span>
+                                        {% endfor %}
+                                    </td>
+                                </tr>
+                                {% endif %}
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                        {% endif %}
+                        <button class="btn btn-sm" onclick="adicionarAlimento({{ loop.index0 }})" style="margin-top: 8px;">+ Alimento</button>
+                    </div>
+                </div>
+                {% endfor %}
+                {% else %}
+                <div class="empty-state" style="padding: 20px;">
+                    <p style="color: #8B949E;">Nenhuma refeição. Clique em <strong>"Gerar Base com IA"</strong> para criar o plano.</p>
+                </div>
+                {% endif %}
+            </div>
+
+            <hr style="border-color: rgba(204, 255, 0, 0.1); margin: 20px 0;">
+            <div class="inline-form" style="margin-top: 0;">
+                <input type="text" id="novaRefeicaoNome" placeholder="Ex: Café da Manhã" style="flex: 1;">
+                <input type="text" id="novaRefeicaoHorario" placeholder="Ex: 07:00" style="width: 100px;">
+                <button class="btn btn-primary btn-sm" onclick="adicionarRefeicao()">&#10133; Adicionar Refeição</button>
+            </div>
+        </div>
+
+        <!-- SAVE STATUS / SAVE BTN -->
+        <div style="display: flex; justify-content: flex-end; gap: 12px; margin-bottom: 20px;">
+            <span id="saveStatus" style="color: #8B949E; font-size: 12px; align-self: center;"></span>
+            <button class="btn btn-primary" id="btnSalvar" onclick="salvarDieta()">&#128190; Salvar Alterações</button>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div id="toast" class="toast"></div>
+
+    <script>
+        let dadosAtuais = {{ dados_dieta | tojson | safe if dados_dieta else 'null' }};
+        let dietaId = {{ dieta.id if dieta else 0 }};
+
+        function toast(msg, type) {
+            var t = document.getElementById('toast');
+            t.textContent = msg;
+            t.style.background = type === 'erro' ? 'rgba(255, 107, 107, 0.9)' : 'rgba(204, 255, 0, 0.9)';
+            t.classList.add('show');
+            setTimeout(function(){ t.classList.remove('show'); }, 3000);
+        }
+
+        function coletarDados() {
+            var refeicoes = [];
+            var containers = document.querySelectorAll('#refeicoesContainer > .refeicao-card');
+            containers.forEach(function(card) {
+                var nome = card.querySelector('[data-field="nome"]').textContent.trim();
+                var horario = card.querySelector('[data-field="horario"]').textContent.trim();
+                var alimentos = [];
+                card.querySelectorAll('table tbody tr:not(.sub-row)').forEach(function(tr) {
+                    var alimento = tr.querySelector('[data-field="alimento"]').textContent.trim();
+                    if (alimento) {
+                        var ali = {
+                            alimento: alimento,
+                            quantidade: tr.querySelector('[data-field="quantidade"]').textContent.trim(),
+                            observacao: tr.querySelector('[data-field="observacao"]').textContent.trim()
+                        };
+                        var idx = Array.from(tr.parentNode.children).indexOf(tr);
+                        if (dadosAtuais && dadosAtuais.refeicoes) {
+                            var refIdx = Array.from(tr.closest('.refeicao-card').parentNode.children).indexOf(tr.closest('.refeicao-card'));
+                            var ref = dadosAtuais.refeicoes[refIdx];
+                            if (ref && ref.alimentos) {
+                                var aliOrig = ref.alimentos.find(function(a) {
+                                    return a.alimento === ali.alimento || ref.alimentos.indexOf(a) === idx;
+                                });
+                                if (aliOrig && aliOrig.substitutos) {
+                                    ali.substitutos = aliOrig.substitutos;
+                                }
+                            }
+                        }
+                        alimentos.push(ali);
+                    }
+                });
+                refeicoes.push({ nome: nome, horario: horario, alimentos: alimentos });
+            });
+            return {
+                objetivo: document.getElementById('iaObjetivo').value,
+                restricoes: document.getElementById('iaRestricoes').value,
+                calorias_alvo: parseInt(document.getElementById('iaCalorias').value) || 0,
+                macros: {
+                    kcal: parseInt(document.querySelector('[data-macro="kcal"]').textContent) || 0,
+                    proteina: parseInt(document.querySelector('[data-macro="proteina"]').textContent) || 0,
+                    carboidrato: parseInt(document.querySelector('[data-macro="carboidrato"]').textContent) || 0,
+                    gordura: parseInt(document.querySelector('[data-macro="gordura"]').textContent) || 0,
+                },
+                refeicoes: refeicoes
+            };
+        }
+
+        function renderizarRefeicoes(dados) {
+            dadosAtuais = dados;
+            var container = document.getElementById('refeicoesContainer');
+            if (!dados || !dados.refeicoes || dados.refeicoes.length === 0) {
+                container.innerHTML = '<div class="empty-state" style="padding: 20px;"><p style="color: #8B949E;">Nenhuma refeição. Clique em <strong>"Gerar Base com IA"</strong> para criar o plano.</p></div>';
+                return;
+            }
+            var html = '';
+            dados.refeicoes.forEach(function(ref, idx) {
+                html += '<div class="refeicao-card" data-refeicao="' + idx + '">';
+                html += '<div class="refeicao-header">';
+                html += '<div class="refeicao-toggle" onclick="toggleRefeicao(this)">';
+                html += '<span class="refeicao-nome" contenteditable="true" data-field="nome">' + ref.nome + '</span>';
+                html += '<span class="refeicao-horario">&#128338; <span contenteditable="true" data-field="horario">' + ref.horario + '</span></span>';
+                html += '</div>';
+                html += '<button class="btn btn-danger btn-sm" onclick="removerRefeicao(' + idx + ')">&#128465; Excluir</button>';
+                html += '</div>';
+                html += '<div class="refeicao-conteudo">';
+                if (ref.alimentos && ref.alimentos.length > 0) {
+                    html += '<table><thead><tr><th>Alimento</th><th>Quantidade</th><th>Observação</th><th>Ação</th></tr></thead><tbody>';
+                    ref.alimentos.forEach(function(a, aidx) {
+                        html += '<tr data-alimento="' + aidx + '">';
+                        html += '<td contenteditable="true" data-field="alimento">' + a.alimento + '</td>';
+                        html += '<td contenteditable="true" data-field="quantidade">' + (a.quantidade || '') + '</td>';
+                        html += '<td contenteditable="true" data-field="observacao" style="color: #8B949E;">' + (a.observacao || '') + '</td>';
+                        html += '<td><button class="btn btn-danger btn-sm" onclick="removerAlimento(' + aidx + ', ' + idx + ')">&#10005;</button></td>';
+                        html += '</tr>';
+                        if (a.substitutos && a.substitutos.length > 0) {
+                            html += '<tr class="sub-row"><td colspan="4"><span class="sub-label">Opções de substituição:</span> ';
+                            a.substitutos.forEach(function(s, sidx) {
+                                html += '<span class="sub-badge">' + s.item + ' (' + s.quantidade + ')</span>';
+                            });
+                            html += '</td></tr>';
+                        }
+                    });
+                    html += '</tbody></table>';
+                }
+                html += '<button class="btn btn-sm" onclick="adicionarAlimento(' + idx + ')" style="margin-top: 8px;">+ Alimento</button>';
+                html += '</div></div>';
+            });
+            container.innerHTML = html;
+        }
+
+        function atualizarMacros(macros) {
+            if (!macros) return;
+            document.querySelector('[data-macro="kcal"]').textContent = macros.kcal || 0;
+            document.querySelector('[data-macro="proteina"]').textContent = macros.proteina || 0;
+            document.querySelector('[data-macro="carboidrato"]').textContent = macros.carboidrato || 0;
+            document.querySelector('[data-macro="gordura"]').textContent = macros.gordura || 0;
+        }
+
+        function toggleRefeicao(el) {
+            var conteudo = el.parentElement.nextElementSibling;
+            if (conteudo) {
+                conteudo.style.display = conteudo.style.display === 'none' ? '' : 'none';
+            }
+        }
+
+        function removerRefeicao(idx) {
+            if (!confirm('Excluir esta refeição?')) return;
+            dadosAtuais.refeicoes.splice(idx, 1);
+            renderizarRefeicoes(dadosAtuais);
+            marcarAlteracao();
+        }
+
+        function adicionarAlimento(refIdx) {
+            dadosAtuais.refeicoes[refIdx].alimentos.push({
+                alimento: 'Novo alimento',
+                quantidade: '1 unidade',
+                observacao: ''
+            });
+            renderizarRefeicoes(dadosAtuais);
+            marcarAlteracao();
+        }
+
+        function removerAlimento(aliIdx, refIdx) {
+            dadosAtuais.refeicoes[refIdx].alimentos.splice(aliIdx, 1);
+            renderizarRefeicoes(dadosAtuais);
+            marcarAlteracao();
+        }
+
+        function adicionarRefeicao() {
+            var nome = document.getElementById('novaRefeicaoNome').value.trim();
+            var horario = document.getElementById('novaRefeicaoHorario').value.trim();
+            if (!nome || !horario) { toast('Preencha nome e horário da refeição', 'erro'); return; }
+            if (!dadosAtuais) {
+                dadosAtuais = {
+                    objetivo: document.getElementById('iaObjetivo').value || 'Hipertrofia',
+                    restricoes: document.getElementById('iaRestricoes').value || '',
+                    calorias_alvo: parseInt(document.getElementById('iaCalorias').value) || 0,
+                    macros: { kcal: 0, proteina: 0, carboidrato: 0, gordura: 0 },
+                    refeicoes: []
+                };
+            }
+            dadosAtuais.refeicoes.push({ nome: nome, horario: horario, alimentos: [] });
+            renderizarRefeicoes(dadosAtuais);
+            document.getElementById('novaRefeicaoNome').value = '';
+            document.getElementById('novaRefeicaoHorario').value = '';
+            marcarAlteracao();
+        }
+
+        var alterado = false;
+        function marcarAlteracao() {
+            alterado = true;
+            document.getElementById('saveStatus').textContent = 'Alterações não salvas';
+            document.getElementById('saveStatus').style.color = '#FFE66D';
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            document.addEventListener('input', function(e) {
+                if (e.target.getAttribute('contenteditable') === 'true') {
+                    marcarAlteracao();
+                }
+            });
+        });
+
+        function salvarDieta() {
+            var dados = coletarDados();
+            var btn = document.getElementById('btnSalvar');
+            btn.innerHTML = '<span class="spinner"></span> Salvando...';
+            btn.disabled = true;
+
+            fetch('/api/salvar_dieta/{{ aluno.email }}', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ dados_completos: dados })
+            })
+            .then(function(r){ return r.json(); })
+            .then(function(data) {
+                if (data.erro) { toast(data.erro, 'erro'); return; }
+                toast('Dieta salva com sucesso!');
+                alterado = false;
+                document.getElementById('saveStatus').textContent = 'Salvo';
+                document.getElementById('saveStatus').style.color = '#4ECDC4';
+            })
+            .catch(function(err) {
+                toast('Erro ao salvar: ' + err.message, 'erro');
+            })
+            .finally(function() {
+                btn.innerHTML = '&#128190; Salvar Alterações';
+                btn.disabled = false;
+            });
+        }
+
+        window.addEventListener('beforeunload', function(e) {
+            if (alterado) {
+                e.preventDefault();
+                e.returnValue = '';
+            }
+        });
+    </script>
+</body>
+</html>

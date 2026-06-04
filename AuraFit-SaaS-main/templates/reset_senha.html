@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redefinir Senha - IRONIQ</title>
+    <link rel="stylesheet" href="/static/css/auth.css">
+</head>
+<body>
+<div class="auth-card">
+    <div class="auth-logo"><img src="/static/logo.svg" alt="IRONIQ"></div>
+    <div class="auth-title">Redefinir Senha</div>
+    <p class="auth-subtitle">Digite sua nova senha abaixo</p>
+
+    {% if erro %}<div class="alert alert-erro">{{ erro }}</div>{% endif %}
+
+    <form method="POST" action="/reset_senha" id="resetForm">
+        <div class="auth-input-group">
+            <label class="auth-label" for="senha">Nova Senha</label>
+            <div class="password-wrap">
+                <input type="password" name="senha" id="senha" placeholder="mínimo 6 caracteres" required>
+                <button type="button" class="toggle-pw" onclick="alternarSenha('senha',this)" tabindex="-1">👁</button>
+            </div>
+        </div>
+
+        <div class="auth-input-group">
+            <label class="auth-label" for="confirmar_senha">Confirmar Senha</label>
+            <div class="password-wrap">
+                <input type="password" name="confirmar_senha" id="confirmar_senha" placeholder="repita a senha" required>
+                <button type="button" class="toggle-pw" onclick="alternarSenha('confirmar_senha',this)" tabindex="-1">👁</button>
+            </div>
+        </div>
+
+        <button type="submit" class="btn-auth">Redefinir Senha</button>
+    </form>
+
+    <div class="auth-footer">
+        <a href="/login">⬅ Voltar ao Login</a>
+    </div>
+</div>
+
+<script>
+function alternarSenha(id, btn) {
+    var i = document.getElementById(id);
+    i.type = i.type === 'password' ? 'text' : 'password';
+    btn.textContent = i.type === 'password' ? '👁' : '🙈';
+}
+document.getElementById('resetForm').addEventListener('submit', function(e) {
+    var s = document.getElementById('senha').value;
+    var c = document.getElementById('confirmar_senha').value;
+    if (s !== c) { e.preventDefault(); alert('As senhas não conferem!'); }
+    if (s.length < 4) { e.preventDefault(); alert('A senha deve ter pelo menos 4 caracteres.'); }
+});
+</script>
+</body>
+</html>

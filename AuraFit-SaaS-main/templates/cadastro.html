@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro - IRONIQ</title>
+    <link rel="stylesheet" href="/static/css/auth.css">
+</head>
+<body>
+<div class="auth-card auth-card-wide">
+    <div class="auth-logo"><img src="/static/logo.svg" alt="IRONIQ"></div>
+    <div class="auth-title">Criar Conta</div>
+    <p class="auth-subtitle">Preencha seus dados para continuar</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}{% for cat, msg in messages %}
+    <div class="alert alert-{{ 'erro' if cat in ['erro','error'] else 'sucesso' }}">{{ msg }}</div>
+    {% endfor %}{% endif %}
+    {% endwith %}
+    {% if erro %}<div class="alert alert-erro">{{ erro }}</div>{% endif %}
+    {% if sucesso %}<div class="alert alert-sucesso">{{ sucesso }}</div>{% endif %}
+
+    <form method="POST" action="/cadastro" id="formCadastro">
+        <div class="role-toggle">
+            <label class="role-opt active" onclick="selecionarRole('aluno')">
+                <input type="radio" name="tipo" value="aluno" checked> 🏋️ Aluno
+            </label>
+            <label class="role-opt" onclick="selecionarRole('personal')">
+                <input type="radio" name="tipo" value="personal"> 🎓 Personal Trainer
+            </label>
+        </div>
+
+        <div style="display:flex;gap:12px;">
+            <div class="auth-input-group" style="flex:1;">
+                <label class="auth-label" for="nome">Nome</label>
+                <input type="text" name="nome" id="nome" placeholder="Seu nome" required>
+            </div>
+            <div class="auth-input-group" style="flex:1;">
+                <label class="auth-label" for="sobrenome">Sobrenome</label>
+                <input type="text" name="sobrenome" id="sobrenome" placeholder="Seu sobrenome" required>
+            </div>
+        </div>
+
+        <div class="auth-input-group">
+            <label class="auth-label" for="email">E-mail</label>
+            <input type="email" name="email" id="email" placeholder="seu@email.com" required>
+        </div>
+
+        <div class="auth-input-group" id="cpf-group">
+            <label class="auth-label" for="cpf">CPF</label>
+            <input type="text" name="cpf" id="cpf" placeholder="000.000.000-00" maxlength="14" oninput="mascararCPF(this)">
+        </div>
+
+        <div class="auth-input-group">
+            <label class="auth-label" for="telefone">Telefone</label>
+            <input type="tel" name="telefone" id="telefone" placeholder="(11) 99999-9999" required>
+        </div>
+
+        <div class="auth-input-group">
+            <label class="auth-label" for="senha">Senha</label>
+            <div class="password-wrap">
+                <input type="password" name="senha" id="senha" placeholder="mínimo 6 caracteres" required oninput="medirForca(this.value)">
+                <button type="button" class="toggle-pw" onclick="alternarSenha('senha',this)" tabindex="-1">👁</button>
+            </div>
+            <div class="pw-strength" id="pw-strength">
+                <span class="seg" id="s1"></span><span class="seg" id="s2"></span><span class="seg" id="s3"></span>
+            </div>
+            <span class="pw-strength-label" id="pw-label"></span>
+        </div>
+
+        <div class="auth-row" style="margin-bottom:22px;">
+            <label><input type="checkbox" name="termos" value="1" required> Aceito os <a href="#" style="color:#CCFF00;">Termos & Condições</a></label>
+        </div>
+
+        <button type="submit" class="btn-auth">Criar Conta</button>
+    </form>
+
+    <div class="auth-footer">
+        Já tem uma conta? <a href="/login">Faça login</a>
+    </div>
+</div>
+
+<script>
+function alternarSenha(id, btn) {
+    var i = document.getElementById(id);
+    i.type = i.type === 'password' ? 'text' : 'password';
+    btn.textContent = i.type === 'password' ? '👁' : '🙈';
+}
+
+function selecionarRole(tipo) {
+    document.querySelectorAll('.role-opt').forEach(function(el){ el.classList.remove('active'); });
+    document.querySelector('.role-opt input[value="'+tipo+'"]').parentElement.classList.add('active');
+    document.querySelector('.role-opt input[value="'+tipo+'"]').checked = true;
+    var cpfGroup = document.getElementById('cpf-group');
+    var cpfInput = document.getElementById('cpf');
+    if (tipo === 'personal') {
+        cpfGroup.classList.add('field-hidden');
+        cpfInput.removeAttribute('required');
+    } else {
+        cpfGroup.classList.remove('field-hidden');
+        cpfInput.setAttribute('required', 'required');
+    }
+}
+
+function mascararCPF(input) {
+    var v = input.value.replace(/\D/g,'').slice(0,11);
+    var m = v;
+    if (v.length > 9) m = v.slice(0,3)+'.'+v.slice(3,6)+'.'+v.slice(6,9)+'-'+v.slice(9);
+    else if (v.length > 6) m = v.slice(0,3)+'.'+v.slice(3,6)+'.'+v.slice(6);
+    else if (v.length > 3) m = v.slice(0,3)+'.'+v.slice(3);
+    input.value = m;
+}
+
+function medirForca(senha) {
+    var s1 = document.getElementById('s1'), s2 = document.getElementById('s2'), s3 = document.getElementById('s3');
+    var label = document.getElementById('pw-label');
+    s1.className = 'seg'; s2.className = 'seg'; s3.className = 'seg';
+    if (!senha) { label.textContent = ''; return; }
+    var forca = 0;
+    if (senha.length >= 6) forca++;
+    if (senha.length >= 10) forca++;
+    if (/[a-z]/.test(senha) && /[A-Z]/.test(senha)) forca++;
+    if (/\d/.test(senha)) forca++;
+    if (/[^a-zA-Z0-9]/.test(senha)) forca++;
+    if (forca <= 2) { s1.className = 'seg weak'; label.textContent = 'Fraca'; label.style.color = '#EF4444'; }
+    else if (forca <= 4) { s1.className = 'seg medium'; s2.className = 'seg medium'; label.textContent = 'Média'; label.style.color = '#F59E0B'; }
+    else { s1.className = 'seg strong'; s2.className = 'seg strong'; s3.className = 'seg strong'; label.textContent = 'Forte'; label.style.color = '#10B981'; }
+}
+
+document.getElementById('formCadastro').addEventListener('submit', function(e) {
+    var tipo = document.querySelector('input[name="tipo"]:checked').value;
+    if (tipo === 'aluno') {
+        var cpf = document.getElementById('cpf').value.replace(/\D/g,'');
+        if (cpf.length !== 11) { e.preventDefault(); alert('CPF deve ter 11 dígitos.'); return; }
+    }
+});
+</script>
+</body>
+</html>

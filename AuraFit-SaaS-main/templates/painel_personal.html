@@ -2,164 +2,585 @@
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
-    <title>AuraFit - Painel do Personal</title>
+    <title>IRONIQ — Painel do Personal</title>
+    <link rel="stylesheet" href="/static/global.css">
     <style>
-        body {
-            background: #050505;
-            color: #e0e0e0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            margin: 0;
-            padding: 20px;
-        }
-        body::before {
-            content: '';
-            position: fixed;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
-            background:
-                radial-gradient(ellipse at 20% 50%, rgba(158, 133, 103, 0.06) 0%, transparent 50%),
-                radial-gradient(ellipse at 80% 20%, rgba(158, 133, 103, 0.04) 0%, transparent 50%);
-            pointer-events: none;
-            z-index: -1;
-        }
-        .container {
-            max-width: 1300px;
-            margin: 0 auto;
-        }
+        body { padding: 0; margin: 0; background: #0E1111; color: #E8EAED; }
+        .container { max-width: 1300px; margin: 0 auto; padding: 24px 20px 40px; }
+
+        /* ---- HEADER ---- */
         .header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background: #151515;
-            backdrop-filter: blur(20px);
-            padding: 15px 25px;
-            border-radius: 8px;
-            margin-bottom: 25px;
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            border-left: 5px solid #9E8567;
+            background: #1A1D1D;
+            border: 1px solid #2A2E2E;
+            border-radius: 12px;
+            padding: 16px 24px;
+            margin-bottom: 24px;
+            border-left: 4px solid #CCFF00;
         }
-        h1, h2 {
+        .header-left { display: flex; flex-direction: column; gap: 8px; }
+        .header-left h1 {
             margin: 0;
-            color: #F5F5F5;
+            color: #E8EAED;
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
-        h1 { font-size: 24px; display: flex; align-items: center; gap: 10px; }
-        h2 { font-size: 18px; margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
-        .btn {
-            padding: 8px 16px;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-            font-weight: bold;
-            text-decoration: none;
+        .header-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .header-profile .avatar {
+            width: 36px; height: 36px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid rgba(204, 255, 0, 0.2);
+            flex-shrink: 0;
+        }
+        .header-profile .avatar-fallback {
+            width: 36px; height: 36px;
+            border-radius: 50%;
+            background: #0E1111;
+            border: 2px solid rgba(204, 255, 0, 0.15);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 700;
+            color: #CCFF00;
+            flex-shrink: 0;
+        }
+        .header-profile .name {
+            color: #E8EAED;
             font-size: 14px;
-            transition: background 0.2s;
+            font-weight: 600;
+        }
+        .header-profile .role {
+            color: #6B7280;
+            font-size: 12px;
+        }
+        .plan-badge {
+            display: inline-block;
+            padding: 3px 10px;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-radius: 6px;
+        }
+        .plan-badge.start { background: rgba(142, 154, 166, 0.15); color: #8E9AA6; }
+        .plan-badge.pro { background: rgba(163, 255, 0, 0.12); color: #A3FF00; border: 1px solid rgba(163, 255, 0, 0.2); }
+        .plan-badge.elite { background: rgba(255, 215, 0, 0.12); color: #FFD700; border: 1px solid rgba(255, 215, 0, 0.2); }
+        .plan-badge.VIP { background: rgba(255, 215, 0, 0.18); color: #FFD700; border: 1px solid #FFD700; }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .header-right .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .header-right .btn-primary-header {
+            background: #CCFF00;
+            color: #0E1111;
+            font-weight: 700;
+            border: none;
+        }
+        .header-right .btn-primary-header:hover {
+            background: #b8e600;
+        }
+        .header-right .btn-outline-header {
+            background: transparent;
+            border: 1px solid #2A2E2E;
+            color: #E8EAED;
+            font-weight: 600;
+        }
+        .header-right .btn-outline-header:hover {
+            border-color: #CCFF00;
+            color: #CCFF00;
+        }
+
+        /* ---- SECTION TITLES ---- */
+        h2 {
+            margin: 0 0 16px 0;
+            color: #E8EAED;
+            font-size: 17px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* ---- CARDS ---- */
+        .card-custom {
+            background: #1A1D1D;
+            border: 1px solid #2A2E2E;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 24px;
+        }
+
+        /* ---- EMPTY STATE ---- */
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+        }
+        .empty-state .empty-icon {
+            font-size: 48px;
+            margin-bottom: 12px;
+            opacity: 0.6;
+        }
+        .empty-state h3 {
+            color: #E8EAED;
+            font-size: 18px;
+            margin: 0 0 6px;
+            font-weight: 700;
+        }
+        .empty-state p {
+            color: #6B7280;
+            font-size: 14px;
+            margin: 0;
+            line-height: 1.5;
+        }
+        .empty-state p strong { color: #CCFF00; }
+
+        /* ===== PERFORMANCE POR PLANO ===== */
+        .plan-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        .plan-card-item {
+            background: #1A1D1D;
+            border: 1px solid #2A2E2E;
+            border-radius: 12px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            transition: border-color 0.2s;
+        }
+        .plan-card-item:hover {
+            border-color: #CCFF00;
+        }
+        .plan-card-item.elite {
+            border-left: 4px solid #FFD700;
+        }
+        .plan-card-item.elite:hover {
+            border-color: #FFD700;
+            border-left-width: 4px;
+        }
+        .plan-card-item.pro {
+            border-left: 4px solid #A3FF00;
+        }
+        .plan-card-item.pro:hover {
+            border-color: #A3FF00;
+            border-left-width: 4px;
+        }
+        .plan-card-item.start {
+            border-left: 4px solid #8E9AA6;
+        }
+        .plan-card-item.start:hover {
+            border-color: #8E9AA6;
+            border-left-width: 4px;
+        }
+        .plan-card-icon {
+            font-size: 32px;
+            line-height: 1;
+        }
+        .plan-card-name {
+            font-size: 18px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+        .plan-card-item.elite .plan-card-name { color: #FFD700; }
+        .plan-card-item.pro .plan-card-name { color: #A3FF00; }
+        .plan-card-item.start .plan-card-name { color: #8E9AA6; }
+        .plan-card-stats {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 8px;
+        }
+        .plan-card-count {
+            font-size: 32px;
+            font-weight: 800;
+            color: #E8EAED;
+            line-height: 1;
+        }
+        .plan-card-label {
+            font-size: 12px;
+            color: #6B7280;
+            font-weight: 500;
+        }
+        .plan-card-dominance {
+            font-size: 14px;
+            font-weight: 700;
+            color: #6B7280;
+        }
+        .plan-card-item.elite .plan-card-dominance { color: #FFD700; }
+        .plan-card-item.pro .plan-card-dominance { color: #A3FF00; }
+        .plan-card-item.start .plan-card-dominance { color: #8E9AA6; }
+        .plan-card-bar {
+            width: 100%;
+            height: 6px;
+            background: #0E1111;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        .plan-card-bar-fill {
+            height: 100%;
+            border-radius: 3px;
+            transition: width 0.6s ease;
+        }
+        .plan-card-item.elite .plan-card-bar-fill { background: #FFD700; }
+        .plan-card-item.pro .plan-card-bar-fill { background: #A3FF00; }
+        .plan-card-item.start .plan-card-bar-fill { background: #8E9AA6; }
+
+        /* ===== STUDENT CARD GRID ===== */
+        .student-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 16px;
+            margin-top: 4px;
+        }
+        .student-card {
+            background: #1A1D1D;
+            border: 1px solid #2A2E2E;
+            border-radius: 12px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            transition: border-color 0.2s;
+        }
+        .student-card:hover {
+            border-color: rgba(204, 255, 0, 0.3);
+        }
+        .student-card-top {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .student-avatar {
+            width: 48px; height: 48px;
+            min-width: 48px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 2px solid rgba(204, 255, 0, 0.15);
+            flex-shrink: 0;
+        }
+        .student-avatar-img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+        }
+        .student-avatar-fallback {
+            width: 100%; height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            font-weight: 700;
+            color: #CCFF00;
+            background: #0E1111;
+            text-transform: uppercase;
+        }
+        .student-card-header { flex: 1; min-width: 0; }
+        .student-name {
+            font-size: 15px;
+            font-weight: 700;
+            color: #E8EAED;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .student-meta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 3px;
+            flex-wrap: wrap;
+        }
+        .plan-badge-sm {
+            display: inline-block;
+            padding: 2px 8px;
+            font-size: 9px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-radius: 4px;
+        }
+        .plan-badge-sm.start { background: rgba(142, 154, 166, 0.15); color: #8E9AA6; }
+        .plan-badge-sm.pro { background: rgba(163, 255, 0, 0.12); color: #A3FF00; }
+        .plan-badge-sm.elite { background: rgba(255, 215, 0, 0.12); color: #FFD700; }
+        .plan-badge-sm.VIP { background: rgba(255, 215, 0, 0.18); color: #FFD700; }
+        .student-validade {
+            font-size: 11px;
+            color: #6B7280;
+        }
+        .student-card-body {
+            font-size: 13px;
+            line-height: 1.4;
+        }
+        .student-alert {
+            color: #F87171;
+            background: rgba(239, 68, 68, 0.08);
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+        }
+        .student-ok {
+            color: #A3FF00;
+            font-size: 12px;
+        }
+        .student-goal {
+            color: #E8EAED;
+            margin-top: 4px;
+            font-size: 12px;
+            opacity: 0.8;
+        }
+        .student-card-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px 12px;
+            background: rgba(0,0,0,0.15);
+            padding: 10px 12px;
+            border-radius: 8px;
+        }
+        .info-item { min-width: 0; }
+        .info-label {
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #6B7280;
+            display: block;
+        }
+        .info-value {
+            font-size: 12px;
+            color: #B0B8C0;
+            word-break: break-all;
+        }
+        .student-card-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            align-items: center;
+        }
+        .student-card-actions .btn-sm {
+            font-size: 11px;
+            padding: 6px 12px;
+            border: 1px solid #2A2E2E;
+            background: transparent;
+            color: #B0B8C0;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+        .student-card-actions .btn-sm:hover {
+            border-color: #CCFF00;
+            color: #CCFF00;
+            background: rgba(204, 255, 0, 0.05);
+        }
+        .btn-remove {
+            border-color: rgba(239, 68, 68, 0.2) !important;
+            color: #F87171 !important;
+        }
+        .btn-remove:hover {
+            border-color: #F87171 !important;
+            background: rgba(239, 68, 68, 0.08) !important;
+        }
+        .action-group-right {
+            margin-left: auto;
+        }
+        .student-card-expand { margin-top: auto; }
+        .expand-trigger {
+            width: 100%;
+            padding: 8px;
+            background: transparent;
+            border: 1px solid #2A2E2E;
+            color: #6B7280;
+            font-size: 11px;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.2s;
+            text-align: center;
+            font-weight: 600;
+        }
+        .expand-trigger:hover {
+            background: rgba(204, 255, 0, 0.04);
+            color: #CCFF00;
+        }
+        .expand-content {
+            display: none;
+            padding-top: 10px;
+            gap: 8px;
+            flex-direction: column;
+        }
+        .student-card-expand.open .expand-content { display: flex; }
+        .expand-form { margin: 0; }
+        .expand-row {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+        .expand-row select,
+        .input-senha {
+            flex: 1;
+            padding: 6px 8px;
+            background: #0E1111;
+            color: #E8EAED;
+            border: 1px solid #2A2E2E;
+            font-size: 12px;
+            border-radius: 6px;
+            outline: none;
+        }
+        .input-senha::placeholder { color: #555; }
+        .btn-reset-sm {
+            font-size: 11px;
+            padding: 6px 10px;
+            border: 1px solid #2A2E2E;
+            background: transparent;
+            color: #B0B8C0;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.2s;
             white-space: nowrap;
         }
-        .btn-primary { background-color: #9E8567; color: #000000; font-weight: bold; }
-        .btn-primary:hover { background-color: #7A6A4F; }
-        .btn-danger { background-color: #8B3A3A; color: #E0E0E0; text-align: center; }
-        .btn-danger:hover { background-color: #6B2A2A; }
-        .btn-success { background: linear-gradient(135deg, #9E8567, #7A6A4F); color: #000000; }
-        .btn-success:hover { background: linear-gradient(135deg, #7A6A4F, #5A4D3A); transform: translateY(-2px); box-shadow: 0 8px 25px rgba(158, 133, 103, 0.3); }
-        .btn-secondary { background-color: #222222; color: #E0E0E0; border: 1px solid #9E8567; }
-        .btn-secondary:hover { background-color: #444; }
-        .card {
-            background: #151515;
-            backdrop-filter: blur(20px);
-            padding: 20px;
-            border-radius: 8px;
-            margin-bottom: 25px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
-            overflow-x: auto;
-            border: 1px solid rgba(255, 255, 255, 0.06);
+        .btn-reset-sm:hover {
+            border-color: #CCFF00;
+            color: #CCFF00;
+            background: rgba(204, 255, 0, 0.05);
         }
-        table {
+
+        /* ---- TABLES INSIDE CARDS ---- */
+        .card-custom table {
             width: 100%;
             border-collapse: collapse;
-            margin-top: 10px;
+            margin-top: 8px;
         }
-        th, td {
-            padding: 12px 10px;
+        .card-custom th, .card-custom td {
+            padding: 10px 8px;
             text-align: left;
-            border-bottom: 1px solid #2d2d2d;
+            border-bottom: 1px solid #2A2E2E;
             white-space: nowrap;
+            font-size: 13px;
         }
-        th {
-            background: #151515;
-            color: #9E8567;
+        .card-custom th {
+            color: #6B7280;
             font-weight: 600;
             text-transform: uppercase;
             font-size: 11px;
             letter-spacing: 0.5px;
         }
-        tr:hover { background-color: #252525; }
-        .badge {
-            padding: 6px 10px;
-            border-radius: 4px;
-            font-size: 11px;
-            font-weight: bold;
-            white-space: nowrap;
+        .card-custom tr:hover td { background: rgba(204, 255, 0, 0.03); }
+
+        /* ---- two-column layout ---- */
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
         }
-        .badge-danger { background-color: #8B3A3A; color: #E0E0E0; }
-        .badge-success { background: linear-gradient(135deg, #9E8567, #7A6A4F); color: #000000; }
-        
-        .input-reset {
-            padding: 5px;
-            width: 90px;
-            border-radius: 4px;
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            background: #1a1a1a;
-            color: #E0E0E0;
+        .two-col > div {
+            background: rgba(0,0,0,0.2);
+            padding: 16px;
+            border-radius: 8px;
+        }
+        .two-col h3 {
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin: 0 0 12px;
+        }
+
+        /* ---- ALERT ITEMS ---- */
+        .alert-item {
+            background: rgba(255, 144, 0, 0.04);
+            border: 1px solid rgba(255, 144, 0, 0.12);
+            border-radius: 12px;
+            padding: 14px 16px;
+            margin-bottom: 10px;
+        }
+        .alert-item-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+        }
+        .alert-item strong { color: #CCFF00; }
+        .alert-item .time { color: #6B7280; font-size: 12px; margin-left: 8px; }
+        .alert-pre {
+            background: rgba(0,0,0,0.3);
+            padding: 10px;
+            border-radius: 6px;
+            margin: 8px 0 0 0;
+            font-size: 13px;
+            color: #ddd;
+            white-space: pre-wrap;
+            font-family: inherit;
+        }
+        .btn-visualized {
+            background: transparent;
+            color: #E8EAED;
+            border: 1px solid #2A2E2E;
+            border-radius: 8px;
+            padding: 4px 12px;
             font-size: 12px;
-        }
-        .btn-reset {
-            padding: 5px 10px;
-            background-color: #9E8567;
-            color: #000000;
-            border: none;
-            border-radius: 4px;
+            font-weight: 600;
             cursor: pointer;
-            font-size: 12px;
-            font-weight: bold;
+            transition: all 0.2s;
         }
-        .btn-reset:hover { background-color: #7A6A4F; }
-        select {
-            padding: 6px;
-            background: #1a1a1a;
-            color: #E0E0E0;
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            border-radius: 4px;
-            font-size: 12px;
+        .btn-visualized:hover {
+            border-color: #CCFF00;
+            color: #CCFF00;
+            background: #1A1D1D;
         }
+
+        /* ---- CHAT ---- */
         .chat-float-btn {
             position: fixed;
             bottom: 24px;
             right: 24px;
             width: 56px;
             height: 56px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #9E8567, #7A6A4F);
-            color: #E0E0E0;
+            background: #CCFF00;
+            color: #000;
             border: none;
+            border-radius: 50%;
             font-size: 24px;
             cursor: pointer;
-            box-shadow: 0 4px 16px rgba(158, 133, 103, 0.4);
             z-index: 9999;
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: all 0.3s;
+            transition: transform 0.2s, background 0.2s;
         }
         .chat-float-btn:hover {
-            transform: scale(1.08);
-            box-shadow: 0 6px 24px rgba(158, 133, 103, 0.5);
+            transform: scale(1.05);
+            background: #b8e600;
         }
         .chat-float-btn .badge-float {
             position: absolute;
             top: -4px;
             right: -4px;
-            background: #8B3A3A;
-            color: #E0E0E0;
+            background: #EF4444;
+            color: #fff;
             font-size: 11px;
             font-weight: 700;
             padding: 2px 6px;
@@ -175,8 +596,8 @@
             right: 24px;
             width: 320px;
             max-height: 420px;
-            background-color: #1e1e1e;
-            border: 1px solid #333;
+            background: #1A1D1D;
+            border: 1px solid #2A2E2E;
             border-radius: 12px;
             box-shadow: 0 8px 32px rgba(0,0,0,0.6);
             z-index: 9998;
@@ -186,8 +607,8 @@
         .chat-panel.show { display: flex; }
         .chat-panel-header {
             padding: 14px 16px;
-            background: #9E8567;
-            color: #E0E0E0;
+            background: #CCFF00;
+            color: #000;
             font-weight: 700;
             font-size: 14px;
             display: flex;
@@ -197,10 +618,10 @@
         .chat-panel-header .close-btn {
             background: none;
             border: none;
-            color: #E0E0E0;
+            color: #000;
             font-size: 18px;
             cursor: pointer;
-            opacity: 0.8;
+            opacity: 0.7;
         }
         .chat-panel-header .close-btn:hover { opacity: 1; }
         .chat-panel-body {
@@ -213,73 +634,211 @@
             align-items: center;
             gap: 10px;
             padding: 12px 14px;
-            color: #E0E0E0;
+            color: #E8EAED;
             text-decoration: none;
             font-size: 14px;
             font-weight: 600;
             border-radius: 8px;
         }
         .chat-panel-body a:hover {
-            background-color: rgba(158, 133, 103, 0.12);
-            color: #9E8567;
+            background: rgba(204, 255, 0, 0.08);
+            color: #CCFF00;
         }
         .chat-panel-body .panel-title {
             padding: 8px 14px 10px;
             font-size: 11px;
             text-transform: uppercase;
             letter-spacing: 0.5px;
-            color: #A0A0A0;
+            color: #6B7280;
             font-weight: 600;
-            border-bottom: 1px solid #333;
+            border-bottom: 1px solid #2A2E2E;
             margin-bottom: 4px;
         }
-        .unread-badge {
+
+        /* ===== UPGRADE MODAL ===== */
+        .upgrade-overlay {
             display: none;
-            background: #8B3A3A;
-            color: #E0E0E0;
-            font-size: 10px;
-            font-weight: 700;
-            padding: 2px 6px;
-            border-radius: 10px;
-            margin-left: 4px;
-            vertical-align: top;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 99999;
+            justify-content: center;
+            align-items: center;
         }
-        .top-logo {
+        .upgrade-overlay.show { display: flex; }
+        .upgrade-modal {
+            background: #1A1D1D;
+            border: 1px solid #2A2E2E;
+            border-radius: 16px;
+            padding: 36px;
+            max-width: 480px;
+            width: 90%;
             text-align: center;
-            padding: 20px 0 12px;
-            background: #151515;
-            backdrop-filter: blur(20px);
-            border-bottom: 1px solid rgba(158, 133, 103, 0.1);
-            position: relative;
-            z-index: 1;
+            box-shadow: 0 8px 60px rgba(0,0,0,0.6);
         }
-        .top-logo img {
-            max-width: 100%;
-            max-height: 40px;
-            width: auto;
+        .upgrade-modal h2 {
+            color: #CCFF00;
+            font-size: 20px;
+            margin-bottom: 12px;
+            margin-top: 0;
+        }
+        .upgrade-modal p { color: #6B7280; font-size: 14px; margin-bottom: 24px; line-height: 1.6; }
+        .upgrade-modal .lock-icon { font-size: 48px; margin-bottom: 16px; }
+        .upgrade-modal .btn-upgrade {
             display: inline-block;
+            padding: 14px 32px;
+            background: #CCFF00;
+            color: #000;
+            font-weight: 700;
+            font-size: 16px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+        .upgrade-modal .btn-upgrade:hover { background: #b8e600; }
+        .upgrade-modal .btn-close {
+            margin-top: 16px;
+            display: inline-block;
+            background: none;
+            border: 1px solid #2A2E2E;
+            color: #6B7280;
+            font-size: 13px;
+            padding: 8px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        .upgrade-modal .btn-close:hover { color: #E8EAED; border-color: #CCFF00; }
+        .planos-tabela {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        .plano-card-modal {
+            background: rgba(0,0,0,0.3);
+            padding: 14px 18px;
+            border-radius: 8px;
+            text-align: left;
+            min-width: 120px;
+            flex: 1;
+            border-left: 3px solid transparent;
+        }
+        .plano-card-modal.start { border-left-color: #8E9AA6; }
+        .plano-card-modal.pro { border-left-color: #A3FF00; }
+        .plano-card-modal.elite { border-left-color: #FFD700; }
+        .plano-card-modal .nome { font-weight: 700; font-size: 14px; color: #E8EAED; margin-bottom: 4px; }
+        .plano-card-modal .recursos { font-size: 11px; color: #6B7280; }
+
+        /* ---- RESPONSIVE ---- */
+        @media (max-width: 768px) {
+            .header { flex-direction: column; gap: 14px; text-align: center; padding: 12px 16px; }
+            .header-left { align-items: center; }
+            .header-left h1 { font-size: 18px; }
+            .header-profile { justify-content: center; flex-wrap: wrap; }
+            .header-right { justify-content: center; width: 100%; }
+            .plan-cards { grid-template-columns: 1fr; }
+            .two-col { grid-template-columns: 1fr; }
+            .chat-panel { right: 10px; width: calc(100% - 20px); max-height: 350px; }
+            .chat-float-btn { right: 12px; bottom: 12px; width: 48px; height: 48px; font-size: 20px; }
+            .student-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 480px) {
+            .header-left h1 { font-size: 15px; }
+            .empty-state { padding: 24px 12px; }
+            .empty-state .empty-icon { font-size: 36px; }
+            .empty-state h3 { font-size: 15px; }
         }
     </style>
-    <link rel="stylesheet" href="/static/global.css">
 </head>
 <body>
 
 <div class="top-logo">
-    <img src="/static/logo.svg" alt="AuraFit">
+    <img src="/static/logo.svg" alt="IRONIQ">
 </div>
 
 <div class="container">
 
+    <!-- ===== HEADER ===== -->
     <div class="header">
-        <h1>🚀 AURAFIT PROFESSOR</h1>
-        <div>
-            <a href="{{ url_for('personal_agenda') }}" class="btn btn-primary">🗓️ Gerenciar Minha Agenda</a>
-            <a href="{{ url_for('logout') }}" class="btn btn-danger" style="margin-left: 10px;">Sair</a>
+        <div class="header-left">
+            <h1>IRONIQ PROFESSOR</h1>
+            {% if current_user %}
+            <div class="header-profile">
+                {% if current_user.foto_perfil %}
+                {% set pf = '/' + current_user.foto_perfil if not current_user.foto_perfil.startswith('/') else current_user.foto_perfil %}
+                <img src="{{ pf }}" class="avatar">
+                {% else %}
+                <span class="avatar-fallback">{{ current_user.nome[:1] }}{{ current_user.sobrenome[:1] }}</span>
+                {% endif %}
+                <span class="name">{{ current_user.nome }} {{ current_user.sobrenome }}</span>
+                <span class="role">({{ current_user.role }})</span>
+                <span class="plan-badge {{ current_user.plano_assinatura }}">{{ current_user.plano_assinatura }}</span>
+            </div>
+            {% endif %}
+        </div>
+        <div class="header-right">
+            <a href="{{ url_for('ver_perfil', email=current_user.email) }}" class="btn btn-primary-header">Meu Perfil</a>
+            <a href="{{ url_for('meu_plano') }}" class="btn btn-outline-header">Plano</a>
+            <a href="{{ url_for('personal_agenda') }}" class="btn btn-primary-header">Agenda</a>
+            <a href="{{ url_for('personal_feed') }}" class="btn btn-outline-header">Feed</a>
+            <a href="{{ url_for('logout') }}" class="btn btn-outline-header" style="border-color:rgba(239,68,68,0.3);color:#F87171;">Sair</a>
         </div>
     </div>
 
-    <div class="card">
-        <h2>🔔 Novas Fichas Aguardando Análise Técnica</h2>
+    <!-- ===== PERFORMANCE POR PLANO ===== -->
+    <h2>Performance por Plano</h2>
+    <div class="plan-cards">
+        <div class="plan-card-item elite">
+            <div class="plan-card-icon">💎</div>
+            <div class="plan-card-name">Elite</div>
+            <div class="plan-card-stats">
+                <div style="display:flex;align-items:baseline;gap:6px;">
+                    <span class="plan-card-count">{{ planos_data.elite.count }}</span>
+                    <span class="plan-card-label">alunos</span>
+                </div>
+                <span class="plan-card-dominance">{{ planos_data.elite.dominance }}%</span>
+            </div>
+            <div class="plan-card-bar">
+                <div class="plan-card-bar-fill" style="width:{{ planos_data.elite.dominance }}%"></div>
+            </div>
+        </div>
+        <div class="plan-card-item pro">
+            <div class="plan-card-icon">🔥</div>
+            <div class="plan-card-name">Pro</div>
+            <div class="plan-card-stats">
+                <div style="display:flex;align-items:baseline;gap:6px;">
+                    <span class="plan-card-count">{{ planos_data.pro.count }}</span>
+                    <span class="plan-card-label">alunos</span>
+                </div>
+                <span class="plan-card-dominance">{{ planos_data.pro.dominance }}%</span>
+            </div>
+            <div class="plan-card-bar">
+                <div class="plan-card-bar-fill" style="width:{{ planos_data.pro.dominance }}%"></div>
+            </div>
+        </div>
+        <div class="plan-card-item start">
+            <div class="plan-card-icon">⚡</div>
+            <div class="plan-card-name">Start</div>
+            <div class="plan-card-stats">
+                <div style="display:flex;align-items:baseline;gap:6px;">
+                    <span class="plan-card-count">{{ planos_data.start.count }}</span>
+                    <span class="plan-card-label">alunos</span>
+                </div>
+                <span class="plan-card-dominance">{{ planos_data.start.dominance }}%</span>
+            </div>
+            <div class="plan-card-bar">
+                <div class="plan-card-bar-fill" style="width:{{ planos_data.start.dominance }}%"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== NOTIFICATIONS ===== -->
+    <div class="card-custom">
+        <h2>Novas Fichas Aguardando Análise Técnica</h2>
         {% if pendentes %}
         <table>
             <thead>
@@ -295,128 +854,208 @@
                 <tr>
                     <td>
                         <strong>{{ t.nome }} {{ t.sobrenome }}</strong><br>
-                        <span style="font-size: 12px; color: #A0A0A0;">{{ t.usuario_email }}</span>
+                        <span style="font-size: 12px; color: #6B7280;">{{ t.usuario_email }}</span>
                     </td>
                     <td>{{ t.objetivo }}</td>
-                    <td><span style="color: #9E8567;">{{ t.foco }}</span></td>
+                    <td><span style="color: #CCFF00; font-weight:600;">{{ t.foco }}</span></td>
                     <td>
-                        <a href="{{ url_for('personal_revisar_treino', id_treino=t.id) }}" class="btn btn-success" style="font-size: 12px; padding: 6px 12px;">🔍 Ajustar & Ativar Ficha</a>
+                        <a href="{{ url_for('personal_revisar_treino', id_treino=t.id) }}" class="btn" style="font-size: 12px; padding: 6px 12px;">Ajustar & Ativar Ficha</a>
                     </td>
                 </tr>
                 {% endfor %}
             </tbody>
         </table>
-        {% else: %}
-        <p style="color: #A0A0A0; margin: 10px 0 0 0;">Nenhuma ficha pendente de revisão no momento.</p>
+        {% else %}
+        <div class="empty-state">
+            <div class="empty-icon">✅</div>
+            <h3>Tudo limpo por aqui!</h3>
+            <p>Nenhuma ficha pendente de revisão. Bom trabalho, <strong>{{ current_user.nome }}</strong>!</p>
+        </div>
         {% endif %}
     </div>
 
+    <!-- ===== CENTRAL DE COMANDOS ===== -->
+    <div class="card-custom" style="border-left: 3px solid #CCFF00;">
+        <h2>Central de Comandos / Aprovações</h2>
+        <p style="color: #6B7280; font-size: 13px; margin-top: -8px; margin-bottom: 16px;">Solicitações de alunos aguardando sua análise.</p>
+
+        <div class="two-col">
+            <!-- Treinos -->
+            <div>
+                <h3 style="color: #CCFF00;">Treinos para Aprovar</h3>
+                {% if pendentes %}
+                <table>
+                    <thead><tr><th>Aluno</th><th>Data</th><th>Ação</th></tr></thead>
+                    <tbody>
+                        {% for t in pendentes %}
+                        <tr>
+                            <td><strong>{{ t.nome }} {{ t.sobrenome }}</strong><br><span style="font-size:10px;color:#6B7280;">{{ t.objetivo }}</span></td>
+                            <td style="font-size:11px;color:#6B7280;">{{ t.data_criacao[:10] }}</td>
+                            <td><a href="{{ url_for('personal_revisar_treino', id_treino=t.id) }}" class="btn" style="font-size:11px;padding:4px 10px;">Revisar</a></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                {% else %}
+                <p style="color: #555; font-size: 12px; margin: 0;">Nenhum treino pendente.</p>
+                {% endif %}
+            </div>
+
+            <!-- Dietas -->
+            <div>
+                <h3 style="color: #FFD700;">Dietas para Aprovar</h3>
+                {% if pedidos_dieta %}
+                <table>
+                    <thead><tr><th>Aluno</th><th>Dados</th><th>Ações</th></tr></thead>
+                    <tbody>
+                        {% for d in pedidos_dieta %}
+                        <tr>
+                            <td><strong>{{ d.nome }} {{ d.sobrenome }}</strong></td>
+                            <td style="font-size:11px;color:#6B7280;">
+                                {{ d.objetivo }}<br>
+                                {{ d.peso or '--' }} kg | {{ d.calorias_alvo or '--' }} kcal<br>
+                                {{ d.nivel_atividade or '--' }}<br>
+                                {% if d.restricoes %}{{ d.restricoes }}{% endif %}
+                            </td>
+                            <td>
+                                <div style="display:flex;gap:4px;flex-wrap:wrap;">
+                                    <a href="{{ url_for('personal_dieta', email_aluno=d.aluno_email) }}" class="btn" style="font-size:10px;padding:4px 8px;">Gerar com IA</a>
+                                    <a href="{{ url_for('aprovar_dieta', dieta_id=d.id) }}" class="btn" style="font-size:10px;padding:4px 8px;background:transparent;border:1px solid #A3FF00;color:#A3FF00;">Aprovar</a>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                {% else %}
+                <p style="color: #555; font-size: 12px; margin: 0;">Nenhuma dieta pendente.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== ALERTAS ===== -->
     {% if alertas %}
-    <div class="card" style="border-left: 4px solid #9E8567;">
-        <h2 style="color: #F5F5F5;">⚠️ Alertas de Observações dos Alunos</h2>
-        <p style="color: #A0A0A0; font-size: 13px; margin-top: -10px; margin-bottom: 15px;">Alunos relataram dores, desconforto ou dificuldade nos treinos abaixo.</p>
+    <div class="card-custom" style="border-left: 3px solid #CCFF00;">
+        <h2>Alertas de Observações dos Alunos</h2>
+        <p style="color: #6B7280; font-size: 13px; margin-top: -10px; margin-bottom: 15px;">Alunos relataram dores, desconforto ou dificuldade nos treinos abaixo.</p>
         {% for a in alertas %}
-        <div style="background: rgba(255, 144, 0, 0.06); border: 1px solid rgba(255, 144, 0, 0.15); border-radius: 8px; padding: 14px 16px; margin-bottom: 10px;" id="alerta-{{ a.id }}">
-            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;">
+        <div class="alert-item" id="alerta-{{ a.id }}">
+            <div class="alert-item-top">
                 <div>
-                    <strong style="color: #9E8567;">👤 {{ a.nome }} {{ a.sobrenome }}</strong>
-                    <span style="color: #A0A0A0; font-size: 12px; margin-left: 8px;">{{ a.data_execucao }}</span>
-                    <span style="color: #A0A0A0; font-size: 12px; margin-left: 8px;">{{ a.tipo_treino }}</span>
+                    <strong>{{ a.nome }} {{ a.sobrenome }}</strong>
+                    <span class="time">{{ a.data_execucao }}</span>
+                    <span class="time">{{ a.tipo_treino }}</span>
                 </div>
                 <div style="display: flex; gap: 6px; flex-shrink: 0;">
-                    <button onclick="marcarVisualizado({{ a.id }})" style="background: rgba(255,255,255,0.08); color: #E0E0E0; border: 1px solid #555; border-radius: 6px; padding: 4px 12px; font-size: 12px; font-weight: 600; cursor: pointer;">✓ Visualizado</button>
-                    <a href="{{ url_for('ver_treino_compartilhado', email_aluno=a.usuario_email) }}" class="btn btn-primary" style="font-size: 11px; padding: 4px 10px; text-decoration: none;">📋 Ver Evolução</a>
+                    <button onclick="marcarVisualizado({{ a.id }})" class="btn-visualized">Visualizado</button>
+                    <a href="{{ url_for('ver_treino_compartilhado', email_aluno=a.usuario_email) }}" class="btn" style="font-size: 11px; padding: 4px 10px; text-decoration: none;">Ver Evolução</a>
                 </div>
             </div>
-            <pre style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 6px; margin: 8px 0 0 0; font-size: 13px; color: #ddd; white-space: pre-wrap; font-family: inherit;">{{ a.cargas_anotadas }}</pre>
+            <pre class="alert-pre">{{ a.cargas_anotadas }}</pre>
         </div>
         {% endfor %}
     </div>
     {% endif %}
 
-    <div class="card">
-        <h2>👥 Meus Alunos Ativos</h2>
-        <table>
-            <thead>
-                <tr>
-                    <th>Ficha Técnica / Aluno</th>
-                    <th>Restrições & Saúde (Salvo)</th>
-                    <th>Ficha Atual</th>
-                    <th>Controle Corporal</th>
-                    <th>Evolução Prática</th>
-                    <th>Renovar / Alterar Nível</th>
-                    <th>Ação</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for aluno in alunos %}
-                <tr>
-                    <td>
-                        <strong>{{ aluno.nome }} {{ aluno.sobrenome }}</strong><br>
-                        <span style="font-size: 11px; color: #A0A0A0;">Vence em: {{ aluno.data_validade if aluno.data_validade else 'Sem ficha ativa' }}</span>
-                    </td>
-                    <td>
-                        {% if aluno.limitacoes and aluno.limitacoes != 'Nenhuma' %}
-                        <span class="badge badge-danger">⚠️ Restrição: {{ aluno.limitacoes }}</span>
+    <!-- ===== MEUS ALUNOS ATIVOS ===== -->
+    <div class="card-custom">
+        <h2>Meus Alunos Ativos</h2>
+        <div class="student-grid">
+            {% for aluno in alunos %}
+            <div class="student-card">
+                <div class="student-card-top">
+                    <div class="student-avatar">
+                        {% if aluno.foto_perfil %}
+                        {% set sf = '/' + aluno.foto_perfil if not aluno.foto_perfil.startswith('/') else aluno.foto_perfil %}
+                        <img src="{{ sf }}" class="student-avatar-img">
                         {% else %}
-                        <span class="badge badge-success">✅ Sem restrições médicas</span>
+                        <span class="student-avatar-fallback">{{ aluno.nome[:1] }}{{ aluno.sobrenome[:1] }}</span>
                         {% endif %}
-                    </td>
-                    <td>
-                        {% if aluno.data_validade %}
-                        <a href="{{ url_for('ver_treino_compartilhado', email_aluno=aluno.email) }}" class="btn btn-secondary" style="font-size: 12px; padding: 5px 10px;">📄 Ver Ficha Atual</a>
-                        {% else %}
-                        <span style="color: #A0A0A0; font-size: 12px;">Nenhuma</span>
-                        {% endif %}
-                    </td>
-                    <td>
-                        <a href="{{ url_for('progresso_aluno', email_aluno=aluno.email) }}" class="btn btn-secondary" style="font-size: 12px; padding: 5px 10px;">⚖️ Avaliação Física</a>
-                    </td>
-                    <td>
-                        {% if aluno.data_validade %}
-                        <a href="{{ url_for('ver_treino_compartilhado', email_aluno=aluno.email) }}?treino_filtro=TREINO+A" class="btn btn-success" style="font-size: 12px; padding: 5px 10px; font-weight: bold;">📊 Evolução de Carga</a>
-                        {% else %}
-                        <span style="color: #A0A0A0; font-size: 12px;">Indisponível</span>
-                        {% endif %}
-                    </td>
-                    <td>
-                        <form action="{{ url_for('criar_treino_manual', email_aluno=aluno.email) }}" method="POST" style="margin: 0; display: flex; flex-direction: column; gap: 4px;">
-                            <input type="hidden" name="objetivo" value="{{ aluno.objetivo if aluno.objetivo else 'Hipertrofia / Ganho de Massa' }}">
-                            <input type="hidden" name="foco" value="{{ aluno.foco if aluno.foco else 'Membros Superiores (Peito, Costas, Braços)' }}">
-                            <select name="nivel">
-                                <option value="Iniciante" {% if aluno.nivel == 'Iniciante' %}selected{% endif %}>Iniciante</option>
-                                <option value="Intermediário" {% if aluno.nivel == 'Intermediário' or not aluno.nivel %}selected{% endif %}>Intermediário</option>
-                                <option value="Avançado" {% if aluno.nivel == 'Avançado' %}selected{% endif %}>Avançado</option>
-                            </select>
-                            <select name="dias">
-                                <option value="5" {% if aluno.dias == '5' %}selected{% endif %}>5 Dias</option>
-                                <option value="4" {% if aluno.dias == '4' %}selected{% endif %}>4 Dias</option>
-                                <option value="3" {% if aluno.dias == '3' %}selected{% endif %}>3 Dias</option>
-                                <option value="2" {% if aluno.dias == '2' %}selected{% endif %}>2 Dias</option>
-                                <option value="1" {% if aluno.dias == '1' %}selected{% endif %}>1 Dia</option>
-                            </select>
-                            <button type="submit" class="btn btn-primary" style="font-size: 11px; padding: 4px 8px; font-weight: normal;">⚡ Atualizar Treino</button>
-                        </form>
-                    </td>
-                    <td>
-                        <a href="{{ url_for('historico_completo_aluno', email_aluno=aluno.email) }}" class="btn btn-primary" style="font-size: 12px; padding: 4px 10px; display: inline-block; margin-bottom: 6px; text-decoration: none;">📋 Histórico</a>
-                        <a href="{{ url_for('chat', email_outro=aluno.email) }}" class="btn btn-primary" style="font-size: 12px; padding: 4px 10px; display: inline-block; margin-bottom: 6px; text-decoration: none;">💬 Chat</a>
-                        <a href="{{ url_for('desvincular_aluno', email_aluno=aluno.email) }}" style="color: #8B3A3A; font-size: 13px; font-weight: bold; text-decoration: none; display: block; margin-bottom: 6px;">Desvincular</a>
-                        
-                        <form action="{{ url_for('personal_alterar_senha_aluno') }}" method="POST" style="margin: 0; display: flex; gap: 4px; align-items: center;">
+                    </div>
+                    <div class="student-card-header">
+                        <div class="student-name">{{ aluno.nome }} {{ aluno.sobrenome }}</div>
+                        <div class="student-meta">
+                            <span class="plan-badge-sm {{ aluno.plano_assinatura or 'start' }}">{{ aluno.plano_assinatura or 'start' }}</span>
+                            <span class="student-validade">{% if aluno.data_validade %}Vence: {{ aluno.data_validade }}{% else %}Sem ficha{% endif %}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="student-card-body">
+                    {% if aluno.limitacoes and aluno.limitacoes != 'Nenhuma' %}
+                    <div class="student-alert">{{ aluno.limitacoes }}</div>
+                    {% else %}
+                    <div class="student-ok">Sem restrições médicas</div>
+                    {% endif %}
+                    {% if aluno.objetivo %}
+                    <div class="student-goal">{{ aluno.objetivo }}</div>
+                    {% endif %}
+                </div>
+
+                <div class="student-card-info">
+                    <div class="info-item"><span class="info-label">Email</span><span class="info-value">{{ aluno.email }}</span></div>
+                    <div class="info-item"><span class="info-label">Tel</span><span class="info-value">{{ aluno.telefone or '—' }}</span></div>
+                </div>
+
+                <div class="student-card-actions">
+                    <a href="{{ url_for('chat', email_outro=aluno.email) }}" class="btn btn-sm">MENSAGEM</a>
+                    <a href="{{ url_for('historico_completo_aluno', email_aluno=aluno.email) }}" class="btn btn-sm">Histórico</a>
+                    <a href="{{ url_for('progresso_aluno', email_aluno=aluno.email) }}" class="btn btn-sm">Avaliação</a>
+                    {% if aluno.data_validade %}
+                    <a href="{{ url_for('ver_treino_compartilhado', email_aluno=aluno.email) }}" class="btn btn-sm">Ficha</a>
+                    {% endif %}
+                    {% set aluno_plano = aluno.plano_assinatura or 'start' %}
+                    {% if aluno_plano in ['elite', 'VIP'] %}
+                    <a href="{{ url_for('personal_dieta', email_aluno=aluno.email) }}" class="btn btn-sm">Dieta</a>
+                    {% else %}
+                    <button class="btn btn-sm" onclick="abrirModalDieta('{{ aluno.nome }} {{ aluno.sobrenome }}')" style="background:transparent;border:1px solid #2A2E2E;color:#6B7280;cursor:pointer;">Dieta</button>
+                    {% endif %}
+                    <div class="action-group-right">
+                        <a href="{{ url_for('desvincular_aluno', email_aluno=aluno.email) }}" class="btn btn-sm btn-remove" onclick="return confirm('Remover vínculo com {{ aluno.nome }}?')">Desvincular</a>
+                    </div>
+                </div>
+
+                <div class="student-card-expand">
+                    <button class="expand-trigger" onclick="this.parentElement.classList.toggle('open');">Editar Aluno</button>
+                    <div class="expand-content">
+                        <form action="{{ url_for('personal_editar_aluno') }}" method="POST" class="expand-form">
                             <input type="hidden" name="email_aluno" value="{{ aluno.email }}">
-                            <input type="text" name="nova_senha" placeholder="Nova Senha" required class="input-reset">
-                            <button type="submit" class="btn-reset">Resetar</button>
+                            <div class="expand-row">
+                                <input type="text" name="nome" value="{{ aluno.nome }}" placeholder="Nome" required class="input-senha" style="flex:1;">
+                                <input type="text" name="sobrenome" value="{{ aluno.sobrenome }}" placeholder="Sobrenome" required class="input-senha" style="flex:1;">
+                            </div>
+                            <div class="expand-row">
+                                <input type="email" name="email" value="{{ aluno.email }}" placeholder="E-mail" required class="input-senha" style="flex:1;">
+                                <input type="text" name="telefone" value="{{ aluno.telefone or '' }}" placeholder="Telefone" class="input-senha" style="flex:1;">
+                            </div>
+                            <div class="expand-row">
+                                <select name="nivel" style="flex:1;" class="input-senha">
+                                    <option value="Iniciante" {% if aluno.nivel == 'Iniciante' %}selected{% endif %}>Iniciante</option>
+                                    <option value="Intermediário" {% if aluno.nivel == 'Intermediário' or not aluno.nivel %}selected{% endif %}>Intermediário</option>
+                                    <option value="Avançado" {% if aluno.nivel == 'Avançado' %}selected{% endif %}>Avançado</option>
+                                </select>
+                                <input type="text" name="senha" placeholder="Nova senha (opcional)" class="input-senha" style="flex:1;">
+                            </div>
+                            <button type="submit" class="btn btn-sm" style="width:100%;margin-top:4px;">Salvar Alterações</button>
                         </form>
-                    </td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+            {% if not alunos %}
+            <div class="empty-state" style="grid-column:1/-1;">
+                <div class="empty-icon">📭</div>
+                <h3>Nenhum aluno vinculado</h3>
+                <p>Seus alunos aparecerão aqui quando vinculados.</p>
+            </div>
+            {% endif %}
+        </div>
     </div>
 
 </div>
 
+<!-- ===== CHAT FLOAT ===== -->
 <button class="chat-float-btn" id="btn-chat-float" onclick="toggleChatPanel()">
     💬
     <span class="badge-float" id="badge-float">0</span>
@@ -424,18 +1063,58 @@
 
 <div class="chat-panel" id="chat-panel">
     <div class="chat-panel-header">
-        💬 Conversas
+        Conversas
         <button class="close-btn" onclick="toggleChatPanel()">✕</button>
     </div>
     <div class="chat-panel-body">
         <div class="panel-title">Selecione um aluno</div>
         {% for aluno in alunos %}
-        <a href="{{ url_for('chat', email_outro=aluno.email) }}">💬 {{ aluno.nome }} {{ aluno.sobrenome }}</a>
+        <a href="{{ url_for('chat', email_outro=aluno.email) }}">{{ aluno.nome }} {{ aluno.sobrenome }}</a>
         {% endfor %}
     </div>
 </div>
 
+<!-- ===== UPGRADE MODAL ===== -->
+<div class="upgrade-overlay" id="upgrade-overlay" onclick="fecharModalUpgrade(event)">
+    <div class="upgrade-modal">
+        <div class="lock-icon">🔒</div>
+        <h2 id="upgrade-title">Recurso Bloqueado</h2>
+        <p id="upgrade-desc">Este recurso não está disponível no seu plano atual. Faça o upgrade para desbloquear.</p>
+        <div class="planos-tabela">
+            <div class="plano-card-modal start">
+                <div class="nome">Start</div>
+                <div class="recursos">Treinos | Medidas</div>
+            </div>
+            <div class="plano-card-modal pro">
+                <div class="nome">Pro</div>
+                <div class="recursos">Treinos | Medidas | IMC</div>
+            </div>
+            <div class="plano-card-modal elite">
+                <div class="nome">Elite</div>
+                <div class="recursos">Treinos | Medidas | IMC | Dieta</div>
+            </div>
+        </div>
+        <p style="font-size: 12px; color: #555; margin-top: -10px;">Entre em contato com o administrador para fazer o upgrade.</p>
+        <button class="btn-close" onclick="fecharModalUpgrade()">Fechar</button>
+    </div>
+</div>
+
 <script>
+    function abrirModalUpgrade(recurso) {
+        document.getElementById('upgrade-overlay').classList.add('show');
+        document.getElementById('upgrade-title').textContent = recurso + ' Bloqueado';
+        document.getElementById('upgrade-desc').textContent = 'O recurso "' + recurso + '" não está disponível no seu plano atual. Faça o upgrade para desbloquear todos os recursos.';
+    }
+    function abrirModalDieta(alunoNome) {
+        document.getElementById('upgrade-overlay').classList.add('show');
+        document.getElementById('upgrade-title').textContent = 'Dieta Bloqueada';
+        document.getElementById('upgrade-desc').textContent = 'O plano de ' + alunoNome + ' não inclui Dieta com IA. Faça o upgrade do plano do aluno para Elite ou VIP.';
+    }
+    function fecharModalUpgrade(e) {
+        if (!e || e.target === document.getElementById('upgrade-overlay')) {
+            document.getElementById('upgrade-overlay').classList.remove('show');
+        }
+    }
     function toggleChatPanel() {
         document.getElementById('chat-panel').classList.toggle('show');
     }

@@ -3,711 +3,380 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Agenda — AuraFit Professor</title>
-    <link href="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.css" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/locales/pt-br.js"></script>
-    
+    <title>Minha Agenda — IRONIQ</title>
+    <link href="https://cdn.jsdelivr.net/npm/@fullcalendar/core@6.1.15/index.global.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/@fullcalendar/daygrid@6.1.15/index.global.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/@fullcalendar/timegrid@6.1.15/index.global.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/@fullcalendar/list@6.1.15/index.global.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@fullcalendar/core@6.1.15/index.global.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@fullcalendar/daygrid@6.1.15/index.global.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@fullcalendar/timegrid@6.1.15/index.global.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@fullcalendar/list@6.1.15/index.global.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@fullcalendar/core@6.1.15/locales/pt-br.global.min.js"></script>
+    <link rel="stylesheet" href="/static/global.css">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; background: #0E1111; color: #E8EAED; min-height: 100vh; }
+        .top-logo { text-align: center; padding: 16px 0 10px; background: #1A1D1D; border-bottom: 1px solid #2A2E2E; }
+        .top-logo img { max-height: 36px; }
+        .page { max-width: 1200px; margin: 0 auto; padding: 24px 20px 40px; }
+        .header-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 12px; }
+        .header-bar h1 { font-size: 20px; font-weight: 700; letter-spacing: 0.5px; }
+        .btn-voltar { padding: 8px 16px; color: #E8EAED; text-decoration: none; font-weight: 600; font-size: 13px; border-radius: 8px; border: 1px solid #2A2E2E; background: transparent; transition: all 0.2s; }
+        .btn-voltar:hover { border-color: #CCFF00; color: #CCFF00; background: #1A1D1D; }
 
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: #050505;
-            color: #E0E0E0;
-            min-height: 100vh;
-            margin: 0;
-            position: relative;
-        }
+        /* --- Custom calendar toolbar --- */
+        .fc-header-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 16px !important; }
+        .fc-header-left { display: flex; align-items: center; gap: 8px; }
+        .fc-header-left .fc-today-button { padding: 8px 18px; background: #1A1D1D; border: 1px solid #2A2E2E; border-radius: 8px; color: #E8EAED; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+        .fc-header-left .fc-today-button:hover { border-color: #CCFF00; color: #CCFF00; }
+        .fc-header-center { display: flex; align-items: center; gap: 10px; }
+        .fc-header-center .fc-title { font-size: 18px; font-weight: 700; color: #E8EAED; min-width: 180px; text-align: center; }
+        .fc-header-center .fc-nav-btn { background: none; border: 1px solid #2A2E2E; border-radius: 8px; color: #E8EAED; width: 34px; height: 34px; font-size: 16px; cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center; justify-content: center; }
+        .fc-header-center .fc-nav-btn:hover { border-color: #CCFF00; color: #CCFF00; }
+        .fc-view-selector { display: flex; gap: 6px; margin-bottom: 20px; }
+        .fc-view-selector button { padding: 7px 16px; background: transparent; border: 1px solid #2A2E2E; border-radius: 8px; color: #6B7280; font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+        .fc-view-selector button:hover { border-color: #CCFF00; color: #CCFF00; }
+        .fc-view-selector button.active { border-color: #CCFF00; background: rgba(204, 255, 0, 0.08); color: #CCFF00; }
 
-        body::before {
-            content: '';
-            position: fixed;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
-            background:
-                radial-gradient(ellipse at 20% 50%, rgba(158, 133, 103, 0.06) 0%, transparent 50%),
-                radial-gradient(ellipse at 80% 20%, rgba(158, 133, 103, 0.04) 0%, transparent 50%);
-            pointer-events: none;
-            z-index: 0;
-        }
+        /* --- Calendar base --- */
+        #calendar { background: #1A1D1D; border: 1px solid #2A2E2E; border-radius: 12px; padding: 20px; }
+        .fc { background: transparent; }
+        .fc .fc-toolbar { display: none !important; }
+        .fc .fc-scrollgrid { border-color: #2A2E2E !important; border-radius: 12px; }
+        .fc .fc-scrollgrid td, .fc .fc-scrollgrid th { border-color: #2A2E2E !important; }
+        .fc .fc-col-header-cell { background: transparent; }
+        .fc .fc-col-header-cell-cushion { color: #6B7280; font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; padding: 10px 0; }
+        .fc .fc-daygrid-day { cursor: pointer; transition: background 0.15s; }
+        .fc .fc-daygrid-day:hover { background: rgba(204, 255, 0, 0.03); }
+        .fc .fc-daygrid-day-number { color: #9CA3AF; font-size: 13px; font-weight: 500; padding: 6px 8px !important; }
+        .fc .fc-day-today { background: rgba(204, 255, 0, 0.05) !important; }
+        .fc .fc-day-today .fc-daygrid-day-number { color: #CCFF00; font-weight: 700; }
+        .fc .fc-day-other .fc-daygrid-day-number { color: #2A2A2A; }
+        .fc .fc-day-other { background: rgba(0,0,0,0.15); }
+        .fc .fc-daygrid-day-frame { min-height: 80px; }
 
-        .navbar {
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            background: #151515;
-            backdrop-filter: blur(20px);
-            border-bottom: 1px solid rgba(158, 133, 103, 0.1);
-            padding: 0 24px;
-        }
-
-        .navbar-inner {
-            max-width: 1100px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            height: 64px;
-        }
-
-        .brand-logo {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            color: #9E8567;
-            font-weight: 800;
-            font-size: 20px;
-            text-decoration: none;
-            letter-spacing: 1px;
-        }
-
-        .brand-logo .logo-icon {
-            width: 36px; height: 36px;
-            background: linear-gradient(135deg, #9E8567, #7A6A4F);
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 18px;
-        }
-
-        .nav-back {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 8px 16px;
-            background: #1a1a1a;
-            color: #A0A0A0;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 13px;
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            border-radius: 8px;
-            transition: all 0.3s;
-        }
-
-        .nav-back:hover {
-            border-color: rgba(158, 133, 103, 0.3);
-            color: #9E8567;
-        }
-
-        .page {
-            position: relative;
-            z-index: 1;
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 32px 24px;
-        }
-
-        .hero {
-            margin-bottom: 28px;
-        }
-
-        .hero h1 {
-            font-size: 26px;
-            font-weight: 800;
-            color: #F5F5F5;
-        }
-
-        .hero h1 span { color: #9E8567; }
-
-        .hero p {
-            color: #A0A0A0;
-            font-size: 14px;
-            margin-top: 4px;
-        }
-
-        .layout-agenda {
-            display: flex;
-            gap: 24px;
-            flex-wrap: wrap;
-        }
-
-        .col-calendario {
-            flex: 1.2;
-            min-width: 360px;
-            background: #151515;
-            backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            border-radius: 16px;
-            padding: 24px;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
-        }
-
-        .col-lista {
-            flex: 1.4;
-            min-width: 380px;
-            background: #151515;
-            backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            border-radius: 16px;
-            padding: 24px;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
-        }
-
-        .col-title {
-            font-size: 14px;
-            font-weight: 700;
-            color: #A0A0A0;
-            margin-bottom: 16px;
-            padding-bottom: 12px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        /* --- FullCalendar Theming --- */
-        #calendario {
-            background: #0a0a0a;
-            padding: 12px;
-            border-radius: 10px;
-            border: 1px solid rgba(255, 255, 255, 0.04);
-        }
-
-        .fc .fc-toolbar-title {
-            color: #F5F5F5;
-            font-size: 16px !important;
-            font-weight: 700;
-        }
-
-        .fc .fc-button-primary {
-            background: #1a1a1a !important;
-            border-color: rgba(255, 255, 255, 0.06) !important;
-            color: #A0A0A0 !important;
-            font-weight: 600;
-            text-transform: uppercase;
-            font-size: 12px !important;
-            padding: 6px 12px !important;
-            border-radius: 6px !important;
-        }
-
-        .fc .fc-button-primary:hover {
-            background: rgba(158, 133, 103, 0.12) !important;
-            border-color: #9E8567 !important;
-            color: #9E8567 !important;
-        }
-
-        .fc .fc-button-primary:not(:disabled).fc-button-active {
-            background: rgba(158, 133, 103, 0.15) !important;
-            border-color: #9E8567 !important;
-            color: #9E8567 !important;
-        }
-
-        .fc .fc-daygrid-day-number {
-            color: #A0A0A0;
-            font-size: 13px;
-            font-weight: 600;
-            padding: 6px 8px !important;
-        }
-
-        .fc .fc-daygrid-day.fc-day-today {
-            background: rgba(158, 133, 103, 0.06) !important;
-        }
-
-        .fc .fc-daygrid-day.fc-day-today .fc-daygrid-day-number {
-            color: #9E8567;
-            font-weight: 800;
-        }
-
-        .fc .fc-daygrid-day {
-            cursor: pointer;
-            transition: background 0.2s;
-        }
-
-        .fc .fc-daygrid-day:hover {
-            background: rgba(158, 133, 103, 0.08);
-        }
-
-        .fc .fc-col-header-cell-cushion {
-            color: #9E8567;
-            font-weight: 700;
-            font-size: 12px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            padding: 10px 0;
-        }
-
-        .fc .fc-day-other .fc-daygrid-day-number {
-            color: #333;
-        }
-
-        .fc .fc-scrollgrid {
-            border-color: rgba(255, 255, 255, 0.04) !important;
-        }
-
-        .fc .fc-scrollgrid td, .fc .fc-scrollgrid th {
-            border-color: rgba(255, 255, 255, 0.04) !important;
-        }
-
-        .fc .fc-day-today .fc-daygrid-day-frame {
-            box-shadow: inset 0 0 0 1px rgba(158, 133, 103, 0.2);
+        /* --- Subtle event markers --- */
+        .fc .fc-daygrid-event {
             border-radius: 4px;
-        }
-
-        .fc .fc-daygrid-day-events { min-height: 0 !important; }
-
-        .fc .fc-today-button {
-            text-transform: uppercase !important;
-            font-size: 11px !important;
-            letter-spacing: 0.5px;
-        }
-
-        /* --- Agenda Items --- */
-        .grade-horario {
-            background: #1a1a1a;
-            border: 1px solid rgba(255, 255, 255, 0.04);
-            border-radius: 12px;
-            padding: 18px 20px;
-            margin-bottom: 12px;
-            position: relative;
-            transition: all 0.3s;
-            border-left: 3px solid #9E8567;
-        }
-
-        .grade-horario:hover {
-            border-color: rgba(158, 133, 103, 0.15);
-            background: #1e1e1e;
-        }
-
-        .grade-horario .grade-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            gap: 12px;
-            margin-bottom: 8px;
-        }
-
-        .grade-horario .grade-title {
-            font-size: 15px;
-            font-weight: 700;
-            color: #E0E0E0;
-        }
-
-        .grade-horario .grade-occupancy {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 12px;
-            color: #A0A0A0;
-        }
-
-        .grade-horario .grade-occupancy .occ-bar {
-            width: 80px;
-            height: 4px;
-            background: rgba(255, 255, 255, 0.06);
-            border-radius: 2px;
-            overflow: hidden;
-            display: inline-block;
-            vertical-align: middle;
-        }
-
-        .grade-horario .grade-occupancy .occ-bar .occ-fill {
-            height: 100%;
-            background: linear-gradient(90deg, #9E8567, #C4A882);
-            border-radius: 2px;
-            transition: width 0.5s;
-        }
-
-        .btn-del {
-            color: #8B3A3A;
-            text-decoration: none;
-            font-size: 11px;
-            font-weight: 700;
-            padding: 4px 10px;
-            border: 1px solid rgba(139, 58, 58, 0.3);
-            border-radius: 6px;
-            transition: all 0.3s;
-            white-space: nowrap;
-        }
-
-        .btn-del:hover {
-            background: rgba(139, 58, 58, 0.1);
-            border-color: #8B3A3A;
-            transform: scale(1.02);
-        }
-
-        .aluno-row {
-            background: rgba(0, 0, 0, 0.2);
-            border: 1px solid rgba(255, 255, 255, 0.04);
-            border-radius: 10px;
-            padding: 12px 16px;
-            margin-top: 8px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 8px;
-            transition: all 0.3s;
-        }
-
-        .aluno-row:hover {
-            border-color: rgba(158, 133, 103, 0.1);
-        }
-
-        .aluno-row .aluno-name {
-            font-weight: 700;
-            font-size: 13px;
-            color: #E0E0E0;
-        }
-
-        .aluno-row .aluno-actions {
-            display: flex;
-            gap: 6px;
-            flex-wrap: wrap;
-        }
-
-        .btn-presenca {
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            padding: 6px 14px;
-            background: linear-gradient(135deg, #9E8567, #7A6A4F);
-            color: #000;
-            font-weight: 700;
-            font-size: 12px;
-            text-decoration: none;
-            border-radius: 6px;
-            transition: all 0.3s;
-        }
-
-        .btn-presenca:hover {
-            transform: scale(1.03);
-            box-shadow: 0 0 20px rgba(158, 133, 103, 0.35);
-        }
-
-        .btn-falta {
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            padding: 6px 14px;
-            background: transparent;
-            color: #8B3A3A;
-            font-weight: 700;
-            font-size: 12px;
-            text-decoration: none;
-            border: 1px solid rgba(139, 58, 58, 0.3);
-            border-radius: 6px;
-            transition: all 0.3s;
-        }
-
-        .btn-falta:hover {
-            background: rgba(139, 58, 58, 0.1);
-            border-color: #8B3A3A;
-            transform: scale(1.02);
-        }
-
-        .btn-reset-chamada {
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            padding: 6px 12px;
-            background: rgba(255, 255, 255, 0.04);
-            color: #A0A0A0;
+            padding: 1px 5px;
+            font-size: 10px;
             font-weight: 600;
-            font-size: 11px;
-            text-decoration: none;
-            border-radius: 6px;
-            transition: all 0.3s;
+            margin: 1px 3px;
+            cursor: pointer;
+            border: none !important;
+            opacity: 0.85;
+            transition: opacity 0.15s;
         }
+        .fc .fc-daygrid-event:hover { opacity: 1; }
+        .fc .fc-event-title { font-weight: 600; }
+        .fc .fc-event-time { font-weight: 400; opacity: 0.7; font-size: 10px; }
 
-        .btn-reset-chamada:hover {
-            background: rgba(255, 255, 255, 0.08);
-            color: #E0E0E0;
-        }
+        .fc .fc-timegrid-slot { height: 48px; }
+        .fc .fc-timegrid-slot-label { color: #6B7280; font-size: 11px; }
+        .fc .fc-timegrid-axis { color: #6B7280; }
+        .fc .fc-list-day-text { color: #9CA3AF; }
+        .fc .fc-list-day-side-text { color: #6B7280; }
+        .fc .fc-list-event:hover td { background: rgba(204, 255, 0, 0.03); }
+        .fc .fc-list-event-time { color: #E8EAED; }
+        .fc .fc-list-event-title { color: #E8EAED; }
+        .fc .fc-list-day-cushion { background: #1A1D1D; }
+        .fc .fc-more-popover { background: #1A1D1D; border: 1px solid #2A2E2E; border-radius: 12px; }
+        .fc .fc-more-popover .fc-popover-header { background: transparent; color: #E8EAED; border-bottom: 1px solid #2A2E2E; }
+        .fc .fc-more-popover .fc-popover-close { color: #6B7280; }
+        .fc .fc-more-link { color: #CCFF00; font-weight: 600; font-size: 11px; }
 
-        .badge-status {
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            padding: 4px 10px;
-            border-radius: 6px;
-            font-size: 11px;
-            font-weight: 700;
-        }
-
-        .badge-status.presente {
-            background: rgba(158, 133, 103, 0.12);
-            color: #9E8567;
-        }
-
-        .badge-status.falta {
-            background: rgba(139, 58, 58, 0.12);
-            color: #8B3A3A;
-        }
+        /* --- Scrollbar --- */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0E1111; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb { background: #2A2E2E; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #CCFF00; }
 
         /* --- Modal --- */
-        .modal-overlay {
-            display: none;
-            position: fixed;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
-            background: rgba(0, 0, 0, 0.7);
-            backdrop-filter: blur(4px);
-            z-index: 999;
+        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 999; }
+        .modal { display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: #1A1D1D; border: 1px solid #2A2E2E; border-radius: 16px; padding: 28px; z-index: 1000; width: 90%; max-width: 420px; box-shadow: 0 8px 60px rgba(0,0,0,0.6); }
+        .modal h2 { font-size: 18px; font-weight: 700; margin-bottom: 20px; text-align: center; }
+        .modal label { display: block; font-size: 11px; font-weight: 600; color: #E8EAED; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 5px; }
+        .modal input, .modal select { width: 100%; padding: 11px 14px; background: #0E1111; border: 1px solid #2A2E2E; border-radius: 10px; color: #E8EAED; font-size: 14px; font-family: inherit; outline: none; margin-bottom: 14px; transition: border 0.2s; }
+        .modal input:focus, .modal select:focus { border-color: #CCFF00; box-shadow: 0 0 0 3px rgba(204, 255, 0, 0.1); }
+        .modal .btn-row { display: flex; gap: 10px; margin-top: 4px; }
+        .modal .btn-save { flex: 1; padding: 12px; background: #CCFF00; border: none; border-radius: 10px; color: #000; font-weight: 700; font-size: 14px; cursor: pointer; transition: background 0.2s; }
+        .modal .btn-save:hover { background: #b8e600; }
+        .modal .btn-cancel { flex: 1; padding: 12px; background: transparent; border: 1px solid #2A2E2E; border-radius: 10px; color: #E8EAED; font-weight: 600; font-size: 14px; cursor: pointer; transition: all 0.2s; }
+        .modal .btn-cancel:hover { border-color: #CCFF00; color: #CCFF00; }
+        .modal .btn-delete { position: absolute; top: 12px; right: 14px; background: none; border: none; color: #6B7280; font-size: 18px; cursor: pointer; padding: 4px; transition: color 0.2s; }
+        .modal .btn-delete:hover { color: #EF4444; }
+
+        .event-local {
+            font-size: 10px;
+            font-weight: 400;
+            color: #9CA3AF;
+            margin-top: 1px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
-        .modal-criacao {
-            display: none;
-            position: fixed;
-            top: 50%; left: 50%;
-            transform: translate(-50%, -50%);
-            background: rgba(21, 21, 21, 0.95);
-            backdrop-filter: blur(20px);
-            border: 1px solid rgba(158, 133, 103, 0.2);
-            border-radius: 16px;
-            padding: 32px;
-            box-shadow: 0 0 60px rgba(158, 133, 103, 0.08);
-            z-index: 1000;
-            width: 90%;
-            max-width: 380px;
-        }
-
-        .modal-criacao .modal-title {
-            font-size: 18px;
-            font-weight: 800;
-            color: #F5F5F5;
-            text-align: center;
-            margin-bottom: 24px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-        }
-
-        .modal-criacao label {
-            display: block;
-            font-size: 12px;
-            font-weight: 700;
-            color: #A0A0A0;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            margin-bottom: 6px;
-        }
-
-        .modal-criacao input {
-            width: 100%;
-            padding: 12px 14px;
-            background: #1a1a1a;
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            border-radius: 8px;
-            color: #E0E0E0;
-            font-size: 15px;
-            outline: none;
-            margin-bottom: 16px;
-            transition: all 0.3s;
-        }
-
-        .modal-criacao input:focus {
-            border-color: #9E8567;
-            box-shadow: 0 0 12px rgba(158, 133, 103, 0.2);
-        }
-
-        .modal-criacao input[readonly] {
-            color: #9E8567;
-            font-weight: 700;
-        }
-
-        .modal-criacao .btn-add {
-            width: 100%;
-            padding: 14px;
-            background: linear-gradient(135deg, #9E8567, #7A6A4F);
-            color: #000;
-            border: none;
-            font-weight: 800;
-            font-size: 14px;
-            cursor: pointer;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .modal-criacao .btn-add:hover {
-            transform: scale(1.02);
-            box-shadow: 0 0 24px rgba(158, 133, 103, 0.35);
-        }
-
-        .modal-criacao .btn-cancel {
-            width: 100%;
-            padding: 12px;
-            background: transparent;
-            color: #A0A0A0;
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            font-weight: 600;
-            font-size: 13px;
-            cursor: pointer;
-            margin-top: 8px;
-        }
-
-        .modal-criacao .btn-cancel:hover {
-            border-color: rgba(255, 255, 255, 0.15);
-            color: #E0E0E0;
-        }
-
-        .empty-state {
-            text-align: center;
-            padding: 40px 20px;
-        }
-
-        .empty-state .empty-icon {
-            font-size: 40px;
-            margin-bottom: 12px;
-            opacity: 0.3;
-        }
-
-        .empty-state h3 {
-            font-size: 16px;
-            color: #A0A0A0;
-            margin-bottom: 6px;
-        }
-
-        .empty-state p {
-            font-size: 13px;
-            color: #555;
-        }
-
-        ::-webkit-scrollbar { width: 6px; }
-        ::-webkit-scrollbar-track { background: #0d0d0d; }
-        ::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
-
-        @media (max-width: 860px) {
-            .col-calendario, .col-lista { min-width: 100%; }
-            .navbar { padding: 0 16px; }
-            .navbar-inner { height: 56px; }
-            .page { padding: 20px 16px; }
-            .aluno-row { flex-direction: column; align-items: flex-start; }
+        @media (max-width: 600px) {
+            .fc-header-toolbar { flex-direction: column; align-items: stretch; }
+            .fc-header-center .fc-title { min-width: 0; }
+            .modal { padding: 20px; }
         }
     </style>
-    <link rel="stylesheet" href="/static/global.css">
 </head>
 <body>
-
-    <nav class="navbar">
-        <div class="navbar-inner">
-            <a href="/personal" class="brand-logo">
-                <div class="logo-icon">🚀</div>
-                AuraFit Professor
-            </a>
-            <a href="/personal" class="nav-back">⬅ Painel</a>
-        </div>
-    </nav>
-
-    <div class="page">
-        <div class="hero">
-            <h1>📅 Agenda & <span>Controle de Frequência</span></h1>
-            <p>Gerencie horários, vagas e registre a presença dos seus alunos.</p>
-        </div>
-
-        <div class="layout-agenda">
-            <div class="col-calendario">
-                <div class="col-title">📆 Calendário</div>
-                <div id="calendario"></div>
-            </div>
-
-            <div class="col-lista">
-                <div class="col-title">📋 Próximas Aulas</div>
-
-                {% if agenda %}
-                    {% for item in agenda %}
-                    <div class="grade-horario">
-                        <div class="grade-header">
-                            <div>
-                                <div class="grade-title">🗓️ {{ item.info.data }} — 🕒 {{ item.info.horario }}</div>
-                                <div class="grade-occupancy" style="margin-top: 6px;">
-                                    <span>{{ item.info.vagas_ocupadas }}/{{ item.info.vagas_totais }} vagas</span>
-                                    <span class="occ-bar">
-                                        <span class="occ-fill" style="width: {{ (item.info.vagas_ocupadas / item.info.vagas_totais) * 100 }}%;"></span>
-                                    </span>
-                                </div>
-                            </div>
-                            <a href="/personal/agenda/deletar/{{ item.info.id }}" class="btn-del" onclick="return confirm('Excluir horário e todas as reservas dele?')">✕ Excluir</a>
-                        </div>
-
-                        {% if item.alunos %}
-                            <div style="margin-top: 12px;">
-                                {% for al in item.alunos %}
-                                <div class="aluno-row">
-                                    <span class="aluno-name">👤 {{ al.nome }} {{ al.sobrenome }}</span>
-                                    <div class="aluno-actions">
-                                        {% if al.status == 'Pendente' %}
-                                            <a href="/personal/agenda/chamada/{{ al.checkin_id }}/Presença" class="btn-presenca">✅ Presença</a>
-                                            <a href="/personal/agenda/chamada/{{ al.checkin_id }}/Falta" class="btn-falta">❌ Falta</a>
-                                        {% elif al.status == 'Presença' %}
-                                            <span class="badge-status presente">✅ Presença Confirmada</span>
-                                            <a href="/personal/agenda/chamada/{{ al.checkin_id }}/Pendente" class="btn-reset-chamada">↻ Desfazer</a>
-                                        {% else %}
-                                            <span class="badge-status falta">❌ Falta Registrada</span>
-                                            <a href="/personal/agenda/chamada/{{ al.checkin_id }}/Pendente" class="btn-reset-chamada">↻ Desfazer</a>
-                                        {% endif %}
-                                    </div>
-                                </div>
-                                {% endfor %}
-                            </div>
-                        {% endif %}
-                    </div>
-                    {% endfor %}
-                {% else %}
-                    <div class="empty-state">
-                        <div class="empty-icon">📅</div>
-                        <h3>Nenhum horário aberto</h3>
-                        <p>Clique em um dia no calendário para criar vagas.</p>
-                    </div>
-                {% endif %}
-            </div>
-        </div>
+<div class="top-logo"><img src="/static/logo.svg" alt="IRONIQ"></div>
+<div class="page">
+    <div class="header-bar">
+        <h1>Minha Agenda</h1>
+        <a href="{{ url_for('painel_personal') }}" class="btn-voltar">Painel</a>
     </div>
 
-    <div class="modal-overlay" id="overlayModal" onclick="fecharModal()"></div>
-    <div class="modal-criacao" id="formModal">
-        <div class="modal-title">➕ Abrir Horário</div>
-        <form method="POST">
-            <label>Data</label>
-            <input type="text" id="dataExibicao" readonly>
-            <input type="hidden" id="dataReal" name="data">
+    <div class="fc-header-toolbar">
+        <div class="fc-header-left">
+            <button class="fc-today-button" id="btnHoje">Hoje</button>
+        </div>
+        <div class="fc-header-center">
+            <button class="fc-nav-btn" id="btnPrev">‹</button>
+            <span class="fc-title" id="fcTitle">Junho 2026</span>
+            <button class="fc-nav-btn" id="btnNext">›</button>
+        </div>
+        <div class="fc-header-right"></div>
+    </div>
 
-            <label>Horário</label>
-            <input type="time" name="horario" required value="08:00">
+    <div class="fc-view-selector" id="viewSelector">
+        <button data-view="dayGridMonth" class="active">Mês</button>
+        <button data-view="timeGridWeek">Semana</button>
+        <button data-view="timeGridDay">Dia</button>
+        <button data-view="listMonth">Lista</button>
+    </div>
 
-            <label>Capacidade (Vagas)</label>
-            <input type="number" name="vagas" value="1" min="1" required>
+    <div id="calendar"></div>
+</div>
 
-            <button type="submit" class="btn-add">Confirmar e Liberar</button>
+<div class="modal-overlay" id="modalOverlay" onclick="fecharModal()"></div>
+<div class="modal" id="modalEvento">
+    <button class="btn-delete" id="btnDeleteEvent" title="Excluir evento">🗑</button>
+    <h2 id="modalTitle">Novo Evento</h2>
+    <form id="formEvento" autocomplete="off">
+        <input type="hidden" id="eventoId" value="">
+        <label>Título</label>
+        <input type="text" id="campoTitulo" placeholder="Ex: Treino com João" required>
+
+        <label>Aluno (opcional)</label>
+        <select id="campoAluno"><option value="">— Nenhum —</option></select>
+
+        <div style="display:flex;gap:12px;">
+            <div style="flex:1;">
+                <label>Início</label>
+                <input type="datetime-local" id="campoInicio" required>
+            </div>
+            <div style="flex:1;">
+                <label>Fim</label>
+                <input type="datetime-local" id="campoFim" required>
+            </div>
+        </div>
+
+        <label>Categoria</label>
+        <select id="campoCategoria">
+            <option value="treino">🏋️ Treino Presencial</option>
+            <option value="avaliacao">📊 Avaliação</option>
+            <option value="consulta">🩺 Consulta Online</option>
+            <option value="evento">📌 Evento Geral</option>
+        </select>
+
+        <label>📍 Local</label>
+        <input type="text" id="campoLocal" placeholder="Ex: Smart Fit - Centro, Academia Ironberg...">
+
+        <div class="btn-row">
+            <button type="submit" class="btn-save" id="btnSave">Salvar</button>
             <button type="button" class="btn-cancel" onclick="fecharModal()">Cancelar</button>
-        </form>
-    </div>
+        </div>
+    </form>
+</div>
 
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            var calendarEl = document.getElementById('calendario');
-            var calendar = new FullCalendar.Calendar(calendarEl, {
-                locale: 'pt-br',
-                initialView: 'dayGridMonth',
-                headerToolbar: {
-                    left: 'prev,next',
-                    center: 'title',
-                    right: 'today'
-                },
-                selectable: true,
-                dateClick: function(info) {
-                    abrirModal(info.dateStr);
-                }
-            });
-            calendar.render();
+<script>
+var calendar = null;
+var eventoAtual = null;
+
+document.addEventListener('DOMContentLoaded', function() {
+    var el = document.getElementById('calendar');
+    calendar = new FullCalendar.Calendar(el, {
+        locale: 'pt-br',
+        initialView: 'dayGridMonth',
+        headerToolbar: false,
+        height: 'auto',
+        dayMaxEvents: 3,
+        navLinks: false,
+        editable: false,
+        selectable: true,
+        events: { url: '/api/personal/eventos', method: 'GET' },
+        eventClick: function(info) {
+            info.jsEvent.preventDefault();
+            abrirModalEdicao(info.event);
+        },
+        dateClick: function(info) {
+            abrirModalNovo(info.dateStr);
+        },
+        eventDidMount: function(info) {
+            if (info.event.extendedProps && info.event.extendedProps.categoria) {
+                var cat = info.event.extendedProps.categoria;
+                var cores = { treino: '#3B82F6', avaliacao: '#10B981', consulta: '#F59E0B', evento: '#CCFF00' };
+                info.el.style.backgroundColor = cores[cat] || '#3B82F6';
+                info.el.style.borderColor = 'transparent';
+                info.el.style.color = '#fff';
+            }
+            var local = info.event.extendedProps && info.event.extendedProps.local_academia;
+            if (local) {
+                var sub = document.createElement('div');
+                sub.className = 'event-local';
+                sub.textContent = local;
+                var titleEl = info.el.querySelector('.fc-event-title');
+                if (titleEl) { titleEl.parentNode.appendChild(sub); }
+            }
+        }
+    });
+    calendar.render();
+    atualizarTitulo();
+    carregarAlunos();
+
+    document.getElementById('btnHoje').addEventListener('click', function() {
+        calendar.today();
+        atualizarTitulo();
+    });
+    document.getElementById('btnPrev').addEventListener('click', function() {
+        calendar.prev();
+        atualizarTitulo();
+    });
+    document.getElementById('btnNext').addEventListener('click', function() {
+        calendar.next();
+        atualizarTitulo();
+    });
+    document.querySelectorAll('#viewSelector button').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+            document.querySelectorAll('#viewSelector button').forEach(function(b){ b.classList.remove('active'); });
+            btn.classList.add('active');
+            calendar.changeView(btn.dataset.view);
+            atualizarTitulo();
         });
+    });
+    document.getElementById('formEvento').addEventListener('submit', function(e) {
+        e.preventDefault();
+        salvarEvento();
+    });
+    document.getElementById('btnDeleteEvent').addEventListener('click', function() {
+        deletarEvento();
+    });
+    calendar.on('datesSet', function() {
+        atualizarTitulo();
+    });
+});
 
-        function abrirModal(dataISO) {
-            var partes = dataISO.split("-");
-            document.getElementById("dataExibicao").value = partes[2] + "/" + partes[1] + "/" + partes[0];
-            document.getElementById("dataReal").value = dataISO;
-            document.getElementById("overlayModal").style.display = "block";
-            document.getElementById("formModal").style.display = "block";
+function atualizarTitulo() {
+    if (!calendar) return;
+    document.getElementById('fcTitle').textContent = calendar.view.title;
+}
+
+function carregarAlunos() {
+    fetch('/api/personal/alunos').then(function(r){ return r.json(); }).then(function(data) {
+        var sel = document.getElementById('campoAluno');
+        data.forEach(function(a) {
+            var opt = document.createElement('option');
+            opt.value = a.email;
+            opt.textContent = a.nome + ' ' + a.sobrenome;
+            sel.appendChild(opt);
+        });
+    }).catch(function(){});
+}
+
+function abrirModalNovo(dataStr) {
+    eventoAtual = null;
+    document.getElementById('modalTitle').textContent = 'Novo Evento';
+    document.getElementById('eventoId').value = '';
+    document.getElementById('campoTitulo').value = '';
+    document.getElementById('campoAluno').value = '';
+    document.getElementById('campoCategoria').value = 'treino';
+    document.getElementById('campoLocal').value = '';
+    document.getElementById('btnDeleteEvent').style.display = 'none';
+    var agora = new Date();
+    if (dataStr) {
+        var d = new Date(dataStr + 'T' + (agora.getHours().toString().padStart(2,'0')) + ':00');
+        document.getElementById('campoInicio').value = formatarDatetimeLocal(d);
+        var fim = new Date(d.getTime() + 60*60*1000);
+        document.getElementById('campoFim').value = formatarDatetimeLocal(fim);
+    } else {
+        var inicio = new Date(agora.getTime() + 60*60*1000);
+        document.getElementById('campoInicio').value = formatarDatetimeLocal(inicio);
+        var fim = new Date(inicio.getTime() + 60*60*1000);
+        document.getElementById('campoFim').value = formatarDatetimeLocal(fim);
+    }
+    document.getElementById('modalOverlay').style.display = 'block';
+    document.getElementById('modalEvento').style.display = 'block';
+}
+
+function abrirModalEdicao(event) {
+    eventoAtual = event;
+    document.getElementById('modalTitle').textContent = 'Editar Evento';
+    document.getElementById('eventoId').value = event.id;
+    document.getElementById('campoTitulo').value = event.title;
+    document.getElementById('campoAluno').value = (event.extendedProps && event.extendedProps.aluno_email) || '';
+    document.getElementById('campoCategoria').value = (event.extendedProps && event.extendedProps.categoria) || 'treino';
+    document.getElementById('campoLocal').value = (event.extendedProps && event.extendedProps.local_academia) || '';
+    document.getElementById('campoInicio').value = formatarDatetimeLocal(new Date(event.start));
+    document.getElementById('campoFim').value = event.end ? formatarDatetimeLocal(new Date(event.end)) : formatarDatetimeLocal(new Date(event.start.getTime() + 60*60*1000));
+    document.getElementById('btnDeleteEvent').style.display = 'block';
+    document.getElementById('modalOverlay').style.display = 'block';
+    document.getElementById('modalEvento').style.display = 'block';
+}
+
+function fecharModal() {
+    document.getElementById('modalOverlay').style.display = 'none';
+    document.getElementById('modalEvento').style.display = 'none';
+}
+
+function salvarEvento() {
+    var titulo = document.getElementById('campoTitulo').value.trim();
+    var aluno_email = document.getElementById('campoAluno').value;
+    var inicio = document.getElementById('campoInicio').value;
+    var fim = document.getElementById('campoFim').value;
+    var categoria = document.getElementById('campoCategoria').value;
+    var local_academia = document.getElementById('campoLocal').value.trim();
+    if (!titulo || !inicio || !fim) { alert('Preencha título, início e fim.'); return; }
+    var eventoId = document.getElementById('eventoId').value;
+    if (eventoId) {
+        fetch('/api/personal/eventos/' + eventoId, { method: 'DELETE' }).catch(function(){});
+    }
+    fetch('/api/personal/eventos', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ titulo: titulo, aluno_email: aluno_email, inicio: inicio, fim: fim, categoria: categoria, local_academia: local_academia })
+    }).then(function(r) { return r.json(); }).then(function(data) {
+        if (data.status === 'ok') {
+            calendar.refetchEvents();
+            fecharModal();
+        } else {
+            alert(data.erro || 'Erro ao salvar evento.');
         }
+    }).catch(function() { alert('Erro de conexão.'); });
+}
 
-        function fecharModal() {
-            document.getElementById("overlayModal").style.display = "none";
-            document.getElementById("formModal").style.display = "none";
+function deletarEvento() {
+    if (!eventoAtual) return;
+    if (!confirm('Excluir este evento?')) return;
+    fetch('/api/personal/eventos/' + eventoAtual.id, { method: 'DELETE' })
+    .then(function(r){ return r.json(); })
+    .then(function(data) {
+        if (data.status === 'ok') {
+            calendar.refetchEvents();
+            fecharModal();
         }
-    </script>
+    }).catch(function(){});
+}
 
+function formatarDatetimeLocal(d) {
+    var pad = function(n){ return n.toString().padStart(2,'0'); };
+    return d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate()) + 'T' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+}
+</script>
 </body>
 </html>
